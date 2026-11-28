@@ -28,6 +28,7 @@
   --sillon: #A85F22;
   --sauve: #BF3A2B;
   --fredonne: #D97706;
+  --esquisse: #1E6B7B;
   --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
 
@@ -64,7 +65,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0F1411; --surface: #151C17; --fg: #E8EEE9; --muted: #9DABA2; --line: #2A362E;
-    --respire: #86B99B; --sommelle: #8E9DEC; --lunaison: #D882AB; --sillon: #E39A52; --sauve: #F2735F; --fredonne: #FBBF24;
+    --respire: #86B99B; --sommelle: #8E9DEC; --lunaison: #D882AB; --sillon: #E39A52; --sauve: #F2735F; --fredonne: #FBBF24; --esquisse: #67C3D4; --esquisse: #67C3D4;
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
     --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
@@ -72,7 +73,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #0F1411; --surface: #151C17; --fg: #E8EEE9; --muted: #9DABA2; --line: #2A362E;
-  --respire: #86B99B; --sommelle: #8E9DEC; --lunaison: #D882AB; --sillon: #E39A52; --sauve: #F2735F; --fredonne: #FBBF24;
+  --respire: #86B99B; --sommelle: #8E9DEC; --lunaison: #D882AB; --sillon: #E39A52; --sauve: #F2735F; --fredonne: #FBBF24; --esquisse: #67C3D4;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
   --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
@@ -133,7 +134,7 @@ h1 {
   text-wrap: balance;
 }
 .grad {
-  background: linear-gradient(95deg, var(--respire), var(--sommelle) 30%, var(--lunaison) 55%, var(--sillon) 70%, var(--sauve) 85%, var(--fredonne));
+  background: linear-gradient(95deg, var(--respire), var(--sommelle) 25%, var(--lunaison) 45%, var(--sillon) 62%, var(--sauve) 76%, var(--fredonne) 88%, var(--esquisse));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -172,6 +173,7 @@ h1 {
 .pebbles a[href="#sillon"] { --c: var(--sillon); }
 .pebbles a[href="#sauve"] { --c: var(--sauve); }
 .pebbles a[href="#fredonne"] { --c: var(--fredonne); }
+.pebbles a[href="#esquisse"] { --c: var(--esquisse); }
 
 /* 5. Titres et prose */
 h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 var(--s-5); text-wrap: balance; }
@@ -244,6 +246,7 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em
 #sillon { --a: var(--sillon); }
 #sauve { --a: var(--sauve); }
 #fredonne { --a: var(--fredonne); }
+#esquisse { --a: var(--esquisse); }
 
 /* Glyphes */
 .a-fill { fill: var(--a); }
@@ -299,6 +302,7 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em
 .card.c-sillon { --a: var(--sillon); }
 .card.c-sauve { --a: var(--sauve); }
 .card.c-fredonne { --a: var(--fredonne); }
+.card.c-esquisse { --a: var(--esquisse); }
 .card-head { display: flex; align-items: center; gap: var(--s-3); }
 .card-head img { width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0; object-fit: cover; }
 .card h3 { font-size: var(--step-2); line-height: 1.1; margin: 0; }
