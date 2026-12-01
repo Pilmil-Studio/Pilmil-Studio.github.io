@@ -10,3 +10,17 @@
 8. Presse : le tableau de chiffres est une liste de principes, les chemins d'images ne sont que du texte, aucune icône n'est montrée.
 9. Pied de page : séparateurs typographiques, liens trop serrés, avertissement peu distinct.
 10. Accessibilité : `aria-labelledby` pointant vers un identifiant décalé sur la page presse, pas de lien d'évitement, pas de règle d'impression.
+
+## Structure de l'accueil (refonte de décembre 2026)
+
+`index.html` et `en/index.html` ont les mêmes blocs : présentation et bandeau d'engagements (écrits une seule fois dans la page), cinq applis mises en avant (`.bento`), autres outils (`.tools`), « Comment nous travaillons » avec les dépliants, guides, questions, pied de page. Tout le style est dans `css/home.css`, partagé avec les pages presse.
+
+La couleur d'une appli se donne dans le HTML, sur un élément de classe `tinted` : `style="--accent:#3D4C97; --accent-dark:#8E9DEC"` (`--accent-dark` est facultatif). La feuille ne contient aucune règle propre à une appli. La couleur sert d'accent (bordure, fond léger) ; pour du texte ou un bouton, elle est mélangée à `--fg` afin de garder un contraste d'au moins 4,5:1.
+
+## Ajouter une appli
+
+1. Copier son icône dans `img/apps/<appli>.png` (512 px).
+2. Dans « Les autres outils » de `index.html` et `en/index.html`, copier un bloc `<li class="tool tinted">` entier, puis changer l'`id`, les couleurs, l'icône, le domaine, le nom, la ligne, le statut et le lien. La grille s'étend seule ; aucun CSS à écrire. Au-delà d'une dizaine de cartes, envisager un filtre.
+3. Pour la mettre en avant, utiliser plutôt un bloc `<li class="feature tinted">` dans `.bento` (la classe `big` l'élargit). La disposition est réglée pour cinq cartes, deux grandes puis trois ; avec un autre nombre, vérifier la dernière rangée. Captures dans `img/screens/` (WebP, 520 px de large au plus, version `-dark` si elle existe), avec un `alt` descriptif. Sans capture, dessiner une illustration et dire où en est l'appli.
+4. Compléter : liens « Sources et limites » et « Confidentialité », guides s'il y en a, JSON-LD, `sitemap.xml`, `robots.txt`, pages presse (carte, icône, nombre d'applis).
+5. N'écrire que ce que fait le code publié, avec les mentions de prudence pour la santé et les secours.
