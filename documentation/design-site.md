@@ -24,3 +24,5 @@ La couleur d'une appli se donne dans le HTML, sur un élément de classe `tinted
 3. Pour la mettre en avant, utiliser plutôt un bloc `<li class="feature tinted">` dans `.bento` (la classe `big` l'élargit). La disposition est réglée pour cinq cartes, deux grandes puis trois ; avec un autre nombre, vérifier la dernière rangée. Captures dans `img/screens/` (WebP, 520 px de large au plus, version `-dark` si elle existe), avec un `alt` descriptif. Sans capture, dessiner une illustration et dire où en est l'appli.
 4. Compléter : liens « Sources et limites » et « Confidentialité », guides s'il y en a, JSON-LD, `sitemap.xml`, `robots.txt`, pages presse (carte, icône, nombre d'applis).
 5. N'écrire que ce que fait le code publié, avec les mentions de prudence pour la santé et les secours.
+
+Couleurs : l'arc-en-ciel (bandeau haut, mot du titre, halos) vient de la palette de marque `--c1` à `--c7` dans `css/home.css` et ne change pas quand une appli arrive. Pour une nouvelle appli, ajouter aussi sa pastille (`ul.pebbles`) dans les deux accueils, avec ses couleurs en `style`.
