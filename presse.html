@@ -35,7 +35,7 @@
   <section class="wrap hero">
     <p class="kicker">Pilmil Studio · Dossier de presse</p>
     <h1>Pilmil Studio en bref</h1>
-    <p class="lead">Pilmil Studio publie sept applis gratuites et libres pour Android, sous licence MPL-2.0. Elles fonctionnent sans compte, sans traceur et sans permission d'accès à Internet. Chaque fonction repose sur une étude publiée ou sur un choix de conception assumé, et chaque site indique lequel.</p>
+    <p class="lead">Pilmil Studio publie sept applis gratuites et libres pour Android, sous licence MPL-2.0. Elles fonctionnent sans compte, sans traceur et sans permission d'accès à Internet. Chaque fonction repose sur une étude publiée ou sur un choix de conception, et chaque site indique lequel.</p>
   </section>
 
   <nav class="wrap toc" aria-label="Sommaire">
@@ -47,7 +47,7 @@
       <li><a href="#faq">Questions fréquentes</a></li>
       <li><a href="#citer">Texte à citer</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="#fabrication">Fabrication</a></li>
+      <li><a href="#fabrication">Développement</a></li>
     </ul>
   </nav>
 
@@ -75,14 +75,14 @@
       </li>
       <li class="card tinted" style="--accent:#3D4C97;--accent-dark:#8E9DEC">
         <div class="card-head"><img src="img/apps/sommelle.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Sommelle</h3></div>
-        <p><strong>À quoi elle sert :</strong> elle accompagne l'insomnie pendant sept semaines (une semaine d'observation, puis six semaines de programme), avec un agenda du sommeil, des bilans et de l'aide pour les nuits difficiles. Ce n'est pas un dispositif médical.</p>
+        <p><strong>À quoi elle sert :</strong> elle accompagne l'insomnie pendant sept semaines (une semaine d'observation, puis six semaines de programme), avec un agenda du sommeil, des bilans et de l'aide pour les nuits difficiles. Ceci n'est pas un dispositif médical.</p>
         <p><strong>Sur quoi elle s'appuie :</strong> « Un accompagnement inspiré de la thérapie cognitive et comportementale de l'insomnie ».</p>
         <p><strong>Catégorie :</strong> sommeil.</p>
         <p class="card-links"><a href="https://pilmil-studio.github.io/sommelle/">Site</a> <a href="https://github.com/Pilmil-Studio/sommelle">Code</a> <a href="https://github.com/Pilmil-Studio/sommelle/releases/latest">APK</a></p>
       </li>
       <li class="card tinted" style="--accent:#92406B;--accent-dark:#D882AB">
         <div class="card-head"><img src="img/apps/lunaison.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Lunaison</h3></div>
-        <p><strong>À quoi elle sert :</strong> elle suit les règles, les symptômes et l'humeur, décrit ce qui se passe à chaque phase du cycle et estime l'arrivée des prochaines règles. Elle s'adresse aux 13 ans et plus. Ce n'est pas un dispositif médical, ni une méthode de contraception.</p>
+        <p><strong>À quoi elle sert :</strong> elle suit les règles, les symptômes et l'humeur, décrit ce qui se passe à chaque phase du cycle et estime l'arrivée des prochaines règles. Elle s'adresse aux 13 ans et plus. Ceci n'est ni un dispositif médical, ni une méthode de contraception.</p>
         <p><strong>Sur quoi elle s'appuie :</strong> « chaque conseil de santé renvoie à une étude publiée, et quand les preuves sont faibles, l'appli le dit ».</p>
         <p><strong>Catégorie :</strong> santé.</p>
         <p class="card-links"><a href="https://pilmil-studio.github.io/lunaison/">Site</a> <a href="https://github.com/Pilmil-Studio/lunaison">Code</a> <a href="https://github.com/Pilmil-Studio/lunaison/releases/latest">APK</a></p>
@@ -159,15 +159,15 @@
     <div class="faq">
       <div>
         <h3>Pourquoi des applis gratuites et libres ?</h3>
-        <p>Parce que suivre son sommeil, son cycle, son attention ou apprendre les gestes qui sauvent ne devrait dépendre ni d'un abonnement ni de la revente de données personnelles. La gratuité supprime la barrière financière ; la licence libre MPL-2.0 garantit à chacun le droit d'auditer le code, de le réutiliser et d'assurer la pérennité des outils au sein d'une association à but non lucratif.</p>
+        <p>Parce que suivre son sommeil, son cycle, son attention ou apprendre les gestes qui sauvent ne devrait dépendre ni d'un abonnement ni de la revente de données personnelles. La gratuité supprime la barrière financière. La licence libre MPL-2.0 donne à chacun le droit d'auditer le code, de le réutiliser et d'assurer la pérennité des outils au sein d'une association à but non lucratif.</p>
       </div>
       <div>
         <h3>Pourquoi fonctionner sans Internet ?</h3>
-        <p>Aucune de ces tâches n'a besoin d'un serveur distant pour fonctionner. Retirer la permission <code>INTERNET</code> du manifeste Android apporte une garantie technique vérifiable — plus forte qu'une simple promesse de confidentialité : rien ne peut être envoyé à l'extérieur, et chaque appli reste utilisable au fond du jardin, en sous-sol ou en zone blanche.</p>
+        <p>Aucune de ces tâches n'a besoin d'un serveur distant pour fonctionner. Retirer la permission <code>INTERNET</code> du manifeste Android se vérifie techniquement et vaut mieux qu'une promesse de confidentialité. Rien ne peut être envoyé à l'extérieur, et chaque appli reste utilisable au fond du jardin, en sous-sol ou en zone blanche.</p>
       </div>
       <div>
         <h3>Quelle place pour l'IA ?</h3>
-        <p>Il faut distinguer la fabrication des applis de leur fonctionnement. Pour le développement, une partie du code est rédigée avec l'aide d'un assistant d'IA, puis relue, testée sur appareil réel et maintenue par les membres de l'association. Dans les applis elles-mêmes, il n'y a ni modèle génératif ni appel réseau : seule Sillon embarque un modèle local de reconnaissance photo sur l'appareil (à titre indicatif) ; toutes les autres reposent sur des algorithmes déterministes.</p>
+        <p>Le développement des applis et leur fonctionnement sont deux choses différentes. Pour le développement, nous écrivons une partie du code avec l'aide d'un assistant d'IA, puis les membres de l'association le relisent, le testent sur un appareil réel et le maintiennent. Dans les applis elles-mêmes, il n'y a ni modèle génératif ni appel réseau : seule Sillon embarque un modèle local de reconnaissance photo sur l'appareil (à titre indicatif) ; toutes les autres reposent sur des algorithmes déterministes.</p>
       </div>
       <div>
         <h3>Comment sont choisies les sources ?</h3>
@@ -195,7 +195,7 @@
     </section>
 
     <section class="sec" id="fabrication" aria-labelledby="fabrication-titre">
-        <h2 id="fabrication-titre">Fabrication</h2>
+        <h2 id="fabrication-titre">Développement</h2>
     <div class="prose">
       <p>Pilmil Studio est une association loi 1901 (déclaration en cours), et le code est écrit avec l'aide d'un assistant d'intelligence artificielle puis relu et maintenu par ses membres.</p>
     </div>

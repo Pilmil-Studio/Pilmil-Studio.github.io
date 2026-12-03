@@ -35,7 +35,7 @@
   <section class="wrap hero">
     <p class="kicker">Pilmil Studio · Press kit</p>
     <h1>Pilmil Studio in brief</h1>
-    <p class="lead">Pilmil Studio publishes seven free, open-source apps for Android, under the MPL-2.0 licence. They work without an account, without trackers and without permission to access the Internet. Each feature rests on published research or on a stated design choice, and each website says which.</p>
+    <p class="lead">Pilmil Studio publishes seven free, open-source apps for Android, under the MPL-2.0 licence. They work without an account, without trackers and without permission to access the Internet. Each feature rests on published research or on a design choice, and each website says which.</p>
   </section>
 
   <nav class="wrap toc" aria-label="Contents">
@@ -47,7 +47,7 @@
       <li><a href="#faq">Frequently asked questions</a></li>
       <li><a href="#citer">Short text to quote</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="#fabrication">How they are made</a></li>
+      <li><a href="#fabrication">Development</a></li>
     </ul>
   </nav>
 
@@ -75,14 +75,14 @@
       </li>
       <li class="card tinted" style="--accent:#3D4C97;--accent-dark:#8E9DEC">
         <div class="card-head"><img src="../img/apps/sommelle.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Sommelle</h3></div>
-        <p><strong>What it is for:</strong> it supports you through insomnia over seven weeks (one week of observation, then six weeks of programme), with a sleep diary, periodic reviews and help for difficult nights. It is not a medical device.</p>
+        <p><strong>What it is for:</strong> it supports you through insomnia over seven weeks (one week of observation, then six weeks of programme), with a sleep diary, periodic reviews and help for difficult nights. This is not a medical device.</p>
         <p><strong>What it rests on:</strong> "Cognitive behavioral therapy for insomnia is the first treatment advised by European and American guidelines, before sleeping pills."</p>
         <p><strong>Category:</strong> sleep.</p>
         <p class="card-links"><a href="https://pilmil-studio.github.io/sommelle/en/">Website</a> <a href="https://github.com/Pilmil-Studio/sommelle">Source code</a> <a href="https://github.com/Pilmil-Studio/sommelle/releases/latest">APK</a></p>
       </li>
       <li class="card tinted" style="--accent:#92406B;--accent-dark:#D882AB">
         <div class="card-head"><img src="../img/apps/lunaison.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Lunaison</h3></div>
-        <p><strong>What it is for:</strong> it tracks periods, symptoms and mood, explains what happens in each phase of the cycle and estimates the next periods. It is intended for people aged 13 and over. It is not a medical device, nor a method of contraception.</p>
+        <p><strong>What it is for:</strong> it tracks periods, symptoms and mood, explains what happens in each phase of the cycle and estimates the next periods. It is intended for people aged 13 and over. This is not a medical device or a method of contraception.</p>
         <p><strong>What it rests on:</strong> "every health tip links to a published study, and when the evidence is weak, the app says so."</p>
         <p><strong>Category:</strong> health.</p>
         <p class="card-links"><a href="https://pilmil-studio.github.io/lunaison/en/">Website</a> <a href="https://github.com/Pilmil-Studio/lunaison">Source code</a> <a href="https://github.com/Pilmil-Studio/lunaison/releases/latest">APK</a></p>
@@ -159,15 +159,15 @@
     <div class="faq">
       <div>
         <h3>Why free and open source?</h3>
-        <p>Tracking sleep, a menstrual cycle, screen habits, or learning first aid should not require a subscription or trading intimate data. Making the apps free removes the paywall; publishing them under the MPL-2.0 licence lets anyone audit the code, reuse it, and keep these tools independent under a non-profit association.</p>
+        <p>Tracking sleep, a menstrual cycle, screen habits, or learning first aid should not require a subscription or trading intimate data. Making the apps free removes the paywall. Publishing them under the MPL-2.0 licence lets anyone audit the code, reuse it, and keep these tools independent under a non-profit association.</p>
       </div>
       <div>
         <h3>Why work without the Internet?</h3>
-        <p>None of these tasks actually need a remote server. Removing the <code>INTERNET</code> permission from the Android manifest provides a verifiable technical guarantee — stronger than any privacy policy promise: nothing can leave the device, and every app keeps working in basements, gardens, or dead zones.</p>
+        <p>None of these tasks need a remote server. Removing the <code>INTERNET</code> permission from the Android manifest can be checked technically, and it counts for more than a privacy policy promise. Nothing can leave the device, and every app keeps working in basements, gardens, or dead zones.</p>
       </div>
       <div>
         <h3>What role does AI play?</h3>
-        <p>We separate how the apps are built from how they run. During development, part of the code is drafted with an AI assistant, then reviewed, tested on real devices, and maintained by the association's members. Inside the apps themselves, there is no generative AI and no cloud inference: only Sillon includes an optional on-device plant photo classifier (indicative aid); all other apps run deterministic local algorithms.</p>
+        <p>How the apps are built and how they run are two separate things. During development, we draft part of the code with an AI assistant, then the association's members review it, test it on real devices and maintain it. Inside the apps themselves, there is no generative AI and no cloud inference: only Sillon includes an optional on-device plant photo classifier (indicative aid); all other apps run deterministic local algorithms.</p>
       </div>
       <div>
         <h3>How are the sources chosen?</h3>
@@ -195,7 +195,7 @@
     </section>
 
     <section class="sec" id="fabrication" aria-labelledby="fabrication-titre">
-        <h2 id="fabrication-titre">How they are made</h2>
+        <h2 id="fabrication-titre">Development</h2>
     <div class="prose">
       <p>Pilmil Studio is a French non-profit association (loi 1901, registration in progress), and the code is written with the help of an AI assistant, then reviewed and maintained by its members.</p>
     </div>
