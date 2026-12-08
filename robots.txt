@@ -1,9 +1,9 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pilmil-studio.github.io/sitemap.xml
-Sitemap: https://pilmil-studio.github.io/lunaison/sitemap.xml
-Sitemap: https://pilmil-studio.github.io/sommelle/sitemap.xml
-Sitemap: https://pilmil-studio.github.io/respire/sitemap.xml
-Sitemap: https://pilmil-studio.github.io/sillon/sitemap.xml
-Sitemap: https://pilmil-studio.github.io/fredonne/sitemap.xml
+Sitemap: https://pilmil.org/sitemap.xml
+Sitemap: https://lunaison.pilmil.org/sitemap.xml
+Sitemap: https://sommelle.pilmil.org/sitemap.xml
+Sitemap: https://respire.pilmil.org/sitemap.xml
+Sitemap: https://sillon.pilmil.org/sitemap.xml
+Sitemap: https://fredonne.pilmil.org/sitemap.xml
