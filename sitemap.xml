@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://pilmil-studio.github.io/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil-studio.github.io/"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil-studio.github.io/en/"/></url>
-  <url><loc>https://pilmil-studio.github.io/en/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil-studio.github.io/"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil-studio.github.io/en/"/></url>
-  <url><loc>https://pilmil-studio.github.io/presse.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil-studio.github.io/presse.html"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil-studio.github.io/en/press.html"/></url>
-  <url><loc>https://pilmil-studio.github.io/en/press.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil-studio.github.io/presse.html"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil-studio.github.io/en/press.html"/></url>
-  <url><loc>https://pilmil-studio.github.io/lunaison/</loc></url>
-  <url><loc>https://pilmil-studio.github.io/lunaison/en/</loc></url>
-  <url><loc>https://pilmil-studio.github.io/sommelle/</loc></url>
-  <url><loc>https://pilmil-studio.github.io/sommelle/en/</loc></url>
-  <url><loc>https://pilmil-studio.github.io/respire/</loc></url>
-  <url><loc>https://pilmil-studio.github.io/respire/fr/</loc></url>
-  <url><loc>https://pilmil-studio.github.io/sauve/</loc></url>
-  <url><loc>https://pilmil-studio.github.io/sauve/en/</loc></url>
-  <url><loc>https://pilmil-studio.github.io/sillon/</loc></url>
-  <url><loc>https://pilmil-studio.github.io/fredonne/</loc></url>
-  <url><loc>https://pilmil-studio.github.io/esquisse/</loc></url>
+  <url><loc>https://pilmil.org/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/"/></url>
+  <url><loc>https://pilmil.org/en/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/"/></url>
+  <url><loc>https://pilmil.org/presse.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/presse.html"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/press.html"/></url>
+  <url><loc>https://pilmil.org/en/press.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/presse.html"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/press.html"/></url>
+  <url><loc>https://lunaison.pilmil.org/</loc></url>
+  <url><loc>https://lunaison.pilmil.org/en/</loc></url>
+  <url><loc>https://sommelle.pilmil.org/</loc></url>
+  <url><loc>https://sommelle.pilmil.org/en/</loc></url>
+  <url><loc>https://respire.pilmil.org/</loc></url>
+  <url><loc>https://respire.pilmil.org/fr/</loc></url>
+  <url><loc>https://sauve.pilmil.org/</loc></url>
+  <url><loc>https://sauve.pilmil.org/en/</loc></url>
+  <url><loc>https://sillon.pilmil.org/</loc></url>
+  <url><loc>https://fredonne.pilmil.org/</loc></url>
+  <url><loc>https://esquisse.pilmil.org/</loc></url>
 </urlset>
