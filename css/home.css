@@ -110,6 +110,7 @@ code { font-size: 0.88em; padding: 0.1em 0.35em; border-radius: 6px; background:
 /* 3. En-tête */
 .top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding-block: var(--s-4); }
 .mark { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); letter-spacing: -0.01em; text-decoration: none; }
+.mark picture { display: contents; }
 .mark img { display: block; width: 28px; height: 28px; }
 .top a.gh { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s-3); font-size: var(--step--1); color: var(--muted); }
 .top a.gh:hover { color: var(--fg); }
@@ -127,7 +128,9 @@ h1 {
   max-width: 13em;
   text-wrap: balance;
 }
-.grad { background: var(--arc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .grad { background: var(--arc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+}
 .pebbles { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
 .pebbles a { display: inline-flex; align-items: center; gap: 9px; min-height: var(--tap); padding: 0 var(--s-4) 0 var(--s-3); border: 1px solid color-mix(in srgb, var(--a) 45%, var(--line)); border-radius: var(--r-pill); background: color-mix(in srgb, var(--a) 12%, var(--surface)); text-decoration: none; font-weight: 600; font-size: var(--step--1); }
 .pebbles a:hover { border-color: var(--a); background: color-mix(in srgb, var(--a) 22%, var(--surface)); }
