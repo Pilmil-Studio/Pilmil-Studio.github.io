@@ -291,8 +291,10 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em
 
 .quote { position: relative; margin: 0; padding: var(--s-5); border: 1.5px solid var(--fg); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-1); max-width: calc(var(--measure) + 3rem); }
 .quote p { margin: 0; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.45; user-select: all; -webkit-user-select: all; }
-.quote .copy-btn { margin-top: var(--s-4); min-height: var(--tap); padding: 0 var(--s-5); border: 1.5px solid var(--fg); border-radius: var(--r-pill); background: var(--fg); color: var(--bg); font: inherit; font-weight: 600; font-size: var(--step--1); cursor: pointer; transition: box-shadow var(--ease); }
+.quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
+.quote .copy-btn { margin-top: 0; min-height: var(--tap); padding: 0 var(--s-5); border: 1.5px solid var(--fg); border-radius: var(--r-pill); background: var(--fg); color: var(--bg); font: inherit; font-weight: 600; font-size: var(--step--1); cursor: pointer; transition: box-shadow var(--ease); }
 .quote .copy-btn:hover { box-shadow: var(--shadow-2); }
+.quote .copy-status { font-size: var(--step--1); font-weight: 600; color: var(--muted); }
 
 /* 9. Pied de page */
 .foot { border-top: 1px solid var(--line); padding-block: var(--s-6) var(--s-7); display: grid; gap: var(--s-4); color: var(--muted); font-size: var(--step--1); }
@@ -310,7 +312,7 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em
 }
 @media print {
   body { background: #fff; color: #000; font-size: 11pt; }
-  .toc, .top .gh, .cta, .copy-btn, .stage { display: none; }
+  .toc, .top .gh, .cta, .copy-btn, .quote-actions, .stage { display: none; }
   .card, .stats li, .quote, .feature, .tool, .way, .guide { box-shadow: none; break-inside: avoid; }
   .sec { break-inside: auto; }
   a { text-decoration: underline; }

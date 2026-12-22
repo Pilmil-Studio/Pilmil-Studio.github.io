@@ -183,7 +183,7 @@
 
     <section class="sec" id="citer" aria-labelledby="citer-titre">
         <h2 id="citer-titre">Texte court à citer</h2>
-    <blockquote class="quote" data-copy="Copier le texte" data-done="Texte copié">
+    <blockquote class="quote" data-copy="Copier le texte" data-done="Texte copié" data-error="Copie impossible — sélectionnez le texte">
       <p>Pilmil Studio est une association loi 1901 (déclaration en cours). Elle publie sept applis gratuites et libres pour Android, sous licence MPL-2.0 : elles fonctionnent sans compte, sans traceur et sans permission d'accès à Internet. Le code est écrit avec l'aide d'un assistant d'intelligence artificielle, puis relu et maintenu par ses membres.</p>
     </blockquote>
     </section>
@@ -210,7 +210,7 @@
 </footer>
 <script>
 /* Bouton de copie : ajouté seulement si le navigateur sait copier ; sans lui, le texte reste sélectionnable d'un clic. */
-(function(){var q=document.querySelector('.quote');if(!q||!navigator.clipboard)return;var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=q.dataset.copy;b.addEventListener('click',function(){navigator.clipboard.writeText(q.querySelector('p').textContent.trim()).then(function(){b.textContent=q.dataset.done;setTimeout(function(){b.textContent=q.dataset.copy},2000)})});q.appendChild(b)})();
+(function(){var q=document.querySelector('.quote'),p=q&&q.querySelector('p');if(!q||!p||!navigator.clipboard||!navigator.clipboard.writeText)return;var w=document.createElement('div');w.className='quote-actions';var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=q.dataset.copy;var s=document.createElement('span');s.className='copy-status';s.setAttribute('role','status');s.setAttribute('aria-live','polite');var t=0;function msg(text,delay){clearTimeout(t);s.textContent='';s.textContent=text;t=setTimeout(function(){s.textContent=''},delay)}function selectQuote(){try{var r=document.createRange(),sel=window.getSelection();r.selectNodeContents(p);sel.removeAllRanges();sel.addRange(r)}catch(e){}}b.addEventListener('click',function(){try{Promise.resolve(navigator.clipboard.writeText(p.textContent.trim())).then(function(){msg(q.dataset.done,2000)},function(){selectQuote();msg(q.dataset.error,4000)})}catch(e){selectQuote();msg(q.dataset.error,4000)}});w.appendChild(b);w.appendChild(s);q.appendChild(w)})();
 </script>
 </body>
 </html>
