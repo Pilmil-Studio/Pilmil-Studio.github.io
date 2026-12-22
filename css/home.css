@@ -93,7 +93,7 @@ body {
 }
 body::before { content: ""; display: block; height: 5px; background: var(--arc); }
 img { max-width: 100%; height: auto; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; overflow-wrap: anywhere; transition: color var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease); }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; border-radius: 6px; }
 code { font-size: 0.88em; padding: 0.1em 0.35em; border-radius: 6px; background: color-mix(in srgb, var(--fg) 7%, transparent); overflow-wrap: anywhere; }
@@ -125,6 +125,7 @@ h1 {
   letter-spacing: -0.03em;
   margin: 0;
   max-width: 13em;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 .grad { background: var(--arc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -153,8 +154,8 @@ h1 {
 .pledges li:nth-child(4n)::before { background: var(--c2); }
 
 /* 5. Titres et prose */
-h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 var(--s-5); text-wrap: balance; }
-h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 var(--s-5); overflow-wrap: anywhere; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .prose p { max-width: var(--measure); margin: 0 0 1em; }
 .prose p:last-child { margin-bottom: 0; }
 .prose > h3 { font-size: var(--step-1); margin: var(--s-5) 0 var(--s-2); }
@@ -283,8 +284,8 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em
 .paths { max-width: var(--measure); margin: 0 0 1em; padding-left: 1.2em; }
 .paths li { margin-bottom: var(--s-2); }
 
-.faq { display: grid; gap: var(--s-5); max-width: var(--measure); }
-.faq > div { padding-left: var(--s-4); border-left: 3px solid var(--line); }
+.faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); max-width: var(--measure); }
+.faq > div { min-width: 0; padding-left: var(--s-4); border-left: 3px solid var(--line); }
 .faq h3 { font-size: var(--step-1); margin: 0 0 var(--s-2); }
 .faq p { margin: 0; }
 
