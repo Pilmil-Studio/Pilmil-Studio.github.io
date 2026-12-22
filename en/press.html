@@ -27,7 +27,7 @@
 <body>
 <a class="skip" href="#top">Skip to content</a>
 <header class="wrap top">
-  <a class="mark" href="./"><img src="../img/pilmil-ilot.svg" alt="" width="28" height="28">Pilmil Studio</a>
+  <a class="mark" href="./"><picture><source srcset="../img/pilmil-ilot-dark.svg" media="(prefers-color-scheme: dark)"><img src="../img/pilmil-ilot.svg" alt="" width="28" height="28"></picture>Pilmil Studio</a>
   <a class="gh" href="../presse.html" lang="fr" hreflang="fr">Français</a>
 </header>
 
@@ -121,7 +121,7 @@
     <section class="sec" id="disponibilite" aria-labelledby="disponibilite-titre">
         <h2 id="disponibilite-titre">Availability</h2>
     <div class="prose">
-      <p>The apps are available on Google Play and as APKs from the releases page of each GitHub repository. The iPhone versions are in development.</p>
+      <p>The apps are available on Google Play and as APKs from the releases page of each GitHub repository. iPhone versions are in development for most apps; Esquisse is Android-only.</p>
     </div>
     </section>
 
@@ -183,7 +183,7 @@
 
     <section class="sec" id="citer" aria-labelledby="citer-titre">
         <h2 id="citer-titre">Short text to quote</h2>
-    <blockquote class="quote" data-copy="Copy the text" data-done="Text copied">
+    <blockquote class="quote" data-copy="Copy the text" data-done="Text copied" data-error="Copy failed — select the text">
       <p>Pilmil Studio is a French non-profit association (<span lang="fr">association loi 1901</span>, registration in progress). It publishes seven free, open-source Android apps under the MPL-2.0 licence: they work without an account, without trackers and without permission to access the Internet. The code is written with the help of an AI assistant, then reviewed and maintained by its members.</p>
     </blockquote>
     </section>
@@ -210,7 +210,7 @@
 </footer>
 <script>
 /* Bouton de copie : ajouté seulement si le navigateur sait copier ; sans lui, le texte reste sélectionnable d'un clic. */
-(function(){var q=document.querySelector('.quote');if(!q||!navigator.clipboard)return;var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=q.dataset.copy;b.addEventListener('click',function(){navigator.clipboard.writeText(q.querySelector('p').textContent.trim()).then(function(){b.textContent=q.dataset.done;setTimeout(function(){b.textContent=q.dataset.copy},2000)})});q.appendChild(b)})();
+(function(){var q=document.querySelector('.quote'),p=q&&q.querySelector('p');if(!q||!p||!navigator.clipboard||!navigator.clipboard.writeText)return;var w=document.createElement('div');w.className='quote-actions';var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=q.dataset.copy;var s=document.createElement('span');s.className='copy-status';s.setAttribute('role','status');s.setAttribute('aria-live','polite');var t=0;function msg(text,delay){clearTimeout(t);s.textContent='';s.textContent=text;t=setTimeout(function(){s.textContent=''},delay)}function selectQuote(){try{var r=document.createRange(),sel=window.getSelection();r.selectNodeContents(p);sel.removeAllRanges();sel.addRange(r)}catch(e){}}b.addEventListener('click',function(){try{Promise.resolve(navigator.clipboard.writeText(p.textContent.trim())).then(function(){msg(q.dataset.done,2000)},function(){selectQuote();msg(q.dataset.error,4000)})}catch(e){selectQuote();msg(q.dataset.error,4000)}});w.appendChild(b);w.appendChild(s);q.appendChild(w)})();
 </script>
 </body>
 </html>

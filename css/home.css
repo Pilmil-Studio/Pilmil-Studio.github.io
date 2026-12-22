@@ -93,7 +93,7 @@ body {
 }
 body::before { content: ""; display: block; height: 5px; background: var(--arc); }
 img { max-width: 100%; height: auto; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; overflow-wrap: anywhere; transition: color var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease); }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; border-radius: 6px; }
 code { font-size: 0.88em; padding: 0.1em 0.35em; border-radius: 6px; background: color-mix(in srgb, var(--fg) 7%, transparent); overflow-wrap: anywhere; }
@@ -110,6 +110,7 @@ code { font-size: 0.88em; padding: 0.1em 0.35em; border-radius: 6px; background:
 /* 3. En-tête */
 .top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding-block: var(--s-4); }
 .mark { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); letter-spacing: -0.01em; text-decoration: none; }
+.mark picture { display: contents; }
 .mark img { display: block; width: 28px; height: 28px; }
 .top a.gh { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s-3); font-size: var(--step--1); color: var(--muted); }
 .top a.gh:hover { color: var(--fg); }
@@ -125,9 +126,12 @@ h1 {
   letter-spacing: -0.03em;
   margin: 0;
   max-width: 13em;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
-.grad { background: var(--arc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .grad { background: var(--arc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+}
 .pebbles { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
 .pebbles a { display: inline-flex; align-items: center; gap: 9px; min-height: var(--tap); padding: 0 var(--s-4) 0 var(--s-3); border: 1px solid color-mix(in srgb, var(--a) 45%, var(--line)); border-radius: var(--r-pill); background: color-mix(in srgb, var(--a) 12%, var(--surface)); text-decoration: none; font-weight: 600; font-size: var(--step--1); }
 .pebbles a:hover { border-color: var(--a); background: color-mix(in srgb, var(--a) 22%, var(--surface)); }
@@ -153,8 +157,8 @@ h1 {
 .pledges li:nth-child(4n)::before { background: var(--c2); }
 
 /* 5. Titres et prose */
-h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 var(--s-5); text-wrap: balance; }
-h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 var(--s-5); overflow-wrap: anywhere; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .prose p { max-width: var(--measure); margin: 0 0 1em; }
 .prose p:last-child { margin-bottom: 0; }
 .prose > h3 { font-size: var(--step-1); margin: var(--s-5) 0 var(--s-2); }
@@ -283,15 +287,17 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em
 .paths { max-width: var(--measure); margin: 0 0 1em; padding-left: 1.2em; }
 .paths li { margin-bottom: var(--s-2); }
 
-.faq { display: grid; gap: var(--s-5); max-width: var(--measure); }
-.faq > div { padding-left: var(--s-4); border-left: 3px solid var(--line); }
+.faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); max-width: var(--measure); }
+.faq > div { min-width: 0; padding-left: var(--s-4); border-left: 3px solid var(--line); }
 .faq h3 { font-size: var(--step-1); margin: 0 0 var(--s-2); }
 .faq p { margin: 0; }
 
 .quote { position: relative; margin: 0; padding: var(--s-5); border: 1.5px solid var(--fg); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-1); max-width: calc(var(--measure) + 3rem); }
 .quote p { margin: 0; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.45; user-select: all; -webkit-user-select: all; }
-.quote .copy-btn { margin-top: var(--s-4); min-height: var(--tap); padding: 0 var(--s-5); border: 1.5px solid var(--fg); border-radius: var(--r-pill); background: var(--fg); color: var(--bg); font: inherit; font-weight: 600; font-size: var(--step--1); cursor: pointer; transition: box-shadow var(--ease); }
+.quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
+.quote .copy-btn { margin-top: 0; min-height: var(--tap); padding: 0 var(--s-5); border: 1.5px solid var(--fg); border-radius: var(--r-pill); background: var(--fg); color: var(--bg); font: inherit; font-weight: 600; font-size: var(--step--1); cursor: pointer; transition: box-shadow var(--ease); }
 .quote .copy-btn:hover { box-shadow: var(--shadow-2); }
+.quote .copy-status { font-size: var(--step--1); font-weight: 600; color: var(--muted); }
 
 /* 9. Pied de page */
 .foot { border-top: 1px solid var(--line); padding-block: var(--s-6) var(--s-7); display: grid; gap: var(--s-4); color: var(--muted); font-size: var(--step--1); }
@@ -309,7 +315,7 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em
 }
 @media print {
   body { background: #fff; color: #000; font-size: 11pt; }
-  .toc, .top .gh, .cta, .copy-btn, .stage { display: none; }
+  .toc, .top .gh, .cta, .copy-btn, .quote-actions, .stage { display: none; }
   .card, .stats li, .quote, .feature, .tool, .way, .guide { box-shadow: none; break-inside: avoid; }
   .sec { break-inside: auto; }
   a { text-decoration: underline; }
