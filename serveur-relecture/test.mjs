@@ -27,7 +27,7 @@ function monde(extra = {}) {
 
 const avis = (n = 1, extra = {}) => ({
   relecteur: uuid(n), phrase: P1, avis: 'oui', proposition: '', remarque: '',
-  parle: 'quotidien', region: 'Tahiti', nom: 'Test', accord: true, ...extra,
+  parle: 'quotidien', region: 'Tahiti', nom: 'Test', accord: true, partage: false, ...extra,
 });
 const lignes = (db, sql = 'SELECT * FROM avis ORDER BY relecteur, phrase') => db.prepare(sql).all().map((l) => ({ ...l }));
 
@@ -68,6 +68,8 @@ test('refus de validation', async () => {
     'avis hors liste': avis(1, { avis: 'peut-etre' }),
     'parle hors liste': avis(1, { parle: 'jamais' }),
     'accord absent': (() => { const a = avis(1); delete a.accord; return a; })(),
+    'partage absent': (() => { const a = avis(1); delete a.partage; return a; })(),
+    'partage texte': avis(1, { partage: 'oui' }),
     'accord faux': avis(1, { accord: false }),
     'accord texte': avis(1, { accord: 'true' }),
     'proposition trop longue': avis(1, { proposition: 'a'.repeat(301) }),
@@ -165,7 +167,7 @@ test('limitation : 429 avec l\'IP comme clé, rien d\'écrit', async () => {
 
 test('plafond global : 503 au-delà de 3000 lignes en 24 h', async () => {
   const { db, appeler } = monde();
-  const ins = db.prepare("INSERT INTO avis VALUES (?, ?, 'oui', NULL, NULL, 'quotidien', NULL, NULL, ?, ?)");
+  const ins = db.prepare("INSERT INTO avis VALUES (?, ?, 'oui', NULL, NULL, 'quotidien', 0, NULL, NULL, ?, ?)");
   const maintenant = new Date().toISOString();
   db.exec('BEGIN');
   for (let i = 0; i < 2999; i++) ins.run(uuid(1000 + i), P1, maintenant, maintenant);
@@ -174,6 +176,9 @@ test('plafond global : 503 au-delà de 3000 lignes en 24 h', async () => {
   const r = await appeler('POST', avis(2));
   assert.equal(r.status, 503);
   assert.deepEqual(await r.json(), { erreur: 'Service saturé, réessayez plus tard.' });
+  // Une réponse existante reste modifiable au plafond : l'accord peut être retiré.
+  assert.equal((await appeler('POST', avis(1, { partage: true }))).status, 204);
+  assert.equal((await appeler('POST', avis(1, { partage: false }))).status, 204);
   // Les lignes de plus de 24 h ne comptent pas.
   db.exec("UPDATE avis SET cree_le = '2020-01-01T00:00:00.000Z' WHERE relecteur < '00000000-0000-4000-8000-000000002000'");
   assert.equal((await appeler('POST', avis(3))).status, 204);
@@ -212,7 +217,18 @@ test('aucune injection SQL par les textes', async () => {
 
 test('les contraintes de la base refusent aussi les valeurs hors liste', () => {
   const { db } = monde();
-  assert.throws(() => db.exec("INSERT INTO avis VALUES ('00000000-0000-4000-8000-000000000001', 'p', 'bof', NULL, NULL, 'quotidien', NULL, NULL, 'a', 'a')"));
+  assert.throws(() => db.exec("INSERT INTO avis VALUES ('00000000-0000-4000-8000-000000000001', 'p', 'bof', NULL, NULL, 'quotidien', 0, NULL, NULL, 'a', 'a')"));
+});
+
+test('partage SQL : seulement avec accord, sans nom, île, code ni date ; accord retiré pris en compte', async () => {
+  const { db, appeler } = monde();
+  await appeler('POST', avis(1, { partage: true, proposition: 'Oui partagé' }));
+  await appeler('POST', avis(2, { partage: false, proposition: 'Non partagé' }));
+  let l = lignes(db, lire('partage.sql'));
+  assert.deepEqual(l, [{ phrase: P1, avis: 'oui', parle: 'quotidien', proposition: 'Oui partagé', remarque: null }]);
+  await appeler('POST', avis(1, { partage: false }));
+  l = lignes(db, lire('partage.sql'));
+  assert.equal(l.length, 0);
 });
 
 test('résumé SQL : accord, a_revoir, égalité, apprends non comptés, passe hors total', async () => {

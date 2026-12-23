@@ -15,6 +15,7 @@ let serie = null;
 let ordre = [];
 let position = 0;
 const enCours = new Set();
+let effacementEnCours = false;
 
 /* Stockage */
 
@@ -99,9 +100,16 @@ function melanger(liste, cle) {
 
 /* Envoi au service */
 
+// AbortSignal.timeout manque aux navigateurs plus anciens.
+function delai(ms) {
+  const c = new AbortController();
+  setTimeout(() => c.abort(), ms);
+  return c.signal;
+}
+
 async function envoyer(phrase) {
   const r = etat.reponses[phrase];
-  if (!r || r.envoyee || enCours.has(phrase)) return;
+  if (!r || r.envoyee || enCours.has(phrase) || effacementEnCours) return;
   enCours.add(phrase);
   const rev = r.rev;
   let issue = 'plus-tard';
@@ -111,7 +119,7 @@ async function envoyer(phrase) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(r.donnees),
       credentials: 'omit',
-      signal: AbortSignal.timeout(10000),
+      signal: delai(10000),
     });
     if (rep.ok) issue = 'ok';
     else if (rep.status !== 429 && rep.status < 500) issue = rep.status;
@@ -166,7 +174,10 @@ function afficherStatut() {
   const b = bilan();
   $('statut-texte').textContent = messageAttente(b);
   $('reessayer-phrase').hidden = b.attente === 0;
-  if (!ecrans.fin.hidden) afficherFin();
+  if (!ecrans.fin.hidden) {
+    afficherFin();
+    afficherSignature();
+  }
 }
 
 /* Accueil */
@@ -174,30 +185,30 @@ function afficherStatut() {
 function profilDepuisFormulaire() {
   return {
     parle: document.querySelector('input[name="parle"]:checked')?.value || '',
-    region: $('region').value.trim(),
-    nom: $('nom').value.trim(),
+    partage: $('partage').checked,
+    region: etat.profil?.region || '',
+    nom: etat.profil?.nom || '',
   };
 }
 
 function remplirAccueil() {
   const p = etat.profil;
   for (const radio of document.querySelectorAll('input[name="parle"]')) radio.checked = !!p && radio.value === p.parle;
-  $('region').value = p?.region || '';
-  $('nom').value = p?.nom || '';
   $('accord').checked = !!p;
-  dessinerSeries($('liste-series'), false);
+  $('partage').checked = !!p?.partage;
+  dessinerSeries();
 }
 
 function relues(s) {
   return s.phrases.filter((p) => etat.reponses[p.id]).length;
 }
 
-function dessinerSeries(liste, seulementNonFinies) {
+function dessinerSeries() {
+  const liste = $('liste-series');
   liste.replaceChildren();
   if (!catalogue) return;
   for (const s of catalogue.series) {
     const n = relues(s);
-    if (seulementNonFinies && n === s.phrases.length) continue;
     const li = document.createElement('li');
     const bouton = document.createElement('button');
     bouton.type = 'button';
@@ -211,7 +222,7 @@ function dessinerSeries(liste, seulementNonFinies) {
     if (n) texte += `, ${n} ${n > 1 ? 'déjà relues' : 'déjà relue'}`;
     info.textContent = texte;
     bouton.append(titre, info);
-    bouton.addEventListener('click', () => (seulementNonFinies ? demarrer(s.id) : valider(s.id)));
+    bouton.addEventListener('click', () => valider(() => demarrer(s.id)));
     li.append(bouton);
     liste.append(li);
   }
@@ -223,20 +234,38 @@ function erreurChamp(id, message) {
   e.hidden = !message;
 }
 
-function valider(idSerie) {
+function valider(suite) {
   const p = profilDepuisFormulaire();
   const accord = $('accord').checked;
   erreurChamp('erreur-parle', p.parle ? '' : 'Indiquez comment vous parlez tahitien.');
   erreurChamp('erreur-accord', accord ? '' : 'Cochez cette case pour continuer.');
   if (!p.parle) return document.querySelector('input[name="parle"]').focus();
   if (!accord) return $('accord').focus();
+  $('message-accueil').hidden = true;
   etat.relecteur ||= nouveauCode();
+  // Un accord retiré ou ajouté vaut aussi pour les réponses déjà données.
+  if (etat.profil && etat.profil.partage !== p.partage) renvoyerAvec({ partage: p.partage });
   etat.profil = p;
   sauver();
-  demarrer(idSerie);
+  envoyerEnAttente(false);
+  suite();
 }
 
 /* Relecture */
+
+function nonRelues() {
+  const toutes = catalogue ? catalogue.series.flatMap((s) => s.phrases) : [];
+  return melanger(toutes, `${etat.relecteur}:toutes`).filter((p) => !etat.reponses[p.id]);
+}
+
+function demarrerCourte() {
+  if (!catalogue) return;
+  ordre = nonRelues().slice(0, 3);
+  if (!ordre.length) return finir();
+  serie = { titre: 'Relire le tahitien' };
+  position = 0;
+  afficherPhrase();
+}
 
 function demarrer(idSerie) {
   serie = catalogue.series.find((s) => s.id === idSerie);
@@ -285,12 +314,19 @@ function enregistrer(phrase, avis) {
     region: etat.profil.region,
     nom: etat.profil.nom,
     accord: true,
+    partage: etat.profil.partage === true,
   };
   const avant = etat.reponses[phrase];
   if (avant?.envoyee && JSON.stringify(avant.donnees) === JSON.stringify(donnees)) return;
   etat.reponses[phrase] = { donnees, envoyee: false, refus: 0, rev: (avant?.rev || 0) + 1 };
   sauver();
   envoyer(phrase);
+}
+
+// En quittant une phrase, un avis déjà coché est enregistré avec ce qui est écrit.
+function garderSaisie() {
+  const avis = document.querySelector('input[name="avis"]:checked')?.value;
+  if (avis) enregistrer(ordre[position].id, avis);
 }
 
 /* Fin */
@@ -305,24 +341,75 @@ function afficherFin() {
   $('bilan-attente').textContent = b.attente
     ? `${pluriel(b.attente, 'réponse en attente', 'réponses en attente')} d’envoi, gardées dans ce navigateur.` + (b.refusees.length ? ` ${messageAttente({ ...b, attente: b.refusees.length })}` : '')
     : '';
+  if (b.attente && !stockageOk) $('bilan-attente').textContent = `${pluriel(b.attente, 'réponse', 'réponses')} en attente d’envoi. Ne fermez pas cette page avant l’envoi : rien n’est gardé dans ce navigateur.`;
   $('reessayer-fin').hidden = b.attente === 0;
-  dessinerSeries($('liste-autres'), true);
-  $('autres-series').hidden = !$('liste-autres').children.length;
+  const reste = nonRelues().length;
+  $('encore').hidden = reste === 0;
+  $('encore').textContent = reste === 1 ? 'Relire la dernière phrase' : `Encore ${reste === 2 ? 'deux' : 'trois'} phrases`;
+  $('formulaire-signature').hidden = !Object.keys(etat.reponses).length;
 }
 
 function finir() {
+  $('region').value = etat.profil.region;
+  $('nom').value = etat.profil.nom;
+  signatureDemandee = false;
+  $('signature-statut').textContent = '';
+  $('partage-statut').textContent = '';
   afficherFin();
   montrer('fin');
+}
+
+// Ces champs accompagnent chaque réponse : les changer après coup renvoie celles déjà données.
+function renvoyerAvec(champs) {
+  for (const r of Object.values(etat.reponses)) {
+    Object.assign(r.donnees, champs);
+    Object.assign(r, { envoyee: false, refus: 0, rev: r.rev + 1 });
+  }
+}
+
+let signatureDemandee = false;
+
+async function signer() {
+  const region = $('region').value.trim();
+  const nom = $('nom').value.trim();
+  if (region !== etat.profil.region || nom !== etat.profil.nom) {
+    Object.assign(etat.profil, { region, nom });
+    renvoyerAvec({ region, nom });
+    sauver();
+    await envoyerEnAttente(false);
+  }
+  signatureDemandee = true;
+  afficherSignature();
+}
+
+function afficherSignature() {
+  if (!signatureDemandee) return;
+  const b = bilan();
+  $('signature-statut').textContent = b.enRoute ? 'Envoi en cours…' : b.attente ? 'Pas encore envoyé.' : 'Enregistré.';
+}
+
+async function partager() {
+  const url = document.querySelector('link[rel="canonical"]').href;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: document.title, text: 'Vous parlez tahitien ? Dites si ces phrases sonnent juste.', url });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    $('partage-statut').textContent = 'Lien copié.';
+  } catch (e) {
+    if (e.name !== 'AbortError') $('partage-statut').textContent = `Lien à copier : ${url}`;
+  }
 }
 
 /* Effacement */
 
 const dialogue = $('dialogue-effacer');
-let effacementEnCours = false;
 
 async function confirmerEffacement() {
   if (effacementEnCours) return;
   effacementEnCours = true;
+  $('annuler-effacement').disabled = true;
   erreurChamp('dialogue-erreur', '');
   // Un envoi encore en route arriverait après l'effacement.
   while (enCours.size) await new Promise((ok) => setTimeout(ok, 100));
@@ -332,15 +419,18 @@ async function confirmerEffacement() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ relecteur: etat.relecteur }),
       credentials: 'omit',
-      signal: AbortSignal.timeout(10000),
+      signal: delai(10000),
     });
     if (!rep.ok) throw new Error(String(rep.status));
   } catch {
-    erreurChamp('dialogue-erreur', 'Le service n’a pas pu effacer vos réponses : elles sont toujours enregistrées, et votre code est conservé dans ce navigateur. Réessayez plus tard, ou écrivez à pilmil.studio@proton.me.');
+    erreurChamp('dialogue-erreur', 'L’effacement n’a pas pu être confirmé. Votre code est conservé dans ce navigateur. Réessayez plus tard, ou écrivez à pilmil.studio@proton.me.');
     effacementEnCours = false;
+    $('annuler-effacement').disabled = false;
+    envoyerEnAttente(false);
     return;
   }
   effacementEnCours = false;
+  $('annuler-effacement').disabled = false;
   effacerLocal();
   dialogue.close();
   remplirAccueil();
@@ -352,7 +442,16 @@ async function confirmerEffacement() {
 
 /* Branchements */
 
-$('formulaire-profil').addEventListener('submit', (e) => e.preventDefault());
+$('formulaire-profil').addEventListener('submit', (e) => {
+  e.preventDefault();
+  valider(demarrerCourte);
+});
+$('encore').addEventListener('click', demarrerCourte);
+$('partager').addEventListener('click', partager);
+$('formulaire-signature').addEventListener('submit', (e) => {
+  e.preventDefault();
+  signer();
+});
 
 $('formulaire-avis').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -380,10 +479,14 @@ for (const radio of document.querySelectorAll('input[name="avis"]')) {
 
 $('precedente').addEventListener('click', () => {
   if (position === 0) return;
+  garderSaisie();
   position -= 1;
   afficherPhrase();
 });
-$('arreter').addEventListener('click', finir);
+$('arreter').addEventListener('click', () => {
+  garderSaisie();
+  finir();
+});
 $('reessayer-phrase').addEventListener('click', () => envoyerEnAttente(true));
 $('reessayer-fin').addEventListener('click', () => envoyerEnAttente(true));
 $('retour-accueil').addEventListener('click', () => {
@@ -394,11 +497,24 @@ $('effacer').addEventListener('click', () => {
   erreurChamp('dialogue-erreur', '');
   dialogue.showModal();
 });
+dialogue.addEventListener('cancel', (e) => { if (effacementEnCours) e.preventDefault(); });
 $('annuler-effacement').addEventListener('click', () => dialogue.close());
 $('confirmer-effacement').addEventListener('click', confirmerEffacement);
+// Un autre onglet a écrit ou effacé : reprendre son état plutôt que l'écraser.
+window.addEventListener('storage', (e) => {
+  if (e.key !== CLE && e.key !== null) return;
+  etat = charger();
+  if (!etat.relecteur) {
+    remplirAccueil();
+    montrer('accueil');
+  } else if (!ecrans.accueil.hidden) {
+    remplirAccueil();
+  }
+});
 window.addEventListener('online', () => envoyerEnAttente(false));
 
 async function demarrerPage() {
+  remplirAccueil();
   try {
     const rep = await fetch('ty.json');
     if (!rep.ok) throw new Error();
@@ -406,7 +522,7 @@ async function demarrerPage() {
   } catch {
     erreurChamp('erreur-chargement', 'Les phrases n’ont pas pu être chargées. Rechargez la page.');
   }
-  remplirAccueil();
+  dessinerSeries();
   envoyerEnAttente(false);
 }
 

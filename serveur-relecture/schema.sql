@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS avis (
   proposition TEXT CHECK (proposition IS NULL OR length(proposition) <= 300),
   remarque    TEXT CHECK (remarque IS NULL OR length(remarque) <= 500),
   parle       TEXT NOT NULL CHECK (parle IN ('quotidien', 'parfois', 'comprends', 'apprends')),
+  partage     INTEGER NOT NULL DEFAULT 0 CHECK (partage IN (0, 1)),
   region      TEXT CHECK (region IS NULL OR length(region) <= 60),
   nom         TEXT CHECK (nom IS NULL OR length(nom) <= 60),
   cree_le     TEXT NOT NULL,

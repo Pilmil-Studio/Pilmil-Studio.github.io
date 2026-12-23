@@ -7,7 +7,7 @@ const AVIS = new Set(['oui', 'autrement', 'non', 'passe']);
 const PARLE = new Set(['quotidien', 'parfois', 'comprends', 'apprends']);
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const TEXTES = { proposition: 300, remarque: 500, region: 60, nom: 60 };
-const CLES = new Set(['relecteur', 'phrase', 'avis', 'parle', 'accord', ...Object.keys(TEXTES)]);
+const CLES = new Set(['relecteur', 'phrase', 'avis', 'parle', 'accord', 'partage', ...Object.keys(TEXTES)]);
 const TAILLE_MAX = 4096;
 const PLAFOND_24H = 3000;
 const UN_JOUR = 24 * 3600 * 1000;
@@ -129,7 +129,8 @@ function valider(d) {
   if (typeof d.avis !== 'string' || !AVIS.has(d.avis)) invalide('avis');
   if (typeof d.parle !== 'string' || !PARLE.has(d.parle)) invalide('parle');
   if (d.accord !== true) throw new Refus(400, 'Accord requis.');
-  const sortie = { relecteur: d.relecteur, phrase: d.phrase, avis: d.avis, parle: d.parle };
+  if (typeof d.partage !== 'boolean') invalide('partage');
+  const sortie = { relecteur: d.relecteur, phrase: d.phrase, avis: d.avis, parle: d.parle, partage: d.partage ? 1 : 0 };
   for (const [cle, max] of Object.entries(TEXTES)) {
     const valeur = d[cle] === undefined ? '' : d[cle];
     if (typeof valeur !== 'string') invalide(cle);
@@ -145,17 +146,20 @@ async function enregistrer(request, env, donnees) {
   const maintenant = Date.now();
   const depuis = new Date(maintenant - UN_JOUR).toISOString();
   const { n } = await env.BASE.prepare('SELECT COUNT(*) AS n FROM avis WHERE cree_le > ?').bind(depuis).first();
-  if (n >= PLAFOND_24H) throw new Refus(503, 'Service saturé, réessayez plus tard.', { 'Retry-After': '3600' });
+  const connue = n >= PLAFOND_24H
+    && await env.BASE.prepare('SELECT 1 AS oui FROM avis WHERE relecteur = ? AND phrase = ?').bind(a.relecteur, a.phrase).first();
+  // Au plafond, modifier une réponse ou retirer un accord reste possible.
+  if (n >= PLAFOND_24H && !connue) throw new Refus(503, 'Service saturé, réessayez plus tard.', { 'Retry-After': '3600' });
 
   const instant = new Date(maintenant).toISOString();
   await env.BASE.prepare(
-    `INSERT INTO avis (relecteur, phrase, avis, proposition, remarque, parle, region, nom, cree_le, modifie_le)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO avis (relecteur, phrase, avis, proposition, remarque, parle, partage, region, nom, cree_le, modifie_le)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT (relecteur, phrase) DO UPDATE SET
        avis = excluded.avis, proposition = excluded.proposition, remarque = excluded.remarque,
-       parle = excluded.parle, region = excluded.region, nom = excluded.nom, modifie_le = excluded.modifie_le`,
+       parle = excluded.parle, partage = excluded.partage, region = excluded.region, nom = excluded.nom, modifie_le = excluded.modifie_le`,
   )
-    .bind(a.relecteur, a.phrase, a.avis, a.proposition, a.remarque, a.parle, a.region, a.nom, instant, instant)
+    .bind(a.relecteur, a.phrase, a.avis, a.proposition, a.remarque, a.parle, a.partage, a.region, a.nom, instant, instant)
     .run();
   return reponse(request, env, 204);
 }

@@ -4,9 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://avis.pilmil.org; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex">
 <title>Relire le tahitien · Pilmil Studio</title>
-<meta name="description" content="Dites si des phrases d'un cours de tahitien sonnent juste.">
+<meta name="description" content="Vous parlez tahitien ? Dites si ces phrases sonnent juste. Trois phrases suffisent, sans compte.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vous parlez tahitien ? Ces phrases sonnent-elles juste ?">
+<meta property="og:description" content="Trois phrases à relire, sans compte. Vos réponses corrigent un cours de tahitien sous licence libre.">
+<link rel="canonical" href="https://pilmil.org/relecture/">
+<meta property="og:url" content="https://pilmil.org/relecture/">
+<meta property="og:site_name" content="Pilmil Studio">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://pilmil.org/img/og-pilmil-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pilmil Studio : applis libres et hors-ligne">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/pilmil-ilot.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/home.css">
 <link rel="stylesheet" href="relecture.css">
@@ -27,8 +38,8 @@
     <p class="kicker">Etyma · cours de tahitien</p>
     <h1 id="titre-accueil" tabindex="-1">Relire le tahitien</h1>
     <div class="prose intro">
-      <p>Ces phrases viennent d’un cours de tahitien pour francophones, en préparation dans Etyma, une appli de Pilmil Studio. Elles ont été rédigées avec l’aide d’une IA à partir de dictionnaires et de manuels, et aucun locuteur ne les a encore relues.</p>
-      <p>Nous cherchons des personnes qui parlent tahitien pour dire si ces phrases sonnent juste. Il n’y a pas de compte, et vous pouvez vous arrêter quand vous voulez.</p>
+      <p>Vous parlez tahitien ? Dites-nous si ces phrases sonnent juste. Trois suffisent, sans compte, et vous pouvez continuer si vous voulez.</p>
+      <p>Elles viennent d’un cours pour francophones que l’association Pilmil Studio prépare. Une IA a aidé à les écrire à partir de dictionnaires et de manuels ; aucun locuteur ne les a encore relues. Votre avis passe avant le nôtre.</p>
     </div>
     <p id="message-accueil" class="note" role="status" hidden></p>
 
@@ -43,30 +54,22 @@
       </fieldset>
 
       <div class="champ">
-        <label for="region">Votre île ou votre région <span class="facultatif">(facultatif)</span></label>
-        <input id="region" name="region" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-region">
-        <p id="aide-region" class="aide">L’usage peut varier d’une île à l’autre.</p>
-      </div>
-
-      <div class="champ">
-        <label for="nom">Nom ou pseudonyme <span class="facultatif">(facultatif)</span></label>
-        <input id="nom" name="nom" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-nom">
-        <p id="aide-nom" class="aide">Sert à vous citer parmi les relecteurs si vous le souhaitez ; laissez vide pour rester anonyme.</p>
-      </div>
-
-      <div class="champ">
-        <label class="choix"><input id="accord" type="checkbox" name="accord" aria-describedby="erreur-accord"><span>J’accepte que mes corrections soient utilisées et publiées dans le cours, sous licence CC BY-SA 4.0.</span></label>
+        <label class="choix"><input id="accord" type="checkbox" name="accord" aria-describedby="erreur-accord"><span>J’accepte que mes réponses servent à corriger le cours, publié sous licence libre CC BY-SA 4.0.</span></label>
         <p id="erreur-accord" class="erreur" role="alert" hidden></p>
+        <label class="choix"><input id="partage" type="checkbox" name="partage"><span>Vous pouvez aussi les transmettre, sans mon nom ni mon île, à des institutions ou à des chercheurs qui travaillent sur le tahitien. <span class="facultatif">(facultatif)</span></span></label>
       </div>
 
       <details class="detail">
         <summary>Ce qui est enregistré</summary>
-        <p>Vos réponses, ce que vous indiquez ci-dessus et un code tiré au hasard, gardé dans ce navigateur, qui relie vos réponses entre elles. Pas d’adresse e-mail ; l’adresse IP n’est pas enregistrée avec les réponses. Le nom et l’île sont effacés au bout de douze mois. Le service est hébergé par Cloudflare. Vous pouvez effacer vos réponses à tout moment depuis la fin de cette page.</p>
+        <p>Vos réponses, votre pratique du tahitien, votre île et votre nom si vous les donnez à la fin, et un code tiré au hasard, gardé dans ce navigateur, qui relie vos réponses entre elles. Pas d’adresse e-mail ; l’adresse IP n’est pas enregistrée avec les réponses. Le nom et l’île sont effacés douze mois après chaque réponse. Si vous acceptez la transmission à des institutions, elle comprend vos réponses et votre pratique du tahitien, sans nom, ni code, ni île. Le service est hébergé par Cloudflare. Vous pouvez effacer vos réponses à tout moment depuis la fin de cette page.</p>
         <p><a href="../mentions-legales.html#donnees">Mentions légales : données personnelles</a></p>
       </details>
 
+      <div class="actions">
+        <button type="submit" class="btn">Relire trois phrases</button>
+      </div>
       <fieldset class="series-groupe">
-        <legend>Choisissez une série</legend>
+        <legend>Ou choisir un thème</legend>
         <p id="erreur-chargement" class="erreur" role="alert" hidden></p>
         <ul id="liste-series" class="series"></ul>
       </fieldset>
@@ -130,10 +133,30 @@
       <button type="button" id="reessayer-fin" class="btn-sec" hidden>Réessayer</button>
     </div>
 
-    <div id="autres-series" hidden>
-      <h2>Continuer</h2>
-      <ul id="liste-autres" class="series"></ul>
+    <div class="actions fin-actions">
+      <button type="button" id="encore" class="btn" hidden>Encore trois phrases</button>
+      <button type="button" id="partager" class="btn-sec">Partager cette page</button>
     </div>
+    <p id="partage-statut" class="aide" role="status"></p>
+
+    <form id="formulaire-signature" class="signature" novalidate>
+      <h2>Signer vos réponses</h2>
+      <p class="aide">Facultatif. Nous citerons les relecteurs qui donnent un nom.</p>
+      <div class="champ">
+        <label for="region">Votre île ou votre région <span class="facultatif">(facultatif)</span></label>
+        <input id="region" name="region" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-region">
+        <p id="aide-region" class="aide">L’usage peut varier d’une île à l’autre.</p>
+      </div>
+
+      <div class="champ">
+        <label for="nom">Nom ou pseudonyme <span class="facultatif">(facultatif)</span></label>
+        <input id="nom" name="nom" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-nom">
+        <p id="aide-nom" class="aide">Laissez vide pour rester anonyme.</p>
+      </div>
+
+      <button type="submit" class="btn-sec">Enregistrer</button>
+      <p id="signature-statut" class="aide" role="status"></p>
+    </form>
 
     <div class="actions fin-actions">
       <button type="button" id="retour-accueil" class="btn-sec">Revenir à l’accueil</button>

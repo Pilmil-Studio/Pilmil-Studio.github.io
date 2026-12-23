@@ -42,6 +42,7 @@ npx wrangler d1 execute relecture-avis --remote --command="$(cat propositions.sq
 Avec `--file`, Wrangler exécute le fichier sur la base distante sans afficher les lignes : garder `--command=`.
 
 - `resume.sql` : une ligne par phrase ayant au moins une réponse. La colonne `decision` ne compte que les locuteurs `quotidien` et `parfois` : `accord` (au moins 2 avis hors « passe » et « oui » majoritaire), `a_revoir` (au moins 2 avis et « autrement » + « non » majoritaires), sinon `en_attente`.
+- `partage.sql` : ce qui peut être transmis à une institution (accord donné, sans nom, ni code, ni île). Relire les textes libres avant d'envoyer.
 - `propositions.sql` : propositions et remarques, avec la phrase, l'avis, le niveau du locuteur, la région et le nom éventuel.
 
 ## Règle sur les phrases
