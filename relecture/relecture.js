@@ -162,7 +162,7 @@ function messageAttente(b) {
   const parties = [];
   const simples = b.attente - b.refusees.length;
   if (b.refusees.length) {
-    parties.push(`Le service a refusé ${pluriel(b.refusees.length, 'réponse', 'réponses')} (erreur ${b.refusees[0].refus}). Elles restent dans ce navigateur mais ne sont pas envoyées. Vous pouvez nous écrire à pilmil.studio@proton.me.`);
+    parties.push(`Le service a refusé ${pluriel(b.refusees.length, 'réponse', 'réponses')} (erreur ${b.refusees[0].refus}). Elles restent dans ce navigateur mais ne sont pas envoyées. Vous pouvez nous écrire à contact@pilmil.org.`);
   }
   if (simples === 1) parties.push('Réponse gardée dans ce navigateur, pas encore envoyée.');
   else if (simples > 1) parties.push(`${simples} réponses gardées dans ce navigateur, pas encore envoyées.`);
@@ -423,7 +423,7 @@ async function confirmerEffacement() {
     });
     if (!rep.ok) throw new Error(String(rep.status));
   } catch {
-    erreurChamp('dialogue-erreur', 'L’effacement n’a pas pu être confirmé. Votre code est conservé dans ce navigateur. Réessayez plus tard, ou écrivez à pilmil.studio@proton.me.');
+    erreurChamp('dialogue-erreur', 'L’effacement n’a pas pu être confirmé. Votre code est conservé dans ce navigateur. Réessayez plus tard, ou écrivez à contact@pilmil.org.');
     effacementEnCours = false;
     $('annuler-effacement').disabled = false;
     envoyerEnAttente(false);
