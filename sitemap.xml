@@ -36,4 +36,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/legal-notice.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/mentions-legales.html"/>
   </url>
+  <url>
+    <loc>https://pilmil.org/relecture/</loc>
+  </url>
 </urlset>
