@@ -13,7 +13,7 @@
 
 ## Structure de l'accueil (refonte de décembre 2026)
 
-`index.html` et `en/index.html` ont les mêmes blocs : présentation et bandeau d'engagements (écrits une seule fois dans la page), cinq applis mises en avant (`.bento`), autres outils (`.tools`), « Comment nous travaillons » avec les dépliants, guides, questions, pied de page. Tout le style est dans `css/home.css`, partagé avec les pages presse.
+`index.html` et `en/index.html` ont les mêmes blocs : présentation et bandeau d'engagements (écrits une seule fois dans la page), cinq applis mises en avant (`.bento`), autres outils (`.tools`), appli en préparation (`.soon`), « Comment nous travaillons » avec les dépliants, guides, questions, pied de page. Tout le style est dans `css/home.css`, partagé avec les pages presse.
 
 La couleur d'une appli se donne dans le HTML, sur un élément de classe `tinted` : `style="--accent:#3D4C97; --accent-dark:#8E9DEC"` (`--accent-dark` est facultatif). La feuille ne contient aucune règle propre à une appli. La couleur sert d'accent (bordure, fond léger) ; pour du texte ou un bouton, elle est mélangée à `--fg` afin de garder un contraste d'au moins 4,5:1.
 
@@ -26,3 +26,5 @@ La couleur d'une appli se donne dans le HTML, sur un élément de classe `tinted
 5. N'écrire que ce que fait le code publié, avec les mentions de prudence pour la santé et les secours.
 
 Couleurs : l'arc-en-ciel (bandeau haut, mot du titre, halos) vient de la palette de marque `--c1` à `--c7` dans `css/home.css` et ne change pas quand une appli arrive. Pour une nouvelle appli, ajouter aussi sa pastille (`ul.pebbles`) dans les deux accueils, avec ses couleurs en `style`.
+
+Appli non publiée : la présenter dans « En préparation » (`.feature.soon`), avec une pastille qui le dit. Elle rejoint « Les autres outils » ou `.bento` à sa publication ; le JSON-LD, les liens de téléchargement et les pages presse attendent ce moment.

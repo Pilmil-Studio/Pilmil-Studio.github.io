@@ -225,6 +225,20 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em
 .tool .app-actions { gap: var(--s-2) var(--s-4); }
 .tool .app-actions a { margin-top: 0; gap: 7px; }
 
+/* Appli en préparation : une question à la place de la capture */
+.soon { margin-top: var(--s-5); }
+.soon h3 { font-size: var(--step-2); line-height: 1.1; margin: 0; }
+.ask { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-5); border-top: 3px solid var(--a); background: color-mix(in srgb, var(--a) 12%, var(--surface)); }
+.ask h4 { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; margin: 0; }
+.ask p { margin: 0; }
+.ask .fine { color: var(--fg); }
+/* Les polices du site n'ont pas les voyelles à macron. */
+.ask .phrase { font-family: system-ui, 'Segoe UI', Roboto, sans-serif; font-weight: 700; font-size: var(--step-3); line-height: 1.25; }
+@media (min-width: 700px) {
+  .soon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ask { border-top: 0; border-left: 3px solid var(--a); }
+}
+
 /* Comment nous travaillons */
 .way h3 { font-size: var(--step-1); margin: 0; }
 .way p { margin: 0; color: var(--muted); font-size: var(--step--1); }
