@@ -333,6 +333,7 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em
   .card, .stats li, .quote, .feature, .tool, .way, .guide { box-shadow: none; break-inside: avoid; }
   .sec { break-inside: auto; }
   a { text-decoration: underline; }
+  .ask .fine { color: #000; }
   body::before, .pebbles { display: none; }
   .grad { color: #000; background: none; }
 }
