@@ -35,9 +35,11 @@ Depuis `serveur-relecture/`, avec un compte Cloudflare et Wrangler 4.36 ou plus 
 ## Lire les résultats
 
 ```
-npx wrangler d1 execute relecture-avis --remote --file resume.sql
-npx wrangler d1 execute relecture-avis --remote --file propositions.sql
+npx wrangler d1 execute relecture-avis --remote --command="$(cat resume.sql)"
+npx wrangler d1 execute relecture-avis --remote --command="$(cat propositions.sql)"
 ```
+
+Avec `--file`, Wrangler exécute le fichier sur la base distante sans afficher les lignes : garder `--command=`.
 
 - `resume.sql` : une ligne par phrase ayant au moins une réponse. La colonne `decision` ne compte que les locuteurs `quotidien` et `parfois` : `accord` (au moins 2 avis hors « passe » et « oui » majoritaire), `a_revoir` (au moins 2 avis et « autrement » + « non » majoritaires), sinon `en_attente`.
 - `propositions.sql` : propositions et remarques, avec la phrase, l'avis, le niveau du locuteur, la région et le nom éventuel.

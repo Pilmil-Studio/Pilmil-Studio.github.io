@@ -11,7 +11,7 @@ ORIGINES = "https://pilmil.org"
 [[d1_databases]]
 binding = "BASE"
 database_name = "relecture-avis"
-database_id = "A_REMPLIR"
+database_id = "dc4751db-66fd-4035-bb86-b7c9ac48f005"
 
 # Limitation par adresse IP et par site Cloudflare (période : 10 ou 60 s). Un groupe peut partager la même adresse.
 [[ratelimits]]
