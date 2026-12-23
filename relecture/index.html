@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://avis.pilmil.org; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Relire le tahitien · Pilmil Studio</title>
+<meta name="description" content="Dites si des phrases d'un cours de tahitien sonnent juste.">
+<link rel="icon" href="../img/pilmil-ilot.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="relecture.css">
+<script type="module" src="relecture.js"></script>
+</head>
+<body>
+<a class="skip" href="#haut">Aller au contenu</a>
+<header class="wrap top">
+  <a class="mark" href="../"><picture><source srcset="../img/pilmil-ilot-dark.svg" media="(prefers-color-scheme: dark)"><img src="../img/pilmil-ilot.svg" alt="" width="28" height="28"></picture>Pilmil Studio</a>
+</header>
+
+<main id="haut" class="wrap lecture" data-api="https://avis.pilmil.org">
+  <noscript>
+    <p class="note">Cette page a besoin de JavaScript pour fonctionner. Pour nous écrire : <a href="mailto:pilmil.studio@proton.me">pilmil.studio@proton.me</a>.</p>
+  </noscript>
+
+  <section id="ecran-accueil" aria-labelledby="titre-accueil">
+    <p class="kicker">Etyma · cours de tahitien</p>
+    <h1 id="titre-accueil" tabindex="-1">Relire le tahitien</h1>
+    <div class="prose intro">
+      <p>Ces phrases viennent d’un cours de tahitien pour francophones, en préparation dans Etyma, une appli de Pilmil Studio. Elles ont été rédigées avec l’aide d’une IA à partir de dictionnaires et de manuels, et aucun locuteur ne les a encore relues.</p>
+      <p>Nous cherchons des personnes qui parlent tahitien pour dire si ces phrases sonnent juste. Il n’y a pas de compte, et vous pouvez vous arrêter quand vous voulez.</p>
+    </div>
+    <p id="message-accueil" class="note" role="status" hidden></p>
+
+    <form id="formulaire-profil" novalidate>
+      <fieldset id="groupe-parle" aria-describedby="erreur-parle">
+        <legend>Vous parlez tahitien…</legend>
+        <label class="choix"><input type="radio" name="parle" value="quotidien"><span>Tous les jours</span></label>
+        <label class="choix"><input type="radio" name="parle" value="parfois"><span>De temps en temps</span></label>
+        <label class="choix"><input type="radio" name="parle" value="comprends"><span>Je le comprends surtout</span></label>
+        <label class="choix"><input type="radio" name="parle" value="apprends"><span>Je l’apprends</span></label>
+        <p id="erreur-parle" class="erreur" role="alert" hidden></p>
+      </fieldset>
+
+      <div class="champ">
+        <label for="region">Votre île ou votre région <span class="facultatif">(facultatif)</span></label>
+        <input id="region" name="region" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-region">
+        <p id="aide-region" class="aide">L’usage peut varier d’une île à l’autre.</p>
+      </div>
+
+      <div class="champ">
+        <label for="nom">Nom ou pseudonyme <span class="facultatif">(facultatif)</span></label>
+        <input id="nom" name="nom" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-nom">
+        <p id="aide-nom" class="aide">Sert à vous citer parmi les relecteurs si vous le souhaitez ; laissez vide pour rester anonyme.</p>
+      </div>
+
+      <div class="champ">
+        <label class="choix"><input id="accord" type="checkbox" name="accord" aria-describedby="erreur-accord"><span>J’accepte que mes corrections soient utilisées et publiées dans le cours, sous licence CC BY-SA 4.0.</span></label>
+        <p id="erreur-accord" class="erreur" role="alert" hidden></p>
+      </div>
+
+      <details class="detail">
+        <summary>Ce qui est enregistré</summary>
+        <p>Vos réponses, ce que vous indiquez ci-dessus et un code tiré au hasard, gardé dans ce navigateur, qui relie vos réponses entre elles. Pas d’adresse e-mail ; l’adresse IP n’est pas enregistrée avec les réponses. Le nom et l’île sont effacés au bout de douze mois. Le service est hébergé par Cloudflare. Vous pouvez effacer vos réponses à tout moment depuis la fin de cette page.</p>
+        <p><a href="../mentions-legales.html#donnees">Mentions légales : données personnelles</a></p>
+      </details>
+
+      <fieldset class="series-groupe">
+        <legend>Choisissez une série</legend>
+        <p id="erreur-chargement" class="erreur" role="alert" hidden></p>
+        <ul id="liste-series" class="series"></ul>
+      </fieldset>
+    </form>
+  </section>
+
+  <section id="ecran-phrase" aria-labelledby="titre-phrase" hidden>
+    <p id="serie-titre" class="kicker"></p>
+    <h1 id="titre-phrase" tabindex="-1"></h1>
+    <progress id="progression" max="1" value="0" aria-label="Avancement dans la série"></progress>
+
+    <p id="situation" class="situation"></p>
+    <p id="phrase-ty" class="phrase-ty" lang="ty"></p>
+    <p class="sens">Sens voulu : <span id="sens"></span></p>
+
+    <form id="formulaire-avis" novalidate>
+      <fieldset id="groupe-avis" class="avis" aria-describedby="erreur-avis">
+        <legend><span class="etiquette">Notre question</span><span id="question" class="question"></span></legend>
+        <div class="cartes">
+          <label class="carte"><input type="radio" name="avis" value="oui"><span class="repere" aria-hidden="true"></span><span class="carte-texte">Je le dirais ainsi</span></label>
+          <label class="carte"><input type="radio" name="avis" value="autrement"><span class="repere" aria-hidden="true"></span><span class="carte-texte">On comprend, mais je dirais autrement</span></label>
+          <label class="carte"><input type="radio" name="avis" value="non"><span class="repere" aria-hidden="true"></span><span class="carte-texte">C’est incorrect</span></label>
+          <label class="carte"><input type="radio" name="avis" value="passe"><span class="repere" aria-hidden="true"></span><span class="carte-texte">Je ne sais pas</span></label>
+        </div>
+        <p id="erreur-avis" class="erreur" role="alert" hidden></p>
+      </fieldset>
+
+      <div id="zone-proposition" class="champ" hidden>
+        <label for="proposition">Comment le diriez-vous ? <span class="facultatif">(facultatif)</span></label>
+        <textarea id="proposition" rows="3" maxlength="300" lang="ty" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="aide-proposition"></textarea>
+        <p id="aide-proposition" class="aide">Écrivez comme vous en avez l’habitude, même sans accents.</p>
+      </div>
+
+      <div class="champ">
+        <label for="remarque">Une remarque ? <span class="facultatif">(facultatif)</span></label>
+        <textarea id="remarque" rows="2" maxlength="500" autocomplete="off"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Enregistrer et continuer</button>
+        <button type="button" id="precedente" class="btn-sec">Phrase précédente</button>
+      </div>
+
+      <div class="statut" role="status">
+        <p id="statut-texte"></p>
+        <button type="button" id="reessayer-phrase" class="btn-sec" hidden>Réessayer</button>
+      </div>
+
+      <button type="button" id="arreter" class="lien">Arrêter ici</button>
+    </form>
+  </section>
+
+  <section id="ecran-fin" aria-labelledby="titre-fin" hidden>
+    <p class="kicker">Relire le tahitien</p>
+    <h1 id="titre-fin" tabindex="-1">Merci</h1>
+    <div class="prose">
+      <p id="bilan-envoyees"></p>
+    </div>
+    <div class="statut" role="status">
+      <p id="bilan-attente"></p>
+      <button type="button" id="reessayer-fin" class="btn-sec" hidden>Réessayer</button>
+    </div>
+
+    <div id="autres-series" hidden>
+      <h2>Continuer</h2>
+      <ul id="liste-autres" class="series"></ul>
+    </div>
+
+    <div class="actions fin-actions">
+      <button type="button" id="retour-accueil" class="btn-sec">Revenir à l’accueil</button>
+      <button type="button" id="effacer" class="btn-sec">Effacer mes réponses</button>
+    </div>
+    <p class="aide">Effacer supprime vos réponses du service et de ce navigateur.</p>
+    <p class="aide">Pour demander l’effacement par e-mail, donnez-nous ce code : <code id="code-relecteur"></code></p>
+  </section>
+</main>
+
+<dialog id="dialogue-effacer" aria-labelledby="dialogue-titre" aria-describedby="dialogue-texte">
+  <div class="dialogue-corps">
+    <h2 id="dialogue-titre">Effacer vos réponses ?</h2>
+    <p id="dialogue-texte">Toutes vos réponses seront supprimées du service, puis de ce navigateur, avec votre code de relecteur. Cette action est définitive.</p>
+    <p id="dialogue-erreur" class="erreur" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" id="confirmer-effacement" class="btn">Effacer définitivement</button>
+      <button type="button" id="annuler-effacement" class="btn-sec">Annuler</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="wrap foot">
+  <p class="foot-links"><span>Contact : <a href="mailto:pilmil.studio@proton.me">pilmil.studio@proton.me</a></span> <a href="https://github.com/Pilmil-Studio">GitHub</a> <a href="../">Accueil</a> <a href="../presse.html">Presse</a></p>
+  <p class="warn">Les applis de santé et de secours sont des outils d'information. Elles ne remplacent ni un professionnel de santé, ni une formation aux premiers secours.</p>
+</footer>
+</body>
+</html>

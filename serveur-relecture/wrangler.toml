@@ -1,0 +1,30 @@
+name = "relecture-avis"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[observability]
+enabled = false
+
+[vars]
+ORIGINES = "https://pilmil.org"
+
+[[d1_databases]]
+binding = "BASE"
+database_name = "relecture-avis"
+database_id = "A_REMPLIR"
+
+# Limitation par adresse IP et par site Cloudflare (période : 10 ou 60 s). Un groupe peut partager la même adresse.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 120
+  period = 60
+
+# Purge quotidienne du nom et de la région au-delà de douze mois.
+[triggers]
+crons = ["17 3 * * *"]
+
+[[routes]]
+pattern = "avis.pilmil.org"
+custom_domain = true
