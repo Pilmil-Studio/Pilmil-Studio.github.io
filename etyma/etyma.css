@@ -1,0 +1,35 @@
+/* Page Etyma (FR et EN). Jetons et composants communs : css/home.css. */
+.etyma { --a: #1F6FA3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .etyma { --a: #6FB3E0; } }
+:root[data-theme="dark"] .etyma { --a: #6FB3E0; }
+.etyma h1 { font-size: clamp(2.1rem, 1.4rem + 3.2vw, 3.8rem); line-height: 1.06; max-width: 16em; }
+
+/* Une phrase à juger */
+.essai { max-width: 44rem; margin: var(--s-6) 0 0; padding: var(--s-5); border: 1px solid var(--line); border-left: 4px solid var(--a); border-radius: var(--r-md); background: var(--surface); }
+.essai p { margin: 0; }
+/* Les polices du site n'ont pas les voyelles à macron. */
+.essai .phrase { font-family: system-ui, 'Segoe UI', Roboto, sans-serif; font-weight: 700; font-size: var(--step-3); line-height: 1.25; margin-block: var(--s-2); }
+.essai .sens { color: var(--muted); margin-bottom: var(--s-3); }
+
+/* Les unités, le long d'une route */
+.bilan { max-width: 44rem; margin-bottom: var(--s-6); grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+@media (max-width: 480px) { .bilan { gap: var(--s-2); } .bilan li { padding: var(--s-3); } }
+.route { max-width: 44rem; margin: 0; padding: 0; list-style: none; counter-reset: unite; }
+.route li { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s-4); padding: 0 0 var(--s-5) 3.25rem; counter-increment: unite; }
+.route li::before { content: counter(unite); position: absolute; left: 0; top: -0.2rem; width: 2rem; height: 2rem; display: grid; place-items: center; border: 2px dashed var(--a); border-radius: 50%; background: var(--bg); font-weight: 700; font-size: var(--step--1); z-index: 1; }
+.route li:not(:last-child)::after { content: ""; position: absolute; left: calc(1rem - 1px); top: 1.8rem; bottom: 0.2rem; border-left: 2px dashed color-mix(in srgb, var(--a) 60%, var(--line)); }
+/* Une unité relue passe en trait plein : ajouter class="relue" et changer son texte d'état. */
+.route .relue::before { border-style: solid; background: var(--a); color: var(--bg); }
+.route .relue:not(:last-child)::after { border-left-style: solid; }
+.route b { font-weight: 600; }
+.route span { color: var(--muted); font-size: var(--step--1); }
+
+.etyma .way h3 { font-size: var(--step-1); }
+.etyma .way .link-list { margin-top: auto; }
+.langues { max-width: 44rem; margin: 0 0 var(--s-5); }
+.langues div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0 var(--s-4); padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.langues dt { font-weight: 600; }
+.langues dd { margin: 0; color: var(--muted); }
+.regles { max-width: var(--measure); margin: 0; padding-left: 1.2em; }
+.regles li { margin-bottom: var(--s-3); }
+@media (max-width: 480px) { .langues div { grid-template-columns: minmax(0, 1fr); } }
