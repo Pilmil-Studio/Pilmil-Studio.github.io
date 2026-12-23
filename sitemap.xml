@@ -1,18 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://pilmil.org/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/"/></url>
-  <url><loc>https://pilmil.org/en/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/"/></url>
-  <url><loc>https://pilmil.org/presse.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/presse.html"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/press.html"/></url>
-  <url><loc>https://pilmil.org/en/press.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/presse.html"/><xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/press.html"/></url>
-  <url><loc>https://lunaison.pilmil.org/</loc></url>
-  <url><loc>https://lunaison.pilmil.org/en/</loc></url>
-  <url><loc>https://sommelle.pilmil.org/</loc></url>
-  <url><loc>https://sommelle.pilmil.org/en/</loc></url>
-  <url><loc>https://respire.pilmil.org/</loc></url>
-  <url><loc>https://respire.pilmil.org/fr/</loc></url>
-  <url><loc>https://sauve.pilmil.org/</loc></url>
-  <url><loc>https://sauve.pilmil.org/en/</loc></url>
-  <url><loc>https://sillon.pilmil.org/</loc></url>
-  <url><loc>https://fredonne.pilmil.org/</loc></url>
-  <url><loc>https://esquisse.pilmil.org/</loc></url>
+  <url>
+    <loc>https://pilmil.org/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/"/>
+  </url>
+  <url>
+    <loc>https://pilmil.org/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/"/>
+  </url>
+  <url>
+    <loc>https://pilmil.org/presse.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/press.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/presse.html"/>
+  </url>
+  <url>
+    <loc>https://pilmil.org/en/press.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/press.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/presse.html"/>
+  </url>
+  <url>
+    <loc>https://pilmil.org/mentions-legales.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://pilmil.org/en/legal-notice.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://pilmil.org/relecture/</loc>
+  </url>
 </urlset>

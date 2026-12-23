@@ -5,5 +5,7 @@ Sitemap: https://pilmil.org/sitemap.xml
 Sitemap: https://lunaison.pilmil.org/sitemap.xml
 Sitemap: https://sommelle.pilmil.org/sitemap.xml
 Sitemap: https://respire.pilmil.org/sitemap.xml
+Sitemap: https://sauve.pilmil.org/sitemap.xml
 Sitemap: https://sillon.pilmil.org/sitemap.xml
 Sitemap: https://fredonne.pilmil.org/sitemap.xml
+Sitemap: https://esquisse.pilmil.org/sitemap.xml

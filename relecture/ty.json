@@ -1,0 +1,35 @@
+{
+  "langue": "ty",
+  "series": [
+    {
+      "id": "table-marche",
+      "titre": "À table et au marché",
+      "phrases": [
+        { "id": "ty-u07-refus-plat", "ty": "E'ita vau e hina'aro i te taro. Māuruuru.", "fr": "Je ne veux pas de taro. Merci.", "situation": "Chez des amis, on vous propose du taro.", "doute": "Est-ce une façon polie de refuser ?" },
+        { "id": "ty-u07-aimer-pas", "ty": "E'ita vau e au i te taro.", "fr": "Je n’aime pas le taro.", "situation": "Vous parlez à la personne qui a cuisiné.", "doute": "Peut-on le lui dire ainsi, sans la vexer ?" },
+        { "id": "ty-u07-mais", "ty": "E mea au rā nā'u te 'uru.", "fr": "Mais j’aime le fruit à pain.", "situation": "Vous venez de dire que vous n’aimez pas le taro.", "doute": "Le mot rā (« mais ») est-il à la bonne place ?" },
+        { "id": "ty-u07-aimer-question", "ty": "E mea au nā 'oe te painapo ?", "fr": "Aimes-tu l’ananas ?", "situation": "Vous interrogez un ami sur ses goûts.", "doute": "Poseriez-vous la question ainsi ?" },
+        { "id": "ty-u05-prix-question", "ty": "E hia moni te tiro ?", "fr": "Combien coûte le kilo ?", "situation": "Au marché, devant un étal de mangues.", "doute": "Demande-t-on ainsi le prix au kilo ?" },
+        { "id": "ty-u05-prix-reponse", "ty": "E pae hānere farāne te tiro.", "fr": "Cinq cents francs le kilo.", "situation": "La vendeuse répond.", "doute": "Un vendeur donnerait-il le prix de cette façon ?" },
+        { "id": "ty-u05-un-kilo", "ty": "E hina'aro vau i te hō'ē tiro vī.", "fr": "Je veux un kilo de mangues.", "situation": "Vous passez commande au marché.", "doute": "« Un kilo de mangues » se dit-il ainsi ?" },
+        { "id": "ty-u05-as-tu", "ty": "E painapo tā 'oe ?", "fr": "As-tu de l’ananas ?", "situation": "Vous demandez à une vendeuse si elle en vend.", "doute": "La question est-elle naturelle au marché ?" }
+      ]
+    },
+    {
+      "id": "deplacer-parler",
+      "titre": "Se déplacer et se comprendre",
+      "phrases": [
+        { "id": "ty-u06-ou-vas-tu", "ty": "Tē haere nei 'oe i hea ?", "fr": "Où vas-tu ?", "situation": "Au guichet du bateau, on s’adresse à vous.", "doute": "Poseriez-vous la question ainsi ?" },
+        { "id": "ty-u06-il-faut", "ty": "'Ia haere 'oe i te uāhu e ti'a ai.", "fr": "Il faut que tu ailles au quai.", "situation": "La personne du guichet vous indique où aller.", "doute": "Le dit-on dans une conversation courante ?" },
+        { "id": "ty-u06-demain", "ty": "E reva te pahī ananahi i te hora ono.", "fr": "Le bateau part demain à six heures.", "situation": "On vous annonce un départ.", "doute": "Pour vous, ananahi veut-il bien dire « demain » ?" },
+        { "id": "ty-u06-habiter", "ty": "Tē noho nei au i Pape'ete.", "fr": "J’habite à Pape'ete.", "situation": "On vous demande où vous habitez toute l’année.", "doute": "La phrase convient-elle, ou fait-elle penser à un séjour provisoire ?" },
+        { "id": "ty-u04-la-bas", "ty": "Terā te pahī.", "fr": "Le bateau est là-bas.", "situation": "Vous montrez un bateau au loin.", "doute": "La phrase est-elle complète ainsi ?" },
+        { "id": "ty-u08-billet", "ty": "E tīteti tā 'oe ?", "fr": "As-tu un billet ?", "situation": "Vous accompagnez quelqu’un au bateau.", "doute": "Faut-il bien dire tā 'oe, et non tō 'oe ?" },
+        { "id": "ty-u01-repeter", "ty": "'A tāpiti na.", "fr": "Répète, s’il te plaît.", "situation": "Vous n’avez pas entendu une personne que vous venez de rencontrer.", "doute": "Est-ce assez poli avec une personne inconnue ?" },
+        { "id": "ty-u01-pas-compris", "ty": "'Aita vau e ta'a ra.", "fr": "Je ne comprends pas.", "situation": "Une personne vous parle trop vite.", "doute": "Le dit-on ainsi dans la vie courante ?" },
+        { "id": "ty-u03-frere", "ty": "E tu'āne tō'u.", "fr": "J’ai un frère.", "situation": "Une femme parle de sa famille.", "doute": "Est-ce naturel pour dire qu’on a un frère ?" },
+        { "id": "ty-u08-origine", "ty": "Nō Mo'orea mai 'ōna.", "fr": "Il vient de Mo'orea.", "situation": "Vous présentez un ami.", "doute": "Diriez-vous 'ōna ici, ou plutôt 'oia ?" }
+      ]
+    }
+  ]
+}
