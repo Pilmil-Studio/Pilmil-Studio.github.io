@@ -95,3 +95,6 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 
 /* Les polices du site n'ont pas ā, ē, ī, ō, ū : police du système pour ne pas mélanger deux dessins dans un mot. */
 .phrase-ty, textarea[lang="ty"] { font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+
+.plus { margin-top: var(--s-6); border-top: 1px solid var(--line); }
+.plus h2 { margin-top: var(--s-5); }

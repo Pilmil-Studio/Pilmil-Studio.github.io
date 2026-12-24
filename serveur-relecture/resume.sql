@@ -1,4 +1,4 @@
--- Une ligne par phrase ayant au moins une réponse.
+-- Une ligne par phrase ayant au moins une réponse (passages de leçon exclus : voir lecon.sql).
 -- total : avis hors « passe ». dont_quotidien : parmi eux, locuteurs « quotidien ».
 -- La décision ne tient compte que des locuteurs « quotidien » ou « parfois » (avis_reference, hors « passe ») :
 --   accord     : au moins 2 avis et « oui » strictement majoritaire ;
@@ -17,6 +17,7 @@ WITH base AS (
     SUM(avis = 'oui' AND parle IN ('quotidien', 'parfois')) AS oui_reference,
     SUM(avis IN ('autrement', 'non') AND parle IN ('quotidien', 'parfois')) AS reserve_reference
   FROM avis
+  WHERE phrase NOT GLOB '*-l[0-9]-*'
   GROUP BY phrase
 )
 SELECT

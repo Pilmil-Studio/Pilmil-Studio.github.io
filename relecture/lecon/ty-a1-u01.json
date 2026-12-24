@@ -1,0 +1,246 @@
+{
+  "langue": "ty",
+  "lecon": "ty-a1-u01",
+  "version": 1,
+  "titre": "Saluer et se présenter",
+  "parties": [
+    {
+      "titre": "Leçon 1 · À la porte de l’association",
+      "passages": [
+        {
+          "id": "ty-a1-u01-l1-dialogue-porte",
+          "forme": "dialogue",
+          "titre": "Camille arrive",
+          "intro": "Camille vient pour la première fois dans une association de quartier de Pape'ete. Hina l’accueille, puis Teva passe.",
+          "lignes": [
+            {
+              "qui": "Hina",
+              "ty": "'Ia ora na. Haere mai.",
+              "fr": "Bonjour. Entrez."
+            },
+            {
+              "qui": "Camille",
+              "ty": "'Ia ora na.",
+              "fr": "Bonjour."
+            },
+            {
+              "qui": "Hina",
+              "ty": "'O vai tō 'oe i'oa ?",
+              "fr": "Comment t’appelles-tu ?"
+            },
+            {
+              "qui": "Camille",
+              "ty": "'O Camille tō'u i'oa.",
+              "fr": "Je m’appelle Camille."
+            },
+            {
+              "qui": "Hina",
+              "ty": "'O Hina tō'u i'oa. E aha tō 'oe huru ?",
+              "fr": "Je m’appelle Hina. Comment vas-tu ?"
+            },
+            {
+              "qui": "Camille",
+              "ty": "Maita'i. Māuruuru.",
+              "fr": "Bien. Merci."
+            }
+          ],
+          "question": "Deux personnes qui se rencontrent parleraient-elles ainsi ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-dialogue-depart",
+          "forme": "dialogue",
+          "titre": "Camille s’en va",
+          "intro": "Camille quitte la salle. Teva y reste.",
+          "lignes": [
+            {
+              "qui": "Camille",
+              "ty": "Pārahi.",
+              "fr": "Au revoir."
+            },
+            {
+              "qui": "Teva",
+              "ty": "'A haere.",
+              "fr": "Au revoir."
+            }
+          ],
+          "question": "Est-ce bien ce que dit chacun, celui qui part et celui qui reste ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-formules",
+          "forme": "texte",
+          "titre": "Ce que nous expliquons",
+          "paragraphes": [
+            "**'Ia ora na** ouvre la rencontre. **Haere mai** invite à entrer. Au départ, la personne qui part dit **pārahi**, celle qui reste répond **'a haere**."
+          ],
+          "question": "Cette règle est-elle juste, ou trop simple ?"
+        }
+      ]
+    },
+    {
+      "titre": "Leçon 2 · Dire son nom, lire les signes",
+      "passages": [
+        {
+          "id": "ty-a1-u01-l1-nom",
+          "forme": "texte",
+          "titre": "Se présenter",
+          "paragraphes": [
+            "La phrase a trois blocs : **'O**, le prénom, puis **tō'u i'oa**, « mon nom ». Pour la question, **vai** (« qui ») prend la place du prénom, et **tō 'oe** (« ton ») remplace **tō'u** (« mon »)."
+          ],
+          "question": "L’explication est-elle exacte et claire ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-signes",
+          "forme": "texte",
+          "titre": "L’apostrophe et le macron",
+          "paragraphes": [
+            "L’apostrophe note la **'eta** : une coupure brève de la voix, comme dans **i'oa**. Le macron rend la voyelle longue, comme dans **tō'u**.",
+            "Des textes omettent ces signes. Dans ce cours, on les écrit."
+          ],
+          "question": "Est-ce une bonne façon de présenter l’écriture du tahitien ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-sons",
+          "forme": "texte",
+          "titre": "La prononciation",
+          "paragraphes": [
+            "Le **u** se lit « ou ». Le **h** est soufflé, comme dans l’anglais « home » : **Hina**. Le **r** est battu, d’un seul coup de langue."
+          ],
+          "question": "Un francophone prononcerait-il correctement avec ces conseils ?"
+        }
+      ]
+    },
+    {
+      "titre": "Leçon 3 · Prendre des nouvelles, faire répéter",
+      "passages": [
+        {
+          "id": "ty-a1-u01-l1-nouvelles",
+          "forme": "texte",
+          "titre": "Comment vas-tu ?",
+          "paragraphes": [
+            "**E aha tō 'oe huru ?** demande des nouvelles. **Maita'i** ou **mea maita'i** répond que tout va bien. **Māuruuru** remercie."
+          ],
+          "question": "Répondrait-on ainsi ? Que dirait-on d’autre ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-oe",
+          "forme": "texte",
+          "titre": "S’adresser à quelqu’un",
+          "paragraphes": [
+            "Nous employons **'oe** pour toute personne seule, qu’on la connaisse ou non, quel que soit son âge."
+          ],
+          "question": "Est-ce juste ? Y a-t-il des cas où l’on ferait autrement ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-reparer",
+          "forme": "texte",
+          "titre": "Quand on n’a pas compris",
+          "paragraphes": [
+            "**'A tāpiti na.** Répète, s’il te plaît.",
+            "**'Aita vau e ta'a ra.** Je ne comprends pas."
+          ],
+          "question": "Est-ce naturel, et assez poli avec une personne qu’on ne connaît pas ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-dialogue-repeter",
+          "forme": "dialogue",
+          "titre": "Un prénom manqué",
+          "intro": "Camille n’a pas entendu le prénom.",
+          "lignes": [
+            {
+              "qui": "Moana",
+              "ty": "'O Moana tō'u i'oa.",
+              "fr": "Je m’appelle Moana."
+            },
+            {
+              "qui": "Camille",
+              "ty": "'A tāpiti na.",
+              "fr": "Répète, s’il te plaît."
+            },
+            {
+              "qui": "Moana",
+              "ty": "Moana. 'O Moana tō'u i'oa.",
+              "fr": "Moana. Je m’appelle Moana."
+            },
+            {
+              "qui": "Camille",
+              "ty": "Māuruuru, Moana.",
+              "fr": "Merci, Moana."
+            }
+          ],
+          "question": "L’échange paraît-il vrai ?"
+        }
+      ]
+    },
+    {
+      "titre": "Culture",
+      "passages": [
+        {
+          "id": "ty-a1-u01-l1-culture-saluer",
+          "forme": "texte",
+          "titre": "Saluer en entrant",
+          "paragraphes": [
+            "Dans notre histoire, on dit **'Ia ora na** en entrant dans la salle de l’association. **Pārahi** veut d’abord dire « s’asseoir, être assis »."
+          ],
+          "question": "Est-ce exact ? Manque-t-il quelque chose d’important sur la façon de se saluer ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-culture-lieu",
+          "forme": "texte",
+          "titre": "Le lieu et les personnages",
+          "paragraphes": [
+            "La scène se passe dans une association de quartier de Pape'ete. Hina l’anime, Teva en est membre, Camille arrive de l’extérieur."
+          ],
+          "question": "Le lieu, les prénoms et les rôles sonnent-ils juste ? Que choisiriez-vous ?"
+        }
+      ]
+    },
+    {
+      "titre": "Exercices",
+      "passages": [
+        {
+          "id": "ty-a1-u01-l1-exercice-depart",
+          "forme": "texte",
+          "titre": "Prendre congé",
+          "paragraphes": [
+            "« Vous restez à l’accueil. Un visiteur s’en va et vous dit **Pārahi**. Vous répondez : »",
+            "Réponse attendue : **'A haere.**"
+          ],
+          "question": "Accepteriez-vous une autre réponse ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-exercice-nouvelles",
+          "forme": "texte",
+          "titre": "Répondre à une question",
+          "paragraphes": [
+            "« On vous demande : **E aha tō 'oe huru ?** Répondez que tout va bien. »",
+            "Réponses acceptées : **Maita'i**, **Mea maita'i**, **E mea maita'i**, avec ou sans **māuruuru**."
+          ],
+          "question": "Faut-il en ajouter, ou en retirer ?"
+        }
+      ]
+    },
+    {
+      "titre": "Toute la leçon",
+      "passages": [
+        {
+          "id": "ty-a1-u01-l1-ensemble-ton",
+          "forme": "ensemble",
+          "titre": "Le ton",
+          "question": "Les personnages parlent-ils comme des gens d’aujourd’hui ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-ensemble-image",
+          "forme": "ensemble",
+          "titre": "L’image donnée",
+          "question": "La leçon évite-t-elle les clichés sur Tahiti et ses habitants ?"
+        },
+        {
+          "id": "ty-a1-u01-l1-ensemble-manque",
+          "forme": "ensemble",
+          "titre": "Ce qui manque",
+          "question": "Avec cette leçon, un débutant saurait-il déjà saluer et se présenter ?"
+        }
+      ]
+    }
+  ]
+}

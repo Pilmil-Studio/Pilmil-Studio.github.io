@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://avis.pilmil.org; base-uri 'none'; form-action 'none'">
+<title>Relire une leçon de tahitien · Pilmil Studio</title>
+<meta name="description" content="Vous parlez tahitien ? Lisez une leçon entière et réagissez passage par passage, à votre rythme, sans compte.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vous parlez tahitien ? Relisez une leçon entière">
+<meta property="og:description" content="Une leçon à lire et à commenter passage par passage, sans compte, pour corriger un cours de tahitien sous licence libre.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pilmil.org/relecture/lecon/">
+<meta property="og:url" content="https://pilmil.org/relecture/lecon/">
+<meta property="og:site_name" content="Pilmil Studio">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://pilmil.org/img/og-pilmil-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pilmil Studio : applis libres et hors-ligne">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/pilmil-ilot.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/home.css">
+<link rel="stylesheet" href="../relecture.css">
+<link rel="stylesheet" href="lecon.css">
+<script type="module" src="lecon.js"></script>
+</head>
+<body>
+<a class="skip" href="#haut">Aller au contenu</a>
+<header class="wrap top">
+  <a class="mark" href="../../"><picture><source srcset="../../img/pilmil-ilot-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../img/pilmil-ilot.svg" alt="" width="28" height="28"></picture>Pilmil Studio</a>
+</header>
+
+<main id="haut" class="wrap lecture" data-api="https://avis.pilmil.org">
+  <noscript>
+    <p class="note">Cette page a besoin de JavaScript pour fonctionner. Pour nous écrire : <a href="mailto:contact@pilmil.org">contact@pilmil.org</a>.</p>
+  </noscript>
+
+  <section aria-labelledby="titre-lecon">
+    <p class="kicker">Etyma · relire une leçon</p>
+    <h1 id="titre-lecon" tabindex="-1">Saluer et se présenter</h1>
+    <div class="prose intro">
+      <p>Cette leçon d’un cours de tahitien pour francophones (<a href="../../etyma/">le projet Etyma</a>) a été écrite avec l’aide d’une IA. Aucun locuteur ne l’a relue.<span id="nombre"></span></p>
+      <p>Répondez à ceux que vous voulez, dans l’ordre que vous voulez. Vos réponses sont gardées dans ce navigateur : vous pouvez fermer la page et revenir. La participation est bénévole.</p>
+    </div>
+    <p id="erreur-chargement" class="erreur" role="alert" hidden></p>
+  </section>
+
+  <section id="ecran-profil" aria-label="Avant de commencer" hidden>
+    <form id="formulaire-profil" novalidate>
+      <fieldset id="groupe-parle" aria-describedby="erreur-parle">
+        <legend>Vous parlez tahitien…</legend>
+        <label class="choix"><input type="radio" name="parle" value="quotidien"><span>Tous les jours</span></label>
+        <label class="choix"><input type="radio" name="parle" value="parfois"><span>De temps en temps</span></label>
+        <label class="choix"><input type="radio" name="parle" value="comprends"><span>Je le comprends surtout</span></label>
+        <label class="choix"><input type="radio" name="parle" value="apprends"><span>Je l’apprends</span></label>
+        <p id="erreur-parle" class="erreur" role="alert" hidden></p>
+      </fieldset>
+
+      <div class="champ">
+        <label class="choix"><input id="accord" type="checkbox" name="accord" aria-describedby="erreur-accord"><span>J’accepte que mes réponses servent à corriger le cours, publié sous licence libre CC BY-SA 4.0.</span></label>
+        <p id="erreur-accord" class="erreur" role="alert" hidden></p>
+        <label class="choix"><input id="partage" type="checkbox" name="partage"><span>Vous pouvez aussi les transmettre, sans mon nom ni mon île, à des institutions ou à des chercheurs qui travaillent sur le tahitien. <span class="facultatif">(facultatif)</span></span></label>
+      </div>
+
+      <details class="detail">
+        <summary>Ce qui est enregistré</summary>
+        <p>Vos réponses, votre pratique du tahitien, votre île et votre nom si vous les donnez à la fin, et un code tiré au hasard, gardé dans ce navigateur, qui relie vos réponses entre elles. Pas d’adresse e-mail ; l’adresse IP n’est pas enregistrée avec les réponses. Le nom et l’île sont effacés douze mois après chaque réponse. Si vous acceptez la transmission à des institutions, elle comprend vos réponses et votre pratique du tahitien, sans nom, ni code, ni île. Le service est hébergé par Cloudflare. Vous pouvez effacer vos réponses à tout moment depuis la fin de cette page. Une correction déjà publiée dans le cours ne pourra pas être reprise : la licence CC BY-SA 4.0 est définitive.</p>
+        <p><a href="../../mentions-legales.html#donnees">Mentions légales : données personnelles</a></p>
+      </details>
+
+      <div class="actions">
+        <button type="submit" class="btn">Commencer la lecture</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="ecran-lecon" aria-label="La leçon" hidden>
+    <p class="aide">Pratique du tahitien indiquée : « <span id="profil-parle"></span> ». <a class="modifier" href="../">Modifier</a></p>
+    <div id="avancement" class="avancement">
+      <p id="avancement-texte"></p>
+      <button type="button" id="suivant" class="btn-sec">Passage suivant</button>
+    </div>
+
+    <div id="parties"></div>
+
+    <section class="fin" aria-labelledby="titre-fin">
+      <h2 id="titre-fin">Merci</h2>
+      <p>Chaque réponse aide à corriger la leçon.</p>
+      <div class="statut" role="status">
+        <p id="bilan-attente"></p>
+        <button type="button" id="reessayer" class="btn-sec" hidden>Réessayer</button>
+      </div>
+
+    <form id="formulaire-signature" class="signature" novalidate>
+      <h3>Signer vos réponses</h3>
+      <p class="aide">Facultatif. Nous citerons les relecteurs qui donnent un nom.</p>
+      <div class="champ">
+        <label for="region">Votre île ou votre région <span class="facultatif">(facultatif)</span></label>
+        <input id="region" name="region" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-region">
+        <p id="aide-region" class="aide">L’usage peut varier d’une île à l’autre.</p>
+      </div>
+
+      <div class="champ">
+        <label for="nom">Nom ou pseudonyme <span class="facultatif">(facultatif)</span></label>
+        <input id="nom" name="nom" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-nom">
+        <p id="aide-nom" class="aide">Laissez vide pour rester anonyme.</p>
+      </div>
+
+      <button type="submit" class="btn-sec">Enregistrer</button>
+      <p id="signature-statut" class="aide" role="status"></p>
+    </form>
+
+    <div class="actions fin-actions">
+      <button type="button" id="partager" class="btn-sec">Copier le lien / Partager</button>
+    </div>
+    <p id="partage-statut" class="aide" role="status"></p>
+    <p><a class="modifier" href="../#mes-reponses">Voir ou effacer mes réponses</a></p>
+    </section>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p class="foot-links"><span>Contact : <a href="mailto:contact@pilmil.org">contact@pilmil.org</a></span> <a href="https://github.com/Pilmil-Studio">GitHub</a> <a href="../../">Accueil</a> <a href="../../presse.html">Presse</a></p>
+  <p class="warn">Les applis de santé et de secours sont des outils d'information. Elles ne remplacent ni un professionnel de santé, ni une formation aux premiers secours.</p>
+</footer>
+</body>
+</html>

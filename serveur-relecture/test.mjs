@@ -5,9 +5,11 @@ import { DatabaseSync } from 'node:sqlite';
 import { adaptateurD1, ouvrirBase } from './local.mjs';
 import worker from './worker.js';
 import ty from '../relecture/ty.json' with { type: 'json' };
+import lecon from '../relecture/lecon/ty-a1-u01.json' with { type: 'json' };
 
 const ORIGINE = 'https://pilmil.org';
 const [P1, P2, P3, P4] = ty.series.flatMap((s) => s.phrases.map((p) => p.id));
+const [L1, L2] = lecon.parties.flatMap((s) => s.passages.map((p) => p.id));
 const lire = (nom) => readFileSync(new URL(nom, import.meta.url), 'utf8');
 const uuid = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 
@@ -278,4 +280,50 @@ test('schema.sql peut être exécuté deux fois', () => {
   const db = new DatabaseSync(':memory:');
   db.exec(lire('schema.sql'));
   db.exec(lire('schema.sql'));
+});
+
+test('leçon : un passage connu est accepté, un identifiant inconnu refusé', async () => {
+  const { db, appeler } = monde();
+  assert.equal((await appeler('POST', avis(1, { phrase: L1, remarque: 'Plutôt ainsi' }))).status, 204);
+  assert.equal((await appeler('POST', avis(1, { phrase: 'ty-a1-u01-l1-inconnu' }))).status, 400);
+  assert.deepEqual(lignes(db).map((l) => l.phrase), [L1]);
+});
+
+test('leçon : effacer supprime les phrases et les passages du relecteur', async () => {
+  const { db, appeler } = monde();
+  await appeler('POST', avis(1));
+  await appeler('POST', avis(1, { phrase: L1 }));
+  await appeler('POST', avis(2, { phrase: L1 }));
+  assert.equal((await appeler('DELETE', { relecteur: uuid(1) })).status, 204);
+  assert.deepEqual(lignes(db).map((l) => l.relecteur), [uuid(2)]);
+});
+
+test('identifiants uniques entre phrases et passages, 80 caractères au plus', () => {
+  const ids = [
+    ...ty.series.flatMap((s) => s.phrases.map((p) => p.id)),
+    ...lecon.parties.flatMap((s) => s.passages.map((p) => p.id)),
+  ];
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(ids.every((id) => id.length <= 80));
+  // Les requêtes séparent les deux sortes sur ce motif.
+  assert.ok(lecon.parties.every((s) => s.passages.every((p) => p.id.includes('-l1-'))));
+  assert.ok(ty.series.every((s) => s.phrases.every((p) => !p.id.includes('-l1-'))));
+});
+
+test('requêtes SQL : leçon et phrases ne se mélangent pas, sauf pour le partage', async () => {
+  const { db, appeler } = monde();
+  await appeler('POST', avis(1, { partage: true, remarque: 'Sur la phrase' }));
+  await appeler('POST', avis(1, { partage: true, phrase: L1, avis: 'non', remarque: 'Sur le passage' }));
+  await appeler('POST', avis(2, { phrase: L1 }));
+  await appeler('POST', avis(2, { phrase: L2, avis: 'passe' }));
+  const [comptes, remarques] = lire('lecon.sql').split(/;\s*$/m).filter((q) => q.trim()).map((q) => lignes(db, q));
+  assert.deepEqual(comptes, [
+    { phrase: L1, oui: 1, autrement: 0, non: 1, passe: 0 },
+    { phrase: L2, oui: 0, autrement: 0, non: 0, passe: 1 },
+  ].sort((a, b) => a.phrase.localeCompare(b.phrase)));
+  assert.deepEqual(remarques.map((l) => [l.phrase, l.remarque]), [[L1, 'Sur le passage']]);
+  assert.ok(remarques.every((l) => !('relecteur' in l)));
+  assert.deepEqual(lignes(db, lire('resume.sql')).map((l) => l.phrase), [P1]);
+  assert.deepEqual(lignes(db, lire('propositions.sql')).map((l) => l.phrase), [P1]);
+  assert.deepEqual(lignes(db, lire('partage.sql')).map((l) => l.phrase).sort(), [P1, L1].sort());
 });

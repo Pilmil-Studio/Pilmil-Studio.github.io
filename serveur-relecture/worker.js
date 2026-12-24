@@ -1,8 +1,13 @@
-// Service d'avis de la page /relecture/ : Cloudflare Worker + D1, sans dépendance.
+// Service d'avis des pages /relecture/ et /relecture/lecon/ : Cloudflare Worker + D1, sans dépendance.
 // Pas de route de lecture : les résultats se lisent avec wrangler (voir README.md).
 import phrases from '../relecture/ty.json' with { type: 'json' };
+import lecon from '../relecture/lecon/ty-a1-u01.json' with { type: 'json' };
 
-const PHRASES = new Set(phrases.series.flatMap((s) => s.phrases.map((p) => p.id)));
+// Un passage de leçon s'enregistre comme une phrase.
+const PHRASES = new Set([
+  ...phrases.series.flatMap((s) => s.phrases.map((p) => p.id)),
+  ...lecon.parties.flatMap((s) => s.passages.map((p) => p.id)),
+]);
 const AVIS = new Set(['oui', 'autrement', 'non', 'passe']);
 const PARLE = new Set(['quotidien', 'parfois', 'comprends', 'apprends']);
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
