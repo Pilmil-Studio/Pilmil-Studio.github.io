@@ -1,8 +1,8 @@
 # Service d'avis de la page « Relire le tahitien »
 
-Petit Cloudflare Worker avec une base D1, sans dépendance. Il reçoit les avis de la page `/relecture/` (`POST /avis`) et les efface à la demande (`DELETE /avis`). Il n'a aucune route de lecture : les résultats se lisent avec `wrangler`.
+Petit Cloudflare Worker avec une base D1, sans dépendance. Il reçoit les avis des pages `/relecture/` et `/relecture/lecon/` (`POST /avis`) et les efface à la demande (`DELETE /avis`). Il n'a aucune route de lecture : les résultats se lisent avec `wrangler`.
 
-Les phrases connues viennent de `../relecture/ty.json`, importé par `worker.js`.
+Les phrases connues viennent de `../relecture/ty.json` et les passages de leçon de `../relecture/lecon/ty-a1-u01.json`, importés par `worker.js`. L'identifiant d'un passage s'enregistre dans la colonne `phrase`.
 
 ## Essai en local
 
@@ -32,19 +32,27 @@ Depuis `serveur-relecture/`, avec un compte Cloudflare et Wrangler 4.36 ou plus 
 
 `wrangler.toml` règle aussi la limitation (120 requêtes par minute et par adresse IP, par site Cloudflare), le plafond global (3000 lignes créées en 24 h, dans `worker.js`) et la purge quotidienne : le nom et la région sont effacés au bout de 365 jours.
 
+## Mettre en ligne une leçon
+
+Déployer le worker (`npx wrangler deploy`) **avant** de publier la page : sinon il ne connaît pas les passages et refuse les envois (400). Aucune migration de la base n'est nécessaire.
+
 ## Lire les résultats
 
 ```
 npx wrangler d1 execute relecture-avis --remote --command="$(cat resume.sql)"
 npx wrangler d1 execute relecture-avis --remote --command="$(cat propositions.sql)"
+npx wrangler d1 execute relecture-avis --remote --command="$(cat lecon.sql)"
 ```
 
 Avec `--file`, Wrangler exécute le fichier sur la base distante sans afficher les lignes : garder `--command=`.
 
 - `resume.sql` : une ligne par phrase ayant au moins une réponse. La colonne `decision` ne compte que les locuteurs `quotidien` et `parfois` : `accord` (au moins 2 avis hors « passe » et « oui » majoritaire), `a_revoir` (au moins 2 avis et « autrement » + « non » majoritaires), sinon `en_attente`.
+- `lecon.sql` : les passages de leçon seulement (identifiants contenant `-l1-`, `-l2-`…) : nombre d'avis par valeur, puis les remarques. `resume.sql` et `propositions.sql` les excluent ; `partage.sql` les garde.
 - `partage.sql` : ce qui peut être transmis à une institution (accord donné, sans nom, ni code, ni île). Relire les textes libres avant d'envoyer.
 - `propositions.sql` : propositions et remarques, avec la phrase, l'avis, le niveau du locuteur, la région et le nom éventuel.
 
 ## Règle sur les phrases
 
 Si le texte d'une phrase change dans `ty.json`, lui donner un nouvel `id` : les avis déjà reçus portent sur l'ancien texte et ne doivent pas s'appliquer au nouveau.
+
+La même règle vaut pour les passages de leçon.

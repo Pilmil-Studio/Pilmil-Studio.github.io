@@ -1,0 +1,36 @@
+/* Page « Relire une leçon » : complète ../relecture.css. */
+
+html:has(#ecran-lecon:not([hidden])) { scroll-padding-top: 8rem; scroll-padding-bottom: var(--s-4); }
+
+.modifier { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--fg); }
+
+.avancement { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); padding-block: var(--s-2); background: var(--bg); border-bottom: 1px solid var(--line); }
+.avancement p { margin: 0; font-weight: 600; }
+/* Sans cela, le focus sur ce bouton collé fait remonter la page. */
+#suivant { scroll-margin-top: -8rem; }
+
+.lecture h3 { font-size: var(--step-2); line-height: 1.2; margin: 0 0 var(--s-3); }
+.passage { padding-block: var(--s-5); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.passage > p { margin: 0 0 var(--s-3); }
+.intro-passage { color: var(--muted); }
+
+.dialogue { margin: 0; padding: 0; list-style: none; }
+.dialogue li { margin-bottom: var(--s-4); }
+.dialogue p { margin: 0; }
+.ligne-qui { font-size: var(--step--1); font-weight: 600; }
+.ligne-ty { font-size: var(--step-2); font-weight: 700; line-height: 1.3; }
+.ligne-fr { color: var(--muted); }
+
+.passage fieldset { margin-top: var(--s-4); }
+.passage legend { font-size: var(--step-1); line-height: 1.3; }
+.passage .cartes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--s-2); }
+.passage .carte { min-height: var(--tap); padding: var(--s-2) var(--s-3); }
+.passage .carte-texte { font-size: var(--step-0); }
+.passage .champ { margin-top: var(--s-4); }
+.passage > .statut-passage { margin: var(--s-2) 0 0; font-size: var(--step--1); color: var(--muted); }
+.passage > .statut-passage:empty { margin: 0; }
+
+.fin .statut .btn-sec { margin-bottom: var(--s-3); }
+
+/* Comme .phrase-ty : les polices du site n'ont pas les macrons. */
+.ligne-ty, b[lang="ty"], .passage textarea { font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
