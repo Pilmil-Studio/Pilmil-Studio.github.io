@@ -24,6 +24,15 @@
 .route b { font-weight: 600; }
 .route span { color: var(--muted); font-size: var(--step--1); }
 
+/* Mises à jour du contenu, écrites par le dépôt etyma */
+.etyma .maj-titre { margin: var(--s-6) 0 var(--s-2); font-size: var(--step-1); }
+.maj { max-width: 44rem; margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+.maj li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0 var(--s-4); padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.maj time { font-weight: 600; }
+.maj p { margin: 0; color: var(--muted); }
+.maj b { color: var(--fg); font-weight: 600; }
+@media (max-width: 480px) { .maj li { grid-template-columns: minmax(0, 1fr); } }
+
 .etyma .way h3 { font-size: var(--step-1); }
 .etyma .way .link-list { margin-top: auto; }
 .langues { max-width: 44rem; margin: 0 0 var(--s-5); }

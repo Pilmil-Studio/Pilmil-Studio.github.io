@@ -16,6 +16,7 @@ sitemap.xml, robots.txt
 
 - Toute modification d'une page FR se reporte dans sa version EN (et inversement) ; mettre à jour `sitemap.xml` si une page apparaît ou disparaît.
 - Les sites de chaque appli vivent dans le `docs/` de son propre dépôt, pas ici.
+- Dans `etyma/index.html` et `en/etyma/index.html`, le texte entre `<!-- auto:… -->` et `<!-- /auto:… -->` est écrit par le dépôt `etyma` (`tools/page-etyma/`) à chaque changement de contenu : ne pas le modifier ici, ne pas retirer les repères.
 - Aucun script tiers, aucune police ni ressource chargée depuis un autre domaine, aucun traceur.
 - Ton sobre, aucun chiffre sans source.
 - Vérification : ouvrir les pages modifiées localement et contrôler les liens.
