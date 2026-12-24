@@ -33,3 +33,9 @@
 .regles { max-width: var(--measure); margin: 0; padding-left: 1.2em; }
 .regles li { margin-bottom: var(--s-3); }
 @media (max-width: 480px) { .langues div { grid-template-columns: minmax(0, 1fr); } }
+
+/* Version d'essai */
+.etyma .notes { margin-top: var(--s-5); }
+.empreinte { max-width: var(--measure); color: var(--muted); font-size: var(--step--1); }
+.empreinte summary { cursor: pointer; min-height: var(--tap); padding-block: var(--s-3); }
+.empreinte p { margin: 0; }
