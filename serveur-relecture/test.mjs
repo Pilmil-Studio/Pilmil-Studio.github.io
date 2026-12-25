@@ -327,3 +327,22 @@ test('requêtes SQL : leçon et phrases ne se mélangent pas, sauf pour le parta
   assert.deepEqual(lignes(db, lire('propositions.sql')).map((l) => l.phrase), [P1]);
   assert.deepEqual(lignes(db, lire('partage.sql')).map((l) => l.phrase).sort(), [P1, L1].sort());
 });
+
+test('catalogue étendu : A1, B2 et Pacifique acceptés et comptés par resume.sql', async () => {
+  const bySerie = Object.fromEntries(ty.series.map((s) => [s.id, s.phrases]));
+  const a1 = bySerie.a1[0].id;
+  const b2 = bySerie.b2[0].id;
+  const pac = bySerie.pacifique[0].id;
+  const { db, appeler } = monde();
+  for (const id of [a1, b2, pac]) {
+    assert.equal((await appeler('POST', avis(1, { phrase: id }))).status, 204);
+  }
+  assert.deepEqual(
+    lignes(db, lire('resume.sql')).map((l) => l.phrase),
+    [a1, b2, pac].sort(),
+  );
+  // Aucun identifiant de ty.json ne doit être filtré comme passage de leçon (-l[0-9]-).
+  const allTyIds = ty.series.flatMap((s) => s.phrases.map((p) => p.id));
+  assert.ok(allTyIds.every((id) => !/-l\d+-/.test(id)));
+  assert.ok(allTyIds.length >= 500);
+});

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://avis.pilmil.org; base-uri 'none'; form-action 'none'">
 <title>Relire le tahitien · Pilmil Studio</title>
-<meta name="description" content="Vous parlez tahitien ? Dites si ces phrases sonnent juste. Trois phrases suffisent, sans compte.">
+<meta name="description" content="Vous parlez tahitien ou une langue polynésienne ? Relisez rapidement des phrases (A1 à B2) et l’Atlas du Pacifique. Un clic suffit, sans compte.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vous parlez tahitien ? Ces phrases sonnent-elles juste ?">
-<meta property="og:description" content="Trois phrases à relire, sans compte. Vos réponses corrigent un cours de tahitien sous licence libre.">
+<meta property="og:description" content="Mode rapide : un clic par avis, sans compte. Vos réponses corrigent un cours de tahitien et un Atlas du Pacifique sous licence libre.">
 <link rel="canonical" href="https://pilmil.org/relecture/">
 <meta property="og:url" content="https://pilmil.org/relecture/">
 <meta property="og:site_name" content="Pilmil Studio">
@@ -35,41 +35,55 @@
   </noscript>
 
   <section id="ecran-accueil" aria-labelledby="titre-accueil">
-    <p class="kicker">Etyma · cours de tahitien</p>
+    <p class="kicker">Etyma · tahitien &amp; Pacifique</p>
     <h1 id="titre-accueil" tabindex="-1">Relire le tahitien</h1>
     <div class="prose intro">
-      <p>Vous parlez tahitien ? Dites-nous si ces phrases sonnent juste. Trois suffisent, sans compte, et vous pouvez continuer si vous voulez.</p>
-      <p>Elles viennent d’un cours pour francophones que l’association Pilmil Studio prépare (<a href="../etyma/">le projet Etyma</a>). Une IA a aidé à les écrire à partir de dictionnaires et de manuels ; aucun locuteur ne les a encore relues. Votre avis passe avant le nôtre.</p>
+      <p>Tout le cours (A1 à B2) et l’Atlas du Pacifique sont ouverts à la relecture rapide. <strong>Un clic par carte</strong>, sans compte : trois avis suffisent, et vous continuez autant que vous voulez.</p>
+      <p>Une IA a aidé à rédiger ce brouillon (<a href="../etyma/">le projet Etyma</a>) à partir de dictionnaires et de sources publiées ; aucun locuteur ne l’a encore relu. Votre avis passe avant le nôtre.</p>
     </div>
+
+    <div id="avancement-global" class="avancement" hidden>
+      <p id="avancement-texte" class="avancement-texte"></p>
+      <progress id="avancement-barre" max="1" value="0" aria-label="Avancement global de vos relectures"></progress>
+    </div>
+
+    <div id="reprise-rapide" class="reprise" hidden>
+      <p class="reprise-texte">Votre profil est déjà enregistré dans ce navigateur.</p>
+      <button type="button" id="btn-reprendre" class="btn">Reprendre tout de suite</button>
+    </div>
+
     <p id="message-accueil" class="note" role="status" hidden></p>
 
     <form id="formulaire-profil" novalidate>
-      <fieldset id="groupe-parle" aria-describedby="erreur-parle">
+      <fieldset id="groupe-parle" class="profil-parle" aria-describedby="erreur-parle">
         <legend>Vous parlez tahitien…</legend>
-        <label class="choix"><input type="radio" name="parle" value="quotidien"><span>Tous les jours</span></label>
-        <label class="choix"><input type="radio" name="parle" value="parfois"><span>De temps en temps</span></label>
-        <label class="choix"><input type="radio" name="parle" value="comprends"><span>Je le comprends surtout</span></label>
-        <label class="choix"><input type="radio" name="parle" value="apprends"><span>Je l’apprends</span></label>
+        <div class="pastilles-profil">
+          <label class="pastille-choix"><input type="radio" name="parle" value="quotidien"><span>Tous les jours</span></label>
+          <label class="pastille-choix"><input type="radio" name="parle" value="parfois"><span>De temps en temps</span></label>
+          <label class="pastille-choix"><input type="radio" name="parle" value="comprends"><span>Je le comprends surtout</span></label>
+          <label class="pastille-choix"><input type="radio" name="parle" value="apprends"><span>Je l’apprends</span></label>
+        </div>
         <p id="erreur-parle" class="erreur" role="alert" hidden></p>
       </fieldset>
 
       <div class="champ">
-        <label class="choix"><input id="accord" type="checkbox" name="accord" aria-describedby="erreur-accord"><span>J’accepte que mes réponses servent à corriger le cours, publié sous licence libre CC BY-SA 4.0.</span></label>
+        <label class="choix"><input id="accord" type="checkbox" name="accord" aria-describedby="erreur-accord"><span>J’accepte que mes réponses servent à corriger le cours et l’Atlas, publiés sous licence libre CC BY-SA 4.0.</span></label>
         <p id="erreur-accord" class="erreur" role="alert" hidden></p>
         <label class="choix"><input id="partage" type="checkbox" name="partage"><span>Vous pouvez aussi les transmettre, sans mon nom ni mon île, à des institutions ou à des chercheurs qui travaillent sur le tahitien. <span class="facultatif">(facultatif)</span></span></label>
       </div>
 
       <details class="detail">
         <summary>Ce qui est enregistré</summary>
-        <p>Vos réponses, votre pratique du tahitien, votre île et votre nom si vous les donnez à la fin, et un code tiré au hasard, gardé dans ce navigateur, qui relie vos réponses entre elles. Pas d’adresse e-mail ; l’adresse IP n’est pas enregistrée avec les réponses. Le nom et l’île sont effacés douze mois après chaque réponse. Si vous acceptez la transmission à des institutions, elle comprend vos réponses et votre pratique du tahitien, sans nom, ni code, ni île. Le service est hébergé par Cloudflare. Vous pouvez effacer vos réponses à tout moment depuis la fin de cette page. Une correction déjà publiée dans le cours ne pourra pas être reprise : la licence CC BY-SA 4.0 est définitive.</p>
-        <p><a href="../mentions-legales.html#donnees">Mentions légales : données personnelles</a></p>
+        <p>Vos réponses, votre pratique du tahitien, votre île et votre nom si vous les donnez à la fin, et un code tiré au hasard, gardé dans ce navigateur, qui relie vos réponses entre elles. Pas d’adresse e-mail ; l’adresse IP n’est pas enregistrée avec les réponses. Le nom et l’île sont effacés douze mois après chaque réponse. Si vous acceptez la transmission à des institutions, elle comprend vos réponses et votre pratique du tahitien, sans nom, ni code, ni île.</p>
+        <p>Votre accord de publication sous CC BY-SA 4.0 ne peut plus être retiré pour les corrections déjà publiées. Vous pouvez effacer vos réponses du service à tout moment, avec le bouton prévu à la fin ou en écrivant à <a href="mailto:contact@pilmil.org">contact@pilmil.org</a>. <a href="../mentions-legales.html">Mentions légales</a>.</p>
       </details>
 
       <div class="actions">
-        <button type="submit" class="btn">Relire trois phrases</button>
+        <button type="submit" class="btn">Commencer en mode rapide</button>
       </div>
+
       <fieldset class="series-groupe">
-        <legend>Ou choisir un thème</legend>
+        <legend>Ou choisir un niveau ou un thème</legend>
         <p id="erreur-chargement" class="erreur" role="alert" hidden></p>
         <ul id="liste-series" class="series"></ul>
       </fieldset>
@@ -77,55 +91,78 @@
 
     <div class="plus">
       <h2>Vous avez plus de temps ?</h2>
-      <p>Une leçon, 17 passages, à votre rythme.</p>
+      <p>Une leçon complète, 17 passages, à votre rythme.</p>
       <p><a class="btn-sec" href="lecon/">Relire une leçon entière</a></p>
     </div>
   </section>
 
   <section id="ecran-phrase" aria-labelledby="titre-phrase" hidden>
-    <p id="serie-titre" class="kicker"></p>
-    <h1 id="titre-phrase" tabindex="-1"></h1>
-    <progress id="progression" max="1" value="0" aria-label="Avancement dans la série"></progress>
+    <div id="filtres-rapides" class="filtres-rapides" role="group" aria-label="Filtrer les cartes"></div>
 
-    <p id="situation" class="situation"></p>
-    <p id="phrase-ty" class="phrase-ty" lang="ty"></p>
-    <p class="sens">Sens voulu : <span id="sens"></span></p>
+    <div class="entete-flux">
+      <p id="serie-titre" class="kicker"></p>
+      <h1 id="titre-phrase" tabindex="-1"></h1>
+    </div>
+    <progress id="progression" max="1" value="0" aria-label="Avancement dans ce filtre"></progress>
 
-    <form id="formulaire-avis" novalidate>
-      <fieldset id="groupe-avis" class="avis" aria-describedby="erreur-avis">
-        <legend><span class="etiquette">Notre question</span><span id="question" class="question"></span></legend>
-        <div class="cartes">
-          <label class="carte"><input type="radio" name="avis" value="oui"><span class="repere" aria-hidden="true"></span><span class="carte-texte">Je le dirais ainsi</span></label>
-          <label class="carte"><input type="radio" name="avis" value="autrement"><span class="repere" aria-hidden="true"></span><span class="carte-texte">On comprend, mais je dirais autrement</span></label>
-          <label class="carte"><input type="radio" name="avis" value="non"><span class="repere" aria-hidden="true"></span><span class="carte-texte">C’est incorrect</span></label>
-          <label class="carte"><input type="radio" name="avis" value="passe"><span class="repere" aria-hidden="true"></span><span class="carte-texte">Je ne sais pas</span></label>
-        </div>
-        <p id="erreur-avis" class="erreur" role="alert" hidden></p>
-      </fieldset>
+    <div id="palier-merci" class="palier" role="status" hidden>
+      <span id="palier-texte"></span>
+      <button type="button" id="palier-terminer" class="lien">Terminer et signer</button>
+    </div>
 
-      <div id="zone-proposition" class="champ" hidden>
+    <article class="fiche-carte">
+      <p id="situation" class="situation"></p>
+      <p id="phrase-ty" class="phrase-ty" lang="ty"></p>
+      <p class="sens"><span id="sens"></span></p>
+      <p class="question-bloc"><span class="etiquette">Notre question</span><span id="question" class="question"></span></p>
+    </article>
+
+    <div id="actions-avis" class="actions-avis" role="group" aria-label="Votre avis">
+      <button type="button" class="btn-avis btn-avis-oui" data-avis="oui" aria-pressed="false">
+        <span class="touche" aria-hidden="true">1</span>
+        <span class="libelle">Ça se dit</span>
+      </button>
+      <button type="button" class="btn-avis btn-avis-autrement" data-avis="autrement" aria-pressed="false">
+        <span class="touche" aria-hidden="true">2</span>
+        <span class="libelle">Je dirais autrement</span>
+      </button>
+      <button type="button" class="btn-avis btn-avis-non" data-avis="non" aria-pressed="false">
+        <span class="touche" aria-hidden="true">3</span>
+        <span class="libelle">C’est incorrect</span>
+      </button>
+      <button type="button" class="btn-avis btn-avis-passe" data-avis="passe" aria-pressed="false">
+        <span class="touche" aria-hidden="true">4</span>
+        <span class="libelle">Je ne sais pas</span>
+      </button>
+    </div>
+    <p class="aide aide-raccourcis">Touches 1 à 4 au clavier. « Ça se dit » et « Je ne sais pas » passent aussitôt à la carte suivante.</p>
+
+    <form id="tiroir-detail" class="tiroir" hidden novalidate>
+      <p id="tiroir-titre" class="tiroir-titre"></p>
+      <div class="champ">
         <label for="proposition">Comment le diriez-vous ? <span class="facultatif">(facultatif)</span></label>
-        <textarea id="proposition" rows="3" maxlength="300" lang="ty" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="aide-proposition"></textarea>
-        <p id="aide-proposition" class="aide">Écrivez comme vous en avez l’habitude, même sans accents.</p>
+        <textarea id="proposition" rows="2" maxlength="300" lang="ty" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="aide-proposition"></textarea>
+        <p id="aide-proposition" class="aide">Écrivez comme vous en avez l’habitude, même sans accents. Ctrl+Entrée pour envoyer.</p>
       </div>
-
       <div class="champ">
         <label for="remarque">Une remarque ? <span class="facultatif">(facultatif)</span></label>
         <textarea id="remarque" rows="2" maxlength="500" autocomplete="off"></textarea>
       </div>
-
       <div class="actions">
-        <button type="submit" class="btn">Enregistrer et continuer</button>
-        <button type="button" id="precedente" class="btn-sec">Phrase précédente</button>
+        <button type="submit" class="btn">Enregistrer et suivant</button>
+        <button type="button" id="annuler-detail" class="btn-sec">Annuler</button>
       </div>
-
-      <div class="statut" role="status">
-        <p id="statut-texte"></p>
-        <button type="button" id="reessayer-phrase" class="btn-sec" hidden>Réessayer</button>
-      </div>
-
-      <button type="button" id="arreter" class="lien">Arrêter ici</button>
     </form>
+
+    <div class="pied-flux">
+      <button type="button" id="precedente" class="btn-sec">Carte précédente</button>
+      <button type="button" id="arreter" class="btn-sec">Terminer / Signer</button>
+    </div>
+
+    <div class="statut" role="status">
+      <p id="statut-texte"></p>
+      <button type="button" id="reessayer-phrase" class="btn-sec" hidden>Réessayer</button>
+    </div>
   </section>
 
   <section id="ecran-fin" aria-labelledby="titre-fin" hidden>
@@ -140,7 +177,7 @@
     </div>
 
     <div class="actions fin-actions">
-      <button type="button" id="encore" class="btn" hidden>Encore trois phrases</button>
+      <button type="button" id="encore" class="btn" hidden>Continuer la relecture</button>
       <button type="button" id="partager" class="btn-sec">Partager cette page</button>
     </div>
     <p id="partage-statut" class="aide" role="status"></p>
@@ -173,7 +210,7 @@
 
     <div class="plus">
       <h2>Vous avez plus de temps ?</h2>
-      <p>Une leçon, 17 passages, à votre rythme.</p>
+      <p>Une leçon complète, 17 passages, à votre rythme.</p>
       <p><a class="btn-sec" href="lecon/">Relire une leçon entière</a></p>
     </div>
   </section>
