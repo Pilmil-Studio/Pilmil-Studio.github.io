@@ -1,3 +1,4 @@
 serveur-relecture/exports/
 serveur-relecture/*.sqlite
 serveur-relecture/*.sqlite-*
+serveur-relecture/.wrangler/

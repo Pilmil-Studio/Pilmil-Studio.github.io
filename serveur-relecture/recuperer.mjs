@@ -15,7 +15,11 @@ const NOM_BASE = 'relecture-avis';
 const JETON_FICHIER = join(homedir(), '.config', 'cloudflare', 'pilmil.token');
 
 function lireSql(nom) {
-  return readFileSync(join(ICI, nom), 'utf8').trim();
+  return readFileSync(join(ICI, nom), 'utf8')
+    .split(/\r?\n/)
+    .filter((ligne) => !ligne.trim().startsWith('--'))
+    .join('\n')
+    .trim();
 }
 
 function decouperSql(texte) {
