@@ -38,6 +38,21 @@ Déployer le worker (`npx wrangler deploy`) **avant** de publier la page : sinon
 
 ## Lire les résultats
 
+Commande directe (lit `CLOUDFLARE_API_TOKEN`, sinon `~/.config/cloudflare/pilmil.token`) :
+
+```
+node serveur-relecture/recuperer.mjs
+```
+
+Écrit trois fichiers dans `serveur-relecture/exports/` (ignoré par git pour éviter de committer des noms ou îles) :
+- `bilan-relecture.md` : synthèse lisible par décision (`a_revoir`, `accord`, `en_attente`), propositions/remarques et passages de leçon ;
+- `bilan-relecture.json` : export JSON structuré et enrichi avec `ty.json` et `lecon/ty-a1-u01.json` ;
+- `partage-institutions.json` : lignes anonymisées (`partage = 1`, sans code, nom, île ni date). Relire les textes libres avant tout envoi.
+
+Essai sur une base locale : `node serveur-relecture/recuperer.mjs --base chemin/vers/base.sqlite`.
+
+Requêtes SQL brutes :
+
 ```
 npx wrangler d1 execute relecture-avis --remote --command="$(cat resume.sql)"
 npx wrangler d1 execute relecture-avis --remote --command="$(cat propositions.sql)"

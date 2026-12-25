@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { adaptateurD1, ouvrirBase } from './local.mjs';
 import worker from './worker.js';
+import { genererRapports, lireDonneesSqlite } from './recuperer.mjs';
 import ty from '../relecture/ty.json' with { type: 'json' };
 import lecon from '../relecture/lecon/ty-a1-u01.json' with { type: 'json' };
 
@@ -326,4 +327,48 @@ test('requêtes SQL : leçon et phrases ne se mélangent pas, sauf pour le parta
   assert.deepEqual(lignes(db, lire('resume.sql')).map((l) => l.phrase), [P1]);
   assert.deepEqual(lignes(db, lire('propositions.sql')).map((l) => l.phrase), [P1]);
   assert.deepEqual(lignes(db, lire('partage.sql')).map((l) => l.phrase).sort(), [P1, L1].sort());
+});
+
+test('catalogue étendu : A1, B2 et Pacifique acceptés et comptés par resume.sql', async () => {
+  const bySerie = Object.fromEntries(ty.series.map((s) => [s.id, s.phrases]));
+  const a1 = bySerie.a1[0].id;
+  const b2 = bySerie.b2[0].id;
+  const pac = bySerie.pacifique[0].id;
+  const { db, appeler } = monde();
+  for (const id of [a1, b2, pac]) {
+    assert.equal((await appeler('POST', avis(1, { phrase: id }))).status, 204);
+  }
+  assert.deepEqual(
+    lignes(db, lire('resume.sql')).map((l) => l.phrase),
+    [a1, b2, pac].sort(),
+  );
+  // Aucun identifiant de ty.json ne doit être filtré comme passage de leçon (-l[0-9]-).
+  const allTyIds = ty.series.flatMap((s) => s.phrases.map((p) => p.id));
+  assert.ok(allTyIds.every((id) => !/-l\d+-/.test(id)));
+  assert.ok(allTyIds.length >= 500);
+});
+
+test('recuperer.mjs : classement, enrichissement et anonymisation du partage', async () => {
+  const { db, appeler } = monde();
+  await appeler('POST', avis(1, { phrase: P1, avis: 'oui', partage: true, nom: 'Alice', region: 'Tahiti' }));
+  await appeler('POST', avis(2, { phrase: P1, avis: 'oui', partage: false }));
+  await appeler('POST', avis(1, { phrase: P2, avis: 'non', proposition: 'Autre forme', remarque: 'Note', nom: 'Alice', region: 'Moorea' }));
+  await appeler('POST', avis(2, { phrase: P2, avis: 'autrement', proposition: 'Variante 2' }));
+  await appeler('POST', avis(1, { phrase: L1, avis: 'autrement', remarque: 'Passage à affiner' }));
+
+  const donnees = lireDonneesSqlite(db);
+  const r = genererRapports({ ...donnees, ty, lecon, date: '2026-12-25T00:00:00Z' });
+  assert.equal(r.bilanJson.totaux.accord, 1);
+  assert.equal(r.bilanJson.totaux.a_revoir, 1);
+  assert.equal(r.bilanJson.totaux.passages_lecon, 1);
+  assert.equal(r.bilanJson.totaux.partage, 1);
+  assert.ok(r.markdown.includes('## À revoir (`a_revoir`)'));
+  assert.ok(r.markdown.includes('Autre forme'));
+  assert.ok(r.markdown.includes('Passage à affiner'));
+  const lignePartage = r.partageJson.lignes[0];
+  assert.equal(lignePartage.phrase, P1);
+  assert.ok(!('relecteur' in lignePartage));
+  assert.ok(!('nom' in lignePartage));
+  assert.ok(!('region' in lignePartage));
+  assert.ok(!('modifie_le' in lignePartage));
 });
