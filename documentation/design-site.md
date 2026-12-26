@@ -11,20 +11,20 @@
 9. Pied de page : séparateurs typographiques, liens trop serrés, avertissement peu distinct.
 10. Accessibilité : `aria-labelledby` pointant vers un identifiant décalé sur la page presse, pas de lien d'évitement, pas de règle d'impression.
 
-## Structure de l'accueil (refonte de décembre 2026)
+## Structure actuelle de l’accueil
 
-`index.html` et `en/index.html` ont les mêmes blocs : présentation et bandeau d'engagements (écrits une seule fois dans la page), cinq applis mises en avant (`.bento`), autres outils (`.tools`), appli en préparation (`.soon`), « Comment nous travaillons » avec les dépliants, guides, questions, pied de page. Tout le style est dans `css/home.css`, partagé avec les pages presse.
+L’accueil FR et EN utilise le conteneur `.wrap` et la feuille `css/home.css`, partagée avec les pages presse, les mentions légales et les pages Etyma. Après la présentation, les raccourcis par besoin mènent aux applications mises en avant (`.bento`), aux autres outils (`.tools`) ou au projet Etyma (`.soon`). Les sources, les guides et les questions suivent le catalogue.
 
-La couleur d'une appli se donne dans le HTML, sur un élément de classe `tinted` : `style="--accent:#3D4C97; --accent-dark:#8E9DEC"` (`--accent-dark` est facultatif). La feuille ne contient aucune règle propre à une appli. La couleur sert d'accent (bordure, fond léger) ; pour du texte ou un bouton, elle est mélangée à `--fg` afin de garder un contraste d'au moins 4,5:1.
+Le bandeau supérieur reprend la palette Pilmil Studio. Les icônes identifient les applications, et les aperçus du catalogue utilisent la couleur de leur application. Les liens soulignés distinguent la consultation d’une fiche, Google Play et le téléchargement Android. L’icône, le nom et les liens gardent la même hiérarchie dans les fiches du dossier de presse.
 
 ## Ajouter une appli
 
 1. Copier son icône dans `img/apps/<appli>.png` (512 px).
-2. Dans « Les autres outils » de `index.html` et `en/index.html`, copier un bloc `<li class="tool tinted">` entier, puis changer l'`id`, les couleurs, l'icône, le domaine, le nom, la ligne, le statut et le lien. La grille s'étend seule ; aucun CSS à écrire. Au-delà d'une dizaine de cartes, envisager un filtre.
-3. Pour la mettre en avant, utiliser plutôt un bloc `<li class="feature tinted">` dans `.bento` (la classe `big` l'élargit). La disposition est réglée pour cinq cartes, deux grandes puis trois ; avec un autre nombre, vérifier la dernière rangée. Captures dans `img/screens/` (WebP, 520 px de large au plus, version `-dark` si elle existe), avec un `alt` descriptif. Sans capture, dessiner une illustration et dire où en est l'appli.
+2. Dans « Les autres outils » de `index.html` et `en/index.html`, copier un bloc `<li class="tool tinted">` entier, puis changer l'`id`, les couleurs, l'icône, le nom, la description et les liens. La grille s'étend seule ; aucun CSS à écrire. Au-delà d'une dizaine de cartes, envisager un filtre.
+3. Pour la mettre en avant, utiliser plutôt un bloc `<li class="feature tinted">` dans `.bento` (la classe `big` l'élargit). La disposition est réglée pour cinq cartes, deux grandes puis trois ; avec un autre nombre, vérifier la dernière rangée. Captures dans `img/screens/` (WebP, 520 px de large au plus, version `-dark` si elle existe), avec un `alt` descriptif. Une fiche sans capture peut rejoindre les autres outils.
 4. Compléter : liens « Sources et limites » et « Confidentialité », guides s'il y en a, JSON-LD, `sitemap.xml`, `robots.txt`, pages presse (carte, icône, nombre d'applis).
 5. N'écrire que ce que fait le code publié, avec les mentions de prudence pour la santé et les secours.
 
-Couleurs : l'arc-en-ciel (bandeau haut, mot du titre, halos) vient de la palette de marque `--c1` à `--c7` dans `css/home.css` et ne change pas quand une appli arrive. Pour une nouvelle appli, ajouter aussi sa pastille (`ul.pebbles`) dans les deux accueils, avec ses couleurs en `style`.
+Ajouter un raccourci par besoin dans `ul.pebbles` pour retrouver la fiche depuis le haut des deux accueils.
 
-Appli non publiée : la présenter dans « En préparation » (`.feature.soon`), avec une pastille qui le dit. Elle rejoint « Les autres outils » ou `.bento` à sa publication ; le JSON-LD, les liens de téléchargement et les pages presse attendent ce moment.
+Appli non publiée : la présenter dans « En préparation » (`.feature.soon`), sous le titre « En préparation ». Elle rejoint « Les autres outils » ou `.bento` à sa publication ; le JSON-LD, les liens de téléchargement et les pages presse attendent ce moment.

@@ -35,11 +35,9 @@
   </noscript>
 
   <section id="ecran-accueil" aria-labelledby="titre-accueil">
-    <p class="kicker">Etyma · tahitien &amp; Pacifique</p>
     <h1 id="titre-accueil" tabindex="-1">Relire le tahitien</h1>
     <div class="prose intro">
-      <p>Tout le cours (A1 à B2) et l’Atlas du Pacifique sont ouverts à la relecture rapide. <strong>Un clic par carte</strong>, sans compte : trois avis suffisent, et vous continuez autant que vous voulez.</p>
-      <p>Une IA a aidé à rédiger ce brouillon (<a href="../etyma/">le projet Etyma</a>) à partir de dictionnaires et de sources publiées ; aucun locuteur ne l’a encore relu. Votre avis passe avant le nôtre.</p>
+      <p>Relisez quelques cartes du cours de tahitien ou de l’Atlas du Pacifique. Une IA a aidé à rédiger ces brouillons d’<a href="../etyma/">Etyma</a>. Vous pouvez participer sans compte.</p>
     </div>
 
     <div id="avancement-global" class="avancement" hidden>
@@ -48,20 +46,19 @@
     </div>
 
     <div id="reprise-rapide" class="reprise" hidden>
-      <p class="reprise-texte">Votre profil est déjà enregistré dans ce navigateur.</p>
-      <button type="button" id="btn-reprendre" class="btn">Reprendre tout de suite</button>
+      <button type="button" id="btn-reprendre" class="btn">Reprendre la relecture</button>
     </div>
 
     <p id="message-accueil" class="note" role="status" hidden></p>
 
     <form id="formulaire-profil" novalidate>
       <fieldset id="groupe-parle" class="profil-parle" aria-describedby="erreur-parle">
-        <legend>Vous parlez tahitien…</legend>
-        <div class="pastilles-profil">
-          <label class="pastille-choix"><input type="radio" name="parle" value="quotidien"><span>Tous les jours</span></label>
-          <label class="pastille-choix"><input type="radio" name="parle" value="parfois"><span>De temps en temps</span></label>
-          <label class="pastille-choix"><input type="radio" name="parle" value="comprends"><span>Je le comprends surtout</span></label>
-          <label class="pastille-choix"><input type="radio" name="parle" value="apprends"><span>Je l’apprends</span></label>
+        <legend>Comment pratiquez-vous le tahitien ?</legend>
+        <div class="profil-options">
+          <label class="choix"><input type="radio" name="parle" value="quotidien"><span>Tous les jours</span></label>
+          <label class="choix"><input type="radio" name="parle" value="parfois"><span>De temps en temps</span></label>
+          <label class="choix"><input type="radio" name="parle" value="comprends"><span>Je le comprends surtout</span></label>
+          <label class="choix"><input type="radio" name="parle" value="apprends"><span>Je l’apprends</span></label>
         </div>
         <p id="erreur-parle" class="erreur" role="alert" hidden></p>
       </fieldset>
@@ -73,26 +70,26 @@
       </div>
 
       <details class="detail">
-        <summary>Ce qui est enregistré</summary>
+        <summary>Utilisation et conservation des réponses</summary>
         <p>Vos réponses, votre pratique du tahitien, votre île et votre nom si vous les donnez à la fin, et un code tiré au hasard, gardé dans ce navigateur, qui relie vos réponses entre elles. Pas d’adresse e-mail ; l’adresse IP n’est pas enregistrée avec les réponses. Le nom et l’île sont effacés douze mois après chaque réponse. Si vous acceptez la transmission à des institutions, elle comprend vos réponses et votre pratique du tahitien, sans nom, ni code, ni île.</p>
         <p>Votre accord de publication sous CC BY-SA 4.0 ne peut plus être retiré pour les corrections déjà publiées. Vous pouvez effacer vos réponses du service à tout moment, avec le bouton prévu à la fin ou en écrivant à <a href="mailto:contact@pilmil.org">contact@pilmil.org</a>. <a href="../mentions-legales.html">Mentions légales</a>.</p>
       </details>
 
       <div class="actions">
-        <button type="submit" class="btn">Commencer en mode rapide</button>
+        <button type="submit" id="commencer-rapide" class="btn" disabled>Relire quelques cartes</button>
       </div>
+      <p id="chargement" class="aide" role="status" hidden>Chargement des cartes…</p>
+      <p id="erreur-chargement" class="erreur" role="alert" hidden></p>
 
-      <fieldset class="series-groupe">
-        <legend>Ou choisir un niveau ou un thème</legend>
-        <p id="erreur-chargement" class="erreur" role="alert" hidden></p>
+      <details id="choix-series" class="detail" hidden>
+        <summary>Choisir un niveau ou un thème</summary>
         <ul id="liste-series" class="series"></ul>
-      </fieldset>
+      </details>
+
     </form>
 
     <div class="plus">
-      <h2>Vous avez plus de temps ?</h2>
-      <p>Une leçon complète, 17 passages, à votre rythme.</p>
-      <p><a class="btn-sec" href="lecon/">Relire une leçon entière</a></p>
+      <a class="quiet" href="lecon/">Relire une leçon entière</a>
     </div>
   </section>
 
@@ -100,7 +97,7 @@
     <div id="filtres-rapides" class="filtres-rapides" role="group" aria-label="Filtrer les cartes"></div>
 
     <div class="entete-flux">
-      <p id="serie-titre" class="kicker"></p>
+      <p id="serie-titre"></p>
       <h1 id="titre-phrase" tabindex="-1"></h1>
     </div>
     <progress id="progression" max="1" value="0" aria-label="Avancement dans ce filtre"></progress>
@@ -114,7 +111,7 @@
       <p id="situation" class="situation"></p>
       <p id="phrase-ty" class="phrase-ty" lang="ty"></p>
       <p class="sens"><span id="sens"></span></p>
-      <p class="question-bloc"><span class="etiquette">Notre question</span><span id="question" class="question"></span></p>
+      <p class="question-bloc"><span id="question" class="question"></span></p>
     </article>
 
     <div id="actions-avis" class="actions-avis" role="group" aria-label="Votre avis">
@@ -149,14 +146,14 @@
         <textarea id="remarque" rows="2" maxlength="500" autocomplete="off"></textarea>
       </div>
       <div class="actions">
-        <button type="submit" class="btn">Enregistrer et suivant</button>
+        <button type="submit" class="btn">Enregistrer et passer à la suite</button>
         <button type="button" id="annuler-detail" class="btn-sec">Annuler</button>
       </div>
     </form>
 
     <div class="pied-flux">
       <button type="button" id="precedente" class="btn-sec">Carte précédente</button>
-      <button type="button" id="arreter" class="btn-sec">Terminer / Signer</button>
+      <button type="button" id="arreter" class="btn-sec">Terminer et signer</button>
     </div>
 
     <div class="statut" role="status">
@@ -166,7 +163,6 @@
   </section>
 
   <section id="ecran-fin" aria-labelledby="titre-fin" hidden>
-    <p class="kicker">Relire le tahitien</p>
     <h1 id="titre-fin" tabindex="-1">Merci</h1>
     <div class="prose">
       <p id="bilan-envoyees"></p>
@@ -184,7 +180,7 @@
 
     <form id="formulaire-signature" class="signature" novalidate>
       <h2>Signer vos réponses</h2>
-      <p class="aide">Facultatif. Nous citerons les relecteurs qui donnent un nom.</p>
+      <p class="aide">Nous citerons les relecteurs qui donnent un nom.</p>
       <div class="champ">
         <label for="region">Votre île ou votre région <span class="facultatif">(facultatif)</span></label>
         <input id="region" name="region" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-region">
@@ -193,25 +189,22 @@
 
       <div class="champ">
         <label for="nom">Nom ou pseudonyme <span class="facultatif">(facultatif)</span></label>
-        <input id="nom" name="nom" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-nom">
-        <p id="aide-nom" class="aide">Laissez vide pour rester anonyme.</p>
+        <input id="nom" name="nom" type="text" maxlength="60" autocomplete="off">
       </div>
 
-      <button type="submit" class="btn-sec">Enregistrer</button>
+      <button type="submit" class="btn-sec">Enregistrer la signature</button>
       <p id="signature-statut" class="aide" role="status"></p>
     </form>
 
     <div class="actions fin-actions">
       <button type="button" id="retour-accueil" class="btn-sec">Revenir à l’accueil</button>
-      <button type="button" id="effacer" class="btn-sec">Effacer mes réponses</button>
+      <button type="button" id="effacer" class="lien">Effacer mes réponses</button>
     </div>
     <p class="aide">Effacer supprime vos réponses du service et de ce navigateur.</p>
     <p class="aide">Pour demander l’effacement par e-mail, donnez-nous ce code : <code id="code-relecteur"></code></p>
 
     <div class="plus">
-      <h2>Vous avez plus de temps ?</h2>
-      <p>Une leçon complète, 17 passages, à votre rythme.</p>
-      <p><a class="btn-sec" href="lecon/">Relire une leçon entière</a></p>
+      <a class="quiet" href="lecon/">Relire une leçon entière</a>
     </div>
   </section>
 </main>
@@ -222,7 +215,7 @@
     <p id="dialogue-texte">Toutes vos réponses seront supprimées du service, puis de ce navigateur, avec votre code de relecteur. Cette action est définitive.</p>
     <p id="dialogue-erreur" class="erreur" role="alert" hidden></p>
     <div class="actions">
-      <button type="button" id="confirmer-effacement" class="btn">Effacer définitivement</button>
+      <button type="button" id="confirmer-effacement" class="btn danger">Effacer définitivement</button>
       <button type="button" id="annuler-effacement" class="btn-sec">Annuler</button>
     </div>
   </div>

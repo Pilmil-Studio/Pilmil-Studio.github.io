@@ -37,23 +37,24 @@
   </noscript>
 
   <section aria-labelledby="titre-lecon">
-    <p class="kicker">Etyma · relire une leçon</p>
     <h1 id="titre-lecon" tabindex="-1">Saluer et se présenter</h1>
     <div class="prose intro">
-      <p>Cette leçon d’un cours de tahitien pour francophones (<a href="../../etyma/">le projet Etyma</a>) a été écrite avec l’aide d’une IA. Aucun locuteur ne l’a relue.<span id="nombre"></span></p>
-      <p>Répondez à ceux que vous voulez, dans l’ordre que vous voulez. Vos réponses sont gardées dans ce navigateur : vous pouvez fermer la page et revenir. La participation est bénévole.</p>
+      <p>Relisez les passages de votre choix dans cette leçon de tahitien d’<a href="../../etyma/">Etyma</a>. Une IA a aidé à rédiger ce brouillon. Vos réponses sont gardées dans ce navigateur.<span id="nombre"></span></p>
     </div>
+    <p id="chargement" class="aide" role="status" hidden>Chargement de la leçon…</p>
     <p id="erreur-chargement" class="erreur" role="alert" hidden></p>
   </section>
 
   <section id="ecran-profil" aria-label="Avant de commencer" hidden>
     <form id="formulaire-profil" novalidate>
       <fieldset id="groupe-parle" aria-describedby="erreur-parle">
-        <legend>Vous parlez tahitien…</legend>
-        <label class="choix"><input type="radio" name="parle" value="quotidien"><span>Tous les jours</span></label>
-        <label class="choix"><input type="radio" name="parle" value="parfois"><span>De temps en temps</span></label>
-        <label class="choix"><input type="radio" name="parle" value="comprends"><span>Je le comprends surtout</span></label>
-        <label class="choix"><input type="radio" name="parle" value="apprends"><span>Je l’apprends</span></label>
+        <legend>Comment pratiquez-vous le tahitien ?</legend>
+        <div class="profil-options">
+          <label class="choix"><input type="radio" name="parle" value="quotidien"><span>Tous les jours</span></label>
+          <label class="choix"><input type="radio" name="parle" value="parfois"><span>De temps en temps</span></label>
+          <label class="choix"><input type="radio" name="parle" value="comprends"><span>Je le comprends surtout</span></label>
+          <label class="choix"><input type="radio" name="parle" value="apprends"><span>Je l’apprends</span></label>
+        </div>
         <p id="erreur-parle" class="erreur" role="alert" hidden></p>
       </fieldset>
 
@@ -64,13 +65,13 @@
       </div>
 
       <details class="detail">
-        <summary>Ce qui est enregistré</summary>
+        <summary>Utilisation et conservation des réponses</summary>
         <p>Vos réponses, votre pratique du tahitien, votre île et votre nom si vous les donnez à la fin, et un code tiré au hasard, gardé dans ce navigateur, qui relie vos réponses entre elles. Pas d’adresse e-mail ; l’adresse IP n’est pas enregistrée avec les réponses. Le nom et l’île sont effacés douze mois après chaque réponse. Si vous acceptez la transmission à des institutions, elle comprend vos réponses et votre pratique du tahitien, sans nom, ni code, ni île. Le service est hébergé par Cloudflare. Vous pouvez effacer vos réponses à tout moment depuis la fin de cette page. Une correction déjà publiée dans le cours ne pourra pas être reprise : la licence CC BY-SA 4.0 est définitive.</p>
         <p><a href="../../mentions-legales.html#donnees">Mentions légales : données personnelles</a></p>
       </details>
 
       <div class="actions">
-        <button type="submit" class="btn">Commencer la lecture</button>
+        <button type="submit" class="btn">Commencer la relecture</button>
       </div>
     </form>
   </section>
@@ -86,7 +87,6 @@
 
     <section class="fin" aria-labelledby="titre-fin">
       <h2 id="titre-fin">Merci</h2>
-      <p>Chaque réponse aide à corriger la leçon.</p>
       <div class="statut" role="status">
         <p id="bilan-attente"></p>
         <button type="button" id="reessayer" class="btn-sec" hidden>Réessayer</button>
@@ -94,7 +94,7 @@
 
     <form id="formulaire-signature" class="signature" novalidate>
       <h3>Signer vos réponses</h3>
-      <p class="aide">Facultatif. Nous citerons les relecteurs qui donnent un nom.</p>
+      <p class="aide">Nous citerons les relecteurs qui donnent un nom.</p>
       <div class="champ">
         <label for="region">Votre île ou votre région <span class="facultatif">(facultatif)</span></label>
         <input id="region" name="region" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-region">
@@ -103,16 +103,15 @@
 
       <div class="champ">
         <label for="nom">Nom ou pseudonyme <span class="facultatif">(facultatif)</span></label>
-        <input id="nom" name="nom" type="text" maxlength="60" autocomplete="off" aria-describedby="aide-nom">
-        <p id="aide-nom" class="aide">Laissez vide pour rester anonyme.</p>
+        <input id="nom" name="nom" type="text" maxlength="60" autocomplete="off">
       </div>
 
-      <button type="submit" class="btn-sec">Enregistrer</button>
+      <button type="submit" class="btn-sec">Enregistrer la signature</button>
       <p id="signature-statut" class="aide" role="status"></p>
     </form>
 
     <div class="actions fin-actions">
-      <button type="button" id="partager" class="btn-sec">Copier le lien / Partager</button>
+      <button type="button" id="partager" class="btn-sec">Partager cette leçon</button>
     </div>
     <p id="partage-statut" class="aide" role="status"></p>
     <p><a class="modifier" href="../#mes-reponses">Voir ou effacer mes réponses</a></p>

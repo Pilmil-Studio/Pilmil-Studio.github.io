@@ -257,6 +257,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 async function demarrerPage() {
+  $('chargement').hidden = false;
   try {
     const rep = await fetch('ty-a1-u01.json');
     if (!rep.ok) throw new Error();
@@ -265,6 +266,8 @@ async function demarrerPage() {
     $('erreur-chargement').textContent = 'La leçon n’a pas pu être chargée. Rechargez la page.';
     $('erreur-chargement').hidden = false;
     return;
+  } finally {
+    $('chargement').hidden = true;
   }
   afficher();
   envoyerEnAttente(false);
