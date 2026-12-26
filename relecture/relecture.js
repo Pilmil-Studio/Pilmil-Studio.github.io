@@ -88,7 +88,7 @@ function afficherStatut() {
 
 function remplirAccueil() {
   remplirProfil();
-  $('reprise-rapide').hidden = !(etat.relecteur && etat.profil);
+  $('reprise-rapide').hidden = !(catalogue && etat.relecteur && etat.profil);
   majAvancementGlobal();
   dessinerSeries();
 }
@@ -101,16 +101,17 @@ function majAvancementGlobal() {
   }
   const tous = enrichirSeries();
   const fait = tous.filter((p) => etat.reponses[p.id]).length;
-  $('avancement-texte').textContent = `${tous.length} éléments à relire (A1 à B2 + Atlas Pacifique) · ${fait} déjà ${fait > 1 ? 'relus' : 'relu'} par vous`;
+  $('avancement-texte').textContent = `${fait} sur ${tous.length} cartes relues`;
   const barre = $('avancement-barre');
   barre.max = Math.max(tous.length, 1);
   barre.value = fait;
-  box.hidden = false;
+  box.hidden = fait === 0;
 }
 
 function dessinerSeries() {
   const liste = $('liste-series');
   liste.replaceChildren();
+  $('choix-series').hidden = !catalogue?.series.length;
   if (!catalogue) return;
   for (const s of catalogue.series) {
     const n = s.phrases.filter((p) => etat.reponses[p.id]).length;
@@ -123,8 +124,7 @@ function dessinerSeries() {
     titre.textContent = typo(s.titre);
     const info = document.createElement('span');
     info.className = 'serie-info';
-    let texte = pluriel(s.phrases.length, 'élément', 'éléments');
-    if (n) texte += ` · ${n} déjà ${n > 1 ? 'relus' : 'relu'}`;
+    const texte = n ? `${n} sur ${s.phrases.length} cartes relues` : pluriel(s.phrases.length, 'carte', 'cartes');
     info.textContent = texte;
     bouton.append(titre, info);
     bouton.addEventListener('click', () => valider(() => demarrer(s.id)));
@@ -330,7 +330,7 @@ async function confirmerEffacement() {
 
 $('formulaire-profil').addEventListener('submit', (e) => {
   e.preventDefault();
-  valider(() => demarrer('tout'));
+  if (catalogue) valider(() => demarrer('tout'));
 });
 $('btn-reprendre').addEventListener('click', () => demarrer('tout'));
 $('encore').addEventListener('click', () => demarrer(filtreActif));
@@ -419,13 +419,17 @@ window.addEventListener('online', () => envoyerEnAttente(false));
 
 async function demarrerPage() {
   remplirAccueil();
+  $('chargement').hidden = false;
   try {
     const rep = await fetch('ty.json');
     if (!rep.ok) throw new Error();
     catalogue = await rep.json();
   } catch {
-    erreurChamp('erreur-chargement', 'Les phrases n’ont pas pu être chargées. Rechargez la page.');
+    erreurChamp('erreur-chargement', 'Les cartes n’ont pas pu être chargées. Rechargez la page.');
+  } finally {
+    $('chargement').hidden = true;
   }
+  $('commencer-rapide').disabled = !catalogue;
   remplirAccueil();
   if (location.hash === '#mes-reponses' && etat.relecteur && etat.profil) finir();
   envoyerEnAttente(false);

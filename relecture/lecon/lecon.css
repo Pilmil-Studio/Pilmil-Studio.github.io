@@ -7,8 +7,6 @@ html:has(#ecran-lecon:not([hidden])) { scroll-padding-top: 8rem; scroll-padding-
 .avancement { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); padding-block: var(--s-2); background: var(--bg); border-bottom: 1px solid var(--line); }
 .avancement p { margin: 0; font-weight: 600; }
 /* Sans cela, le focus sur ce bouton collé fait remonter la page. */
-#suivant { scroll-margin-top: -8rem; }
-
 .lecture h3 { font-size: var(--step-2); line-height: 1.2; margin: 0 0 var(--s-3); }
 .passage { padding-block: var(--s-5); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .passage > p { margin: 0 0 var(--s-3); }
