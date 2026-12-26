@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Verify an Esquisse artwork · Pilmil Studio</title>
+<meta name="description" content="100% local, zero-storage verifier for Esquisse authenticity proofs (signed PNG esQp, OpenRaster, .esqproof, key card, .tsr/.ots receipt).">
+<link rel="canonical" href="https://pilmil.org/en/verifier/">
+<link rel="alternate" hreflang="fr" href="https://pilmil.org/verifier/">
+<link rel="alternate" hreflang="en" href="https://pilmil.org/en/verifier/">
+<link rel="alternate" hreflang="x-default" href="https://pilmil.org/verifier/">
+<link rel="icon" href="../../img/pilmil-ilot.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/home.css">
+<link rel="stylesheet" href="../../verifier/verifier.css">
+</head>
+<body data-page-lang="en" data-lang-mode="static">
+<a class="skip" href="#top">Skip to content</a>
+<header class="wrap top">
+  <a class="mark" href="../"><picture><source srcset="../../img/pilmil-ilot-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../img/pilmil-ilot.svg" alt="" width="28" height="28"></picture>Pilmil Studio</a>
+  <a class="gh" href="../../verifier/" lang="fr" hreflang="fr">Français</a>
+</header>
+
+<main id="top" class="wrap ver-main">
+  <p class="kicker">Esquisse · Local verification</p>
+  <h1>Verify an Esquisse artwork</h1>
+  <p class="ver-lead">Check the cryptographic signature, canonical pixel or perceptual hashes, artist key card, and optional timestamp receipts directly inside your browser.</p>
+
+  <div class="privacy-banner" role="note">
+    <strong>100% local processing, zero storage.</strong>
+    <span>No file is uploaded, no cookie, no local storage, and no network request (CSP <code>connect-src 'none'</code>). You can disconnect from the internet before opening your files.</span>
+  </div>
+
+  <div class="ver-grid">
+    <section class="ver-card" aria-labelledby="h-artwork">
+      <h2 id="h-artwork">1. Image or proof package</h2>
+      <label class="dropzone" id="dz-main" for="input-main">
+        <input class="file-input" id="input-main" type="file" accept=".png,.ora,.esqproof,.json,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/json,application/zip,application/pdf">
+        <strong>Choose or drop the main file</strong>
+        <span>Signed PNG (esQp), OpenRaster (.ora), .esqproof bundle, .esqproof.json envelope, or JPEG/WebP/PDF copy.</span>
+      </label>
+      <ul class="file-list" id="main-file-info" aria-live="polite"></ul>
+
+      <div class="field">
+        <label for="input-companion">Separate proof (.esqproof or .esqproof.json, optional)</label>
+        <input id="input-companion" type="file" accept=".esqproof,.json,application/json,application/zip">
+        <p class="field-hint">Useful when checking a recompressed copy (JPEG/WebP), a PDF, or a PNG stripped of metadata.</p>
+      </div>
+    </section>
+
+    <section class="ver-card" aria-labelledby="h-trust">
+      <h2 id="h-trust">2. Artist key and timestamp (optional)</h2>
+      <div class="field">
+        <label for="input-keyfile">Public key card (.esqkey.json or esquisse-keys.json)</label>
+        <input id="input-keyfile" type="file" accept=".json,.esqkey,application/json">
+        <p class="field-hint">Lets you verify the declared identity, signed key rotation, or revocation.</p>
+      </div>
+      <div class="field">
+        <label for="input-fingerprint">Expected fingerprint, short ID, or artist QR (ESQ-…, SHA-256, or ESQKEY1|…)</label>
+        <input id="input-fingerprint" type="text" autocomplete="off" spellcheck="false" placeholder="ESQ-XXXX-XXXX-XXXX / ESQKEY1|…">
+      </div>
+      <div class="field">
+        <label for="input-receipt">External timestamp receipt (.tsr or .ots, optional)</label>
+        <input id="input-receipt" type="file" accept=".tsr,.ots,application/octet-stream">
+      </div>
+    </section>
+  </div>
+
+  <div class="ver-actions">
+    <button type="button" class="ver-btn" id="btn-verify">Verify locally</button>
+    <button type="button" class="ver-btn ghost" id="btn-clear">Clear from memory</button>
+  </div>
+
+  <section class="ver-results" id="results" aria-live="polite" aria-atomic="false"></section>
+
+  <section class="limits-box" aria-labelledby="h-limits">
+    <h2 id="h-limits">What this check proves — and its limits</h2>
+    <ul>
+      <li><strong>Proved:</strong> the ECDSA P-256 (ES256) signature over the exact manifest bytes, canonical pixel integrity (or perceptual pHash/dHash match for a recompressed copy), ORA archive entry consistency, and the digest embedded in a .tsr or .ots receipt.</li>
+      <li><strong>Not proved offline:</strong> this verifier cannot stop full operating-system compromise (root, uinput injection, emulator, or modified APK). It is not a “guaranteed AI-free” certification.</li>
+      <li><strong>Clock:</strong> dates declared in the manifest come from the device; only a verified external timestamp receipt (.tsr / .ots) provides an independent time bound.</li>
+      <li><strong>Level 2 (full replay):</strong> the browser runs Level 1 with zero downloads. To deterministically replay journal.bin into pixels, use the Esquisse app or the <code>esquisse-verify</code> command-line tool.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p class="foot-links"><span>Contact: <a href="mailto:contact@pilmil.org">contact@pilmil.org</a></span> <a href="../">Pilmil Studio home</a> <a href="https://esquisse.pilmil.org/" hreflang="fr">Esquisse (FR)</a> <a href="../legal-notice.html">Legal notice</a></p>
+  <p class="warn">No file is uploaded or stored during verification.</p>
+</footer>
+<script src="../../verifier/verifier.js" defer></script>
+</body>
+</html>

@@ -51,4 +51,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/etyma/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/etyma/"/>
   </url>
+  <url>
+    <loc>https://pilmil.org/verifier/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/verifier/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/verifier/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/verifier/"/>
+  </url>
+  <url>
+    <loc>https://pilmil.org/en/verifier/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/verifier/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/verifier/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/verifier/"/>
+  </url>
 </urlset>

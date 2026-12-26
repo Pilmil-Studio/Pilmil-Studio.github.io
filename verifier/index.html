@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Vérifier une œuvre Esquisse · Pilmil Studio</title>
+<meta name="description" content="Vérificateur 100 % local et sans stockage pour les preuves d'authenticité Esquisse (PNG esQp, OpenRaster, .esqproof, fiche de clé, reçu .tsr/.ots).">
+<link rel="canonical" href="https://pilmil.org/verifier/">
+<link rel="alternate" hreflang="fr" href="https://pilmil.org/verifier/">
+<link rel="alternate" hreflang="en" href="https://pilmil.org/en/verifier/">
+<link rel="alternate" hreflang="x-default" href="https://pilmil.org/verifier/">
+<link rel="icon" href="../img/pilmil-ilot.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="verifier.css">
+</head>
+<body data-page-lang="fr" data-lang-mode="static">
+<a class="skip" href="#haut">Aller au contenu</a>
+<header class="wrap top">
+  <a class="mark" href="../"><picture><source srcset="../img/pilmil-ilot-dark.svg" media="(prefers-color-scheme: dark)"><img src="../img/pilmil-ilot.svg" alt="" width="28" height="28"></picture>Pilmil Studio</a>
+  <a class="gh" href="../en/verifier/" lang="en" hreflang="en">English</a>
+</header>
+
+<main id="haut" class="wrap ver-main">
+  <p class="kicker">Esquisse · Vérification locale</p>
+  <h1>Vérifier une œuvre Esquisse</h1>
+  <p class="ver-lead">Contrôlez la signature cryptographique, les empreintes de pixels ou visuelles, la fiche de clé de l'artiste et les éventuels reçus d'horodatage directement dans votre navigateur.</p>
+
+  <div class="privacy-banner" role="note">
+    <strong>Traitement 100 % local, zéro stockage.</strong>
+    <span>Aucun fichier n'est envoyé, aucun cookie, aucun stockage local et aucune requête réseau (CSP <code>connect-src 'none'</code>). Vous pouvez couper votre connexion avant d'ouvrir vos fichiers.</span>
+  </div>
+
+  <div class="ver-grid">
+    <section class="ver-card" aria-labelledby="h-artwork">
+      <h2 id="h-artwork">1. Image ou paquet de preuve</h2>
+      <label class="dropzone" id="dz-main" for="input-main">
+        <input class="file-input" id="input-main" type="file" accept=".png,.ora,.esqproof,.json,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/json,application/zip,application/pdf">
+        <strong>Choisir ou déposer le fichier principal</strong>
+        <span>PNG signé (esQp), archive OpenRaster (.ora), paquet .esqproof, preuve .esqproof.json ou copie JPEG/WebP/PDF.</span>
+      </label>
+      <ul class="file-list" id="main-file-info" aria-live="polite"></ul>
+
+      <div class="field">
+        <label for="input-companion">Preuve séparée (.esqproof ou .esqproof.json, optionnel)</label>
+        <input id="input-companion" type="file" accept=".esqproof,.json,application/json,application/zip">
+        <p class="field-hint">Utile pour vérifier une copie recompressée (JPEG/WebP), un PDF ou un PNG dont les métadonnées ont été retirées.</p>
+      </div>
+    </section>
+
+    <section class="ver-card" aria-labelledby="h-trust">
+      <h2 id="h-trust">2. Clé d'artiste et horodatage (optionnel)</h2>
+      <div class="field">
+        <label for="input-keyfile">Fiche de clé publique (.esqkey.json ou esquisse-keys.json)</label>
+        <input id="input-keyfile" type="file" accept=".json,.esqkey,application/json">
+        <p class="field-hint">Permet de vérifier l'identité déclarée, une rotation signée ou une révocation.</p>
+      </div>
+      <div class="field">
+        <label for="input-fingerprint">Empreinte, ID court ou QR d’artiste (ESQ-…, SHA-256 ou ESQKEY1|…)</label>
+        <input id="input-fingerprint" type="text" autocomplete="off" spellcheck="false" placeholder="ESQ-XXXX-XXXX-XXXX / ESQKEY1|…">
+      </div>
+      <div class="field">
+        <label for="input-receipt">Reçu d'horodatage externe (.tsr ou .ots, optionnel)</label>
+        <input id="input-receipt" type="file" accept=".tsr,.ots,application/octet-stream">
+      </div>
+    </section>
+  </div>
+
+  <div class="ver-actions">
+    <button type="button" class="ver-btn" id="btn-verify">Vérifier localement</button>
+    <button type="button" class="ver-btn ghost" id="btn-clear">Effacer de la mémoire</button>
+  </div>
+
+  <section class="ver-results" id="results" aria-live="polite" aria-atomic="false"></section>
+
+  <section class="limits-box" aria-labelledby="h-limits">
+    <h2 id="h-limits">Ce que cette vérification prouve — et ses limites</h2>
+    <ul>
+      <li><strong>Prouvé :</strong> la signature ECDSA P-256 (ES256) sur le manifeste exact, l'intégrité des pixels canoniques (ou la correspondance visuelle pHash/dHash pour une copie recompressée), la cohérence des entrées ORA, et l'empreinte contenue dans un reçu .tsr ou .ots.</li>
+      <li><strong>Non prouvé hors ligne :</strong> ce vérificateur ne peut pas empêcher une compromission complète du système d'exploitation (root, injection uinput, émulateur ou APK modifié). Il n'a pas valeur de certification « garanti sans IA ».</li>
+      <li><strong>Horloge :</strong> les dates déclarées dans le manifeste proviennent de l'appareil ; seul un reçu d'horodatage externe vérifié (.tsr / .ots) apporte une borne temporelle indépendante.</li>
+      <li><strong>Niveau 2 (rejeu complet) :</strong> le navigateur réalise le Niveau 1 sans rien télécharger. Pour rejouer intégralement journal.bin en pixels, utilisez l'application Esquisse ou l'outil en ligne de commande <code>esquisse-verify</code>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p class="foot-links"><span>Contact : <a href="mailto:contact@pilmil.org">contact@pilmil.org</a></span> <a href="../">Accueil Pilmil Studio</a> <a href="https://esquisse.pilmil.org/">Esquisse</a> <a href="../mentions-legales.html">Mentions légales</a></p>
+  <p class="warn">Aucun fichier n'est téléversé ni conservé lors de la vérification.</p>
+</footer>
+<script src="verifier.js" defer></script>
+</body>
+</html>
