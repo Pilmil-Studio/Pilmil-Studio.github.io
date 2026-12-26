@@ -77,6 +77,7 @@
     <h2 id="h-limits">What this check proves — and its limits</h2>
     <ul>
       <li><strong>Proved:</strong> the ECDSA P-256 (ES256) signature over the exact manifest bytes, canonical pixel integrity (or perceptual pHash/dHash match for a recompressed copy), ORA archive entry consistency, and the digest embedded in a .tsr or .ots receipt.</li>
+      <li><strong>Integrity vs artist identity (no Pilmil PKI):</strong> without an expected key, the yellow “Unconfirmed key” status only proves the file was not altered after signing. Supplying the artist’s QR <code>ESQKEY1|…</code>, short ID <code>ESQ-…</code>, or published <code>.esqkey.json</code> card verifies that the device is certified by their offline Atelier Key — with no Pilmil server or central CA.</li>
       <li><strong>Not proved offline:</strong> this verifier cannot stop full operating-system compromise (root, uinput injection, emulator, or modified APK). It is not a “guaranteed AI-free” certification.</li>
       <li><strong>Clock:</strong> dates declared in the manifest come from the device; only a verified external timestamp receipt (.tsr / .ots) provides an independent time bound.</li>
       <li><strong>Level 2 (full replay):</strong> the browser runs Level 1 with zero downloads. To deterministically replay journal.bin into pixels, use the Esquisse app or the <code>esquisse-verify</code> command-line tool.</li>

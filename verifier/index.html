@@ -77,6 +77,7 @@
     <h2 id="h-limits">Ce que cette vérification prouve — et ses limites</h2>
     <ul>
       <li><strong>Prouvé :</strong> la signature ECDSA P-256 (ES256) sur le manifeste exact, l'intégrité des pixels canoniques (ou la correspondance visuelle pHash/dHash pour une copie recompressée), la cohérence des entrées ORA, et l'empreinte contenue dans un reçu .tsr ou .ots.</li>
+      <li><strong>Intégrité vs identité de l'artiste (sans PKI Pilmil) :</strong> sans clé attendue, le statut jaune « Clé non confirmée » prouve seulement que le fichier n'a pas été retouché depuis sa signature. En ajoutant le QR <code>ESQKEY1|…</code>, l'ID court <code>ESQ-…</code> ou la fiche <code>.esqkey.json</code> publiée par l'artiste sur ses propres canaux, vous vérifiez que l'appareil est certifié par sa Clé d'atelier — sans serveur ni autorité centrale Pilmil.</li>
       <li><strong>Non prouvé hors ligne :</strong> ce vérificateur ne peut pas empêcher une compromission complète du système d'exploitation (root, injection uinput, émulateur ou APK modifié). Il n'a pas valeur de certification « garanti sans IA ».</li>
       <li><strong>Horloge :</strong> les dates déclarées dans le manifeste proviennent de l'appareil ; seul un reçu d'horodatage externe vérifié (.tsr / .ots) apporte une borne temporelle indépendante.</li>
       <li><strong>Niveau 2 (rejeu complet) :</strong> le navigateur réalise le Niveau 1 sans rien télécharger. Pour rejouer intégralement journal.bin en pixels, utilisez l'application Esquisse ou l'outil en ligne de commande <code>esquisse-verify</code>.</li>
