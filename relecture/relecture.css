@@ -121,7 +121,7 @@ dialog { max-width: min(30rem, calc(100vw - 2rem)); padding: 0; color: var(--fg)
 dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 .dialogue-corps { padding: var(--s-5); }
 .danger { background: color-mix(in srgb, var(--c5) 49%, var(--fg)); border-color: transparent; }
-.danger:hover { background: color-mix(in srgb, var(--c5) 60%, var(--fg)); }
+.btn.danger:not(:disabled):hover { background: color-mix(in srgb, var(--c5) 60%, var(--fg)); }
 .dialogue-corps h2 { margin-top: 0; }
 .dialogue-corps p { margin: 0 0 var(--s-3); }
 
