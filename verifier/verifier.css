@@ -111,7 +111,7 @@
   min-height: 48px;
   padding: .5rem .75rem;
   border-radius: var(--r-sm);
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   background: var(--bg);
   color: var(--fg);
   font: inherit;
@@ -138,7 +138,7 @@
   cursor: pointer;
 }
 .ver-btn:hover { box-shadow: var(--shadow-2); }
-.ver-btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.ver-btn.ghost { background: transparent; color: var(--fg); border-color: var(--muted); }
 .ver-btn.ghost:hover { border-color: var(--fg); }
 
 .ver-results { margin-top: var(--s-5); }
@@ -170,7 +170,7 @@
   .kv-table th, .kv-table td { border-bottom: 0; padding: .1rem 0; }
 }
 
-.badge { display: inline-block; max-width: 100%; padding: .12rem .5rem; border-radius: 6px; font-weight: 700; font-size: .78rem; border: 1px solid currentColor; white-space: nowrap; overflow-wrap: normal; }
+.badge { display: inline-block; max-width: 100%; padding: .12rem .5rem; border-radius: 6px; font-weight: 700; font-size: .78rem; border: 1px solid currentColor; white-space: normal; overflow-wrap: anywhere; }
 .badge.ok { color: var(--ver-ok-fg); background: var(--ver-ok-bg); }
 .badge.warn { color: var(--ver-warn-fg); background: var(--ver-warn-bg); }
 .badge.err { color: var(--ver-err-fg); background: var(--ver-err-bg); }
