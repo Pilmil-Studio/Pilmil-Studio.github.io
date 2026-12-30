@@ -51,52 +51,86 @@
 
   <section class="wrap block" id="applis" aria-labelledby="applis-title">
     <h2 id="applis-title">The apps</h2>
-    <ul class="bento">
-      <li class="feature tinted big" id="lunaison" style="--accent:#92406B;--accent-dark:#D882AB">
+    <div class="catalog-filters" role="region" aria-label="Filter the apps" data-catalog-filters data-param-need="need" data-param-platform="platform" data-status-zero="No apps shown out of {total}" data-status-one="1 of {total} apps shown" data-status-many="{n} of {total} apps shown" hidden>
+      <div class="filter-groups">
+        <fieldset class="filter-group">
+          <legend>Need</legend>
+          <div class="filter-pills">
+            <button type="button" class="filter-pill" data-filter-need="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter-need="sante" aria-pressed="false">Health &amp; first aid</button>
+            <button type="button" class="filter-pill" data-filter-need="quotidien" aria-pressed="false">Everyday life</button>
+            <button type="button" class="filter-pill" data-filter-need="creation" aria-pressed="false">Creation</button>
+          </div>
+        </fieldset>
+        <fieldset class="filter-group">
+          <legend>Platform</legend>
+          <div class="filter-pills">
+            <button type="button" class="filter-pill" data-filter-platform="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter-platform="android" aria-pressed="false">Android</button>
+            <button type="button" class="filter-pill" data-filter-platform="ios-dev" aria-pressed="false">iOS (in development)</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="filter-bar">
+        <p class="filter-status" role="status" aria-live="polite" aria-atomic="true" data-filter-status>7 of 7 apps shown</p>
+        <button type="button" class="filter-reset" data-filter-reset hidden>Show all</button>
+      </div>
+    </div>
+    <div class="filter-empty" data-filter-empty hidden>
+      <p>No apps match these filters.</p>
+      <button type="button" class="filter-reset" data-filter-reset>Reset filters</button>
+    </div>
+    <ul class="bento" data-catalog-list>
+      <li class="feature tinted big" id="lunaison" data-app-card data-need="sante" data-platforms="android ios-dev" style="--accent:#92406B;--accent-dark:#D882AB">
         <div class="copy">
           <div class="app-head"><img src="../img/apps/lunaison.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Lunaison</h3></div>
           <p class="pitch">I log my periods and see around when to expect the next one.</p>
           <p class="fine">Not a medical device, nor a method of contraception. Designed for ages 13 and over.</p>
+          <p class="platform-tag">Android · iOS in development</p>
           <div class="app-actions"><a class="app-site" href="https://lunaison.pilmil.org/en/">Discover Lunaison</a><a href="https://play.google.com/store/apps/details?id=fr.lunaison" aria-label="Lunaison on Google Play"><img class="play-ico" src="../img/google-play.svg" alt="" width="16" height="16">Google Play</a><a href="https://github.com/Pilmil-Studio/lunaison/releases/latest" aria-label="Lunaison APK on GitHub">APK</a></div>
         </div>
         <div class="stage">
           <picture><source srcset="../img/screens/lunaison-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="../img/screens/lunaison-en.webp" alt="Lunaison home screen: day 28, luteal phase and estimated date of the next period" width="461" height="1000" loading="lazy" decoding="async"></picture>
         </div>
       </li>
-      <li class="feature tinted big" id="esquisse" style="--accent:#1E6B7B;--accent-dark:#67C3D4">
+      <li class="feature tinted big" id="esquisse" data-app-card data-need="creation" data-platforms="android" style="--accent:#1E6B7B;--accent-dark:#67C3D4">
         <div class="copy">
           <div class="app-head"><img src="../img/apps/esquisse.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Esquisse</h3></div>
           <p class="pitch">I open a sheet and draw, with a finger or a stylus.</p>
+          <p class="platform-tag">Android</p>
           <div class="app-actions"><a class="app-site" href="https://esquisse.pilmil.org/en/">Discover Esquisse</a><a href="https://play.google.com/store/apps/details?id=fr.esquisse.app" aria-label="Esquisse on Google Play"><img class="play-ico" src="../img/google-play.svg" alt="" width="16" height="16">Google Play</a><a href="https://github.com/Pilmil-Studio/esquisse/releases/latest" aria-label="Esquisse APK on GitHub">APK</a><a href="verifier/">Verify an artwork</a></div>
         </div>
         <div class="stage">
           <img src="../img/screens/esquisse.webp" alt="Esquisse: drawing canvas with side sliders, colour wheel and palettes" width="520" height="832" loading="lazy" decoding="async">
         </div>
       </li>
-      <li class="feature tinted" id="fredonne" style="--accent:#D97706;--accent-dark:#FBBF24">
+      <li class="feature tinted" id="fredonne" data-app-card data-need="creation" data-platforms="android ios-dev" style="--accent:#D97706;--accent-dark:#FBBF24">
         <div class="copy">
           <div class="app-head"><img src="../img/apps/fredonne.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Fredonne</h3></div>
           <p class="pitch">I write a melody, hear it and transpose it.</p>
+          <p class="platform-tag">Android · iOS in development</p>
           <div class="app-actions"><a class="app-site" href="https://fredonne.pilmil.org/en/">Discover Fredonne</a><a href="https://play.google.com/store/apps/details?id=fr.fredonne.app" aria-label="Fredonne on Google Play"><img class="play-ico" src="../img/google-play.svg" alt="" width="16" height="16">Google Play</a><a href="https://github.com/Pilmil-Studio/fredonne/releases/latest" aria-label="Fredonne APK on GitHub">APK</a></div>
         </div>
         <div class="stage">
           <img src="../img/screens/fredonne.webp" alt="Fredonne: a melody on a staff, transposed for B flat clarinet, above a keyboard" width="520" height="1127" loading="lazy" decoding="async">
         </div>
       </li>
-      <li class="feature tinted" id="sillon" style="--accent:#A85F22;--accent-dark:#E39A52">
+      <li class="feature tinted" id="sillon" data-app-card data-need="quotidien" data-platforms="android ios-dev" style="--accent:#A85F22;--accent-dark:#E39A52">
         <div class="copy">
           <div class="app-head"><img src="../img/apps/sillon.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Sillon</h3></div>
           <p class="pitch">I see what to sow and harvest in the next fortnight.</p>
+          <p class="platform-tag">Android · iOS in development</p>
           <div class="app-actions"><a class="app-site" href="https://sillon.pilmil.org/en/">Discover Sillon</a><a href="https://play.google.com/store/apps/details?id=fr.pilmil.sillon" aria-label="Sillon on Google Play"><img class="play-ico" src="../img/google-play.svg" alt="" width="16" height="16">Google Play</a><a href="https://github.com/Pilmil-Studio/sillon/releases/latest" aria-label="Sillon APK on GitHub">APK</a></div>
         </div>
         <div class="stage">
           <picture><source srcset="../img/screens/sillon-dark.webp" media="(prefers-color-scheme: dark)"><img src="../img/screens/sillon.webp" alt="Sillon: a raised vegetable bed in perspective with companion planting notes" width="520" height="1127" loading="lazy" decoding="async"></picture>
         </div>
       </li>
-      <li class="feature tinted" id="respire" style="--accent:#4F8467;--accent-dark:#86B99B">
+      <li class="feature tinted" id="respire" data-app-card data-need="quotidien" data-platforms="android ios-dev" style="--accent:#4F8467;--accent-dark:#86B99B">
         <div class="copy">
           <div class="app-head"><img src="../img/apps/respire.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Respire</h3></div>
           <p class="pitch">Before opening an app on autopilot, I breathe (on Android).</p>
+          <p class="platform-tag">Android · iOS in development</p>
           <div class="app-actions"><a class="app-site" href="https://respire.pilmil.org/">Discover Respire</a><a href="https://play.google.com/store/apps/details?id=fr.respire.app" aria-label="Respire on Google Play"><img class="play-ico" src="../img/google-play.svg" alt="" width="16" height="16">Google Play</a><a href="https://github.com/Pilmil-Studio/respire/releases/latest" aria-label="Respire APK on GitHub">APK</a></div>
         </div>
         <div class="stage">
@@ -106,17 +140,19 @@
     </ul>
   </section>
 
-  <section class="wrap block" aria-labelledby="tools-title">
+  <section class="wrap block" data-catalog-section="tools" aria-labelledby="tools-title">
     <h2 id="tools-title">Other tools</h2>
-    <ul class="tools">
-      <li class="tool tinted" id="sommelle" style="--accent:#3D4C97;--accent-dark:#8E9DEC">
+    <ul class="tools" data-catalog-list>
+      <li class="tool tinted" id="sommelle" data-app-card data-need="sante" data-platforms="android ios-dev" style="--accent:#3D4C97;--accent-dark:#8E9DEC">
         <div class="app-head"><img src="../img/apps/sommelle.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Sommelle</h3></div>
         <p>Seven weeks to make sense of poor sleep. It is not a medical device.</p>
+        <p class="platform-tag">Android · iOS in development</p>
         <div class="app-actions"><a class="app-site" href="https://sommelle.pilmil.org/en/">Discover Sommelle</a><a href="https://play.google.com/store/apps/details?id=fr.sommelle" aria-label="Sommelle on Google Play"><img class="play-ico" src="../img/google-play.svg" alt="" width="16" height="16">Google Play</a><a href="https://github.com/Pilmil-Studio/sommelle/releases/latest" aria-label="Sommelle APK on GitHub">APK</a></div>
       </li>
-      <li class="tool tinted" id="sauve" style="--accent:#BF3A2B;--accent-dark:#F2735F">
+      <li class="tool tinted" id="sauve" data-app-card data-need="sante" data-platforms="android ios-dev" style="--accent:#BF3A2B;--accent-dark:#F2735F">
         <div class="app-head"><img src="../img/apps/sauve.png" alt="" width="512" height="512" loading="lazy" decoding="async"><h3>Sauve</h3></div>
         <p>Life-saving actions guided by voice and vibration. It does not replace training.</p>
+        <p class="platform-tag">Android · iOS in development</p>
         <div class="app-actions"><a class="app-site" href="https://sauve.pilmil.org/en/">Discover Sauve</a><a href="https://play.google.com/store/apps/details?id=fr.sauve.app" aria-label="Sauve on Google Play"><img class="play-ico" src="../img/google-play.svg" alt="" width="16" height="16">Google Play</a><a href="https://github.com/Pilmil-Studio/sauve/releases/latest" aria-label="Sauve APK on GitHub">APK</a></div>
       </li>
     </ul>
@@ -232,6 +268,7 @@
   <p class="foot-links"><span>Contact: <a href="mailto:contact@pilmil.org">contact@pilmil.org</a></span> <a href="https://github.com/Pilmil-Studio">GitHub</a> <a href="press.html">Press kit</a> <a href="legal-notice.html">Legal notice</a></p>
   <p class="warn">Health and first-aid apps are informational tools. They do not replace a healthcare professional or formal first-aid training.</p>
 </footer>
+<script src="../js/catalog.js" defer></script>
 <script>
 /* Ouvre le dépliant visé par une ancre (#pourquoi, #open-source…). Sans script, il reste ouvrable à la main. */
 (function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView()}}addEventListener('hashchange',o);o()})();

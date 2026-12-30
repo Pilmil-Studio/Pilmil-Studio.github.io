@@ -20,7 +20,7 @@ Le bandeau supérieur reprend la palette Pilmil Studio. Les icônes identifient 
 ## Ajouter une appli
 
 1. Copier son icône dans `img/apps/<appli>.png` (512 px).
-2. Dans « Les autres outils » de `index.html` et `en/index.html`, copier un bloc `<li class="tool tinted">` entier, puis changer l'`id`, les couleurs, l'icône, le nom, la description et les liens. La grille s'étend seule ; aucun CSS à écrire. Au-delà d'une dizaine de cartes, envisager un filtre.
+2. Dans « Les autres outils » de `index.html` et `en/index.html`, copier un bloc `<li class="tool tinted">` entier, puis changer l'`id`, les couleurs, l'icône, le nom, la description, les liens et les attributs de filtre (`data-app-card`, `data-need` et `data-platforms`, séparés par des espaces). La grille s'étend seule ; aucun CSS à écrire.
 3. Pour la mettre en avant, utiliser plutôt un bloc `<li class="feature tinted">` dans `.bento` (la classe `big` l'élargit). La disposition est réglée pour cinq cartes, deux grandes puis trois ; avec un autre nombre, vérifier la dernière rangée. Captures dans `img/screens/` (WebP, 520 px de large au plus, version `-dark` si elle existe), avec un `alt` descriptif. Une fiche sans capture peut rejoindre les autres outils.
 4. Compléter : liens « Sources et limites » et « Confidentialité », guides s'il y en a, JSON-LD, `sitemap.xml`, `robots.txt`, pages presse (carte, icône, nombre d'applis).
 5. N'écrire que ce que fait le code publié, avec les mentions de prudence pour la santé et les secours.
