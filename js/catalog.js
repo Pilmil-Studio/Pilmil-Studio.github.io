@@ -41,15 +41,21 @@
       var url = new URL(window.location.href);
       var needKey = root.getAttribute('data-param-need') || 'besoin';
       var platKey = root.getAttribute('data-param-platform') || 'plateforme';
-      if (state.need === 'all') {
-        url.searchParams.delete(needKey);
-      } else {
+      url.searchParams.delete('besoin');
+      url.searchParams.delete('need');
+      url.searchParams.delete('plateforme');
+      url.searchParams.delete('platform');
+      if (state.need !== 'all') {
         url.searchParams.set(needKey, state.need);
       }
-      if (state.platform === 'all') {
-        url.searchParams.delete(platKey);
-      } else {
+      if (state.platform !== 'all') {
         url.searchParams.set(platKey, state.platform);
+      }
+      if (url.hash && url.hash.length > 1) {
+        var hashTarget = document.getElementById(url.hash.slice(1));
+        if (hashTarget && hashTarget.hasAttribute('data-app-card') && hashTarget.hidden) {
+          url.hash = '';
+        }
       }
       window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     } catch (e) {
@@ -194,6 +200,7 @@
   });
 
   /* Lecture initiale des paramètres d'URL éventuels. */
+  var hasUrlFilter = false;
   if (window.URLSearchParams) {
     try {
       var params = new URLSearchParams(window.location.search);
@@ -201,8 +208,14 @@
       var platKey = root.getAttribute('data-param-platform') || 'plateforme';
       var initNeed = params.get(needKey) || params.get('besoin') || params.get('need');
       var initPlat = params.get(platKey) || params.get('plateforme') || params.get('platform');
-      if (initNeed && needValues.indexOf(initNeed) !== -1) state.need = initNeed;
-      if (initPlat && platformValues.indexOf(initPlat) !== -1) state.platform = initPlat;
+      if (initNeed && needValues.indexOf(initNeed) !== -1) {
+        state.need = initNeed;
+        hasUrlFilter = true;
+      }
+      if (initPlat && platformValues.indexOf(initPlat) !== -1) {
+        state.platform = initPlat;
+        hasUrlFilter = true;
+      }
     } catch (e) {
       /* Ignoré. */
     }
@@ -210,5 +223,7 @@
 
   root.hidden = false;
   applyFilters(false);
-  revealHashTarget(window.location.hash);
+  if (!hasUrlFilter) {
+    revealHashTarget(window.location.hash);
+  }
 })();
