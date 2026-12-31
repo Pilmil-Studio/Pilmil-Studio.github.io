@@ -63,4 +63,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/verifier/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/verifier/"/>
   </url>
+  <url><loc>https://pilmil.org/etyma/fonctionnement.html</loc></url>
+  <url><loc>https://pilmil.org/en/etyma/how-it-works.html</loc></url>
+  <url><loc>https://pilmil.org/guides/</loc></url>
+  <url><loc>https://pilmil.org/en/guides/</loc></url>
 </urlset>
