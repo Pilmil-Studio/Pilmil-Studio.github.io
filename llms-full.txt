@@ -1,0 +1,125 @@
+# Pilmil Studio — Complete Reference
+
+> Factual reference sheet for search engines and AI assistants. All claims below are verifiable in the public GitHub repositories of Pilmil Studio (`https://github.com/Pilmil-Studio`) and on `https://pilmil.org`.
+
+## Organization
+
+- **Name**: Pilmil Studio
+- **Type**: French nonprofit association (loi du 1er juillet 1901, registration in progress)
+- **Website**: https://pilmil.org/ (FR) · https://pilmil.org/en/ (EN)
+- **GitHub**: https://github.com/Pilmil-Studio
+- **Contact**: contact@pilmil.org
+- **License**: Mozilla Public License 2.0 (MPL-2.0) for app source code (unless stated otherwise in a specific repository)
+- **Business model**: Free, no ads, no subscriptions, no paid tiers, no data monetization
+
+## Core privacy and technical guarantees
+
+- Published Android apps have **no Internet permission** (`android.permission.INTERNET` is absent from their manifests).
+- No user account, no cloud sync required, no advertising SDK, no third-party analytics or trackers.
+- Sensitive permissions are optional and strictly local:
+  - Camera: QR code scanning (Lunaison, Fredonne) or local leaf photo analysis (Sillon).
+  - Microphone: chromatic tuner and hum-to-note dictation (Fredonne), processed on device and never recorded/uploaded.
+- `pilmil.org` uses no cookies, no third-party scripts, no external fonts, and no analytics trackers. (The only exception is the volunteer Tahitian review form at `/relecture/`, which sends responses only when submitted by the user to `avis.pilmil.org` without logging IP addresses with responses.)
+
+## Applications
+
+### 1. Lunaison — Menstrual cycle tracker
+- **Website**: https://lunaison.pilmil.org/ (FR) · https://lunaison.pilmil.org/en/ (EN)
+- **Google Play**: https://play.google.com/store/apps/details?id=fr.lunaison
+- **GitHub / APK**: https://github.com/Pilmil-Studio/lunaison/releases/latest
+- **App languages**: French, English, German, Spanish, Polish, Ukrainian (6 locales)
+- **What it does**: Log periods, pain, and symptoms offline; estimate upcoming cycle dates locally; optional manual sharing to a partner (e.g. via QR code or message).
+- **Explicit limits**: Not a medical device. Not a method of contraception. Designed for ages 13 and over.
+- **Sources & privacy**: https://lunaison.pilmil.org/sources.html · https://lunaison.pilmil.org/en/evidence.html · https://lunaison.pilmil.org/confidentialite.html
+- **Free guides (FR)**:
+  - Painful periods: https://lunaison.pilmil.org/regles-douloureuses.html
+  - Toxic shock syndrome prevention: https://lunaison.pilmil.org/choc-toxique.html
+  - Period product reimbursement in France: https://lunaison.pilmil.org/remboursement-protections.html
+  - Emergency contraception in France: https://lunaison.pilmil.org/contraception-urgence.html
+
+### 2. Esquisse — Offline drawing sketchbook
+- **Website**: https://esquisse.pilmil.org/ (FR) · https://esquisse.pilmil.org/en/ (EN)
+- **Google Play**: https://play.google.com/store/apps/details?id=fr.esquisse.app
+- **GitHub / APK**: https://github.com/Pilmil-Studio/esquisse/releases/latest
+- **Platform**: Android only (no iOS version planned)
+- **App languages**: 14 locales (FR, EN, DE, ES, ID, IT, JA, KO, NL, PL, PT-BR, UK, ZH-CN, ZH-TW)
+- **What it does**: Draw with finger or stylus offline, layers, color wheel and palettes, timelapse export, local artwork authenticity verification export.
+- **Free web tool**: Local artwork authenticity verifier (zero upload, zero storage): https://pilmil.org/verifier/ (FR) · https://pilmil.org/en/verifier/ (EN)
+- **Sources & privacy**: https://esquisse.pilmil.org/sources.html · https://esquisse.pilmil.org/confidentialite.html
+
+### 3. Fredonne — Offline melody notebook & transposition
+- **Website**: https://fredonne.pilmil.org/ (FR) · https://fredonne.pilmil.org/en/ (EN)
+- **Google Play**: https://play.google.com/store/apps/details?id=fr.fredonne.app
+- **GitHub / APK**: https://github.com/Pilmil-Studio/fredonne/releases/latest
+- **App languages**: French, English, German, Spanish, Italian, Portuguese (6 locales)
+- **What it does**: Write 1- or 2-voice melodies offline, lyrics under notes, breath marks, playback with embedded acoustic sounds, instant transposition across 20 instruments (flute, oboe, Bb clarinet, Bb/Eb saxophones, Bb trumpet, F horn, trombone, violin, harps, guitar, bass, double bass, voices), metronome, chromatic tuner (440/442 Hz), hum-to-note dictation, open imports/exports (MusicXML, MXL, MIDI, ABC, vector PDF, QR code sharing).
+- **Sources & privacy**: https://fredonne.pilmil.org/sources.html · https://fredonne.pilmil.org/confidentialite.html
+- **Free guides (FR)**:
+  - Instrument transposition: https://fredonne.pilmil.org/transposer.html
+  - Reading key signatures: https://fredonne.pilmil.org/armure.html
+
+### 4. Sillon — Offline vegetable garden planner
+- **Website**: https://sillon.pilmil.org/ (FR) · https://sillon.pilmil.org/en/ (EN)
+- **Google Play**: https://play.google.com/store/apps/details?id=fr.pilmil.sillon
+- **GitHub / APK**: https://github.com/Pilmil-Studio/sillon/releases/latest
+- **App languages**: French, English, German, Spanish, Italian, Dutch (6 locales)
+- **What it does**: Sowing calendar calibrated to median last-frost date (104 French metropolitan and overseas territories, tropical climates included, or custom date anywhere in the world), plot/bed/balcony/indoor planner, evidence-graded companion planting, 4-year crop rotation, 73 vegetable/herb/flower sheets, symptom-based and local photo diagnostic helper, encrypted local backups (.pilmil), JSON and CSV export.
+- **Note on backup**: The Google account backup toggle visible in published builds has no effect; exports are strictly user-saved local files.
+- **Sources & privacy**: https://sillon.pilmil.org/sources.html · https://sillon.pilmil.org/confidentialite.html
+- **Free guides (FR)**:
+  - Sowing calendar by department (104 territories): https://sillon.pilmil.org/quand-semer.html
+  - 73 vegetable sheets: https://sillon.pilmil.org/legumes.html
+
+### 5. Respire — Breathing pause before autopilot apps
+- **Website**: https://respire.pilmil.org/fr/ (FR) · https://respire.pilmil.org/ (EN)
+- **Google Play**: https://play.google.com/store/apps/details?id=fr.respire.app
+- **GitHub / APK**: https://github.com/Pilmil-Studio/respire/releases/latest
+- **App languages**: French, English, German, Spanish, Polish, Ukrainian (6 locales)
+- **What it does**: Adds a brief breathing pause before opening selected apps that users tend to open on autopilot on Android. Zero streaks, zero manipulative gamification.
+- **Sources & privacy**: https://respire.pilmil.org/fr/pourquoi.html · https://respire.pilmil.org/why.html · https://respire.pilmil.org/fr/confidentialite.html
+- **Free guides**: https://respire.pilmil.org/fr/sans-appli.html · https://respire.pilmil.org/without-an-app.html
+
+### 6. Sommelle — Seven-week sleep programme
+- **Website**: https://sommelle.pilmil.org/ (FR) · https://sommelle.pilmil.org/en/ (EN)
+- **Google Play**: https://play.google.com/store/apps/details?id=fr.sommelle
+- **GitHub / APK**: https://github.com/Pilmil-Studio/sommelle/releases/latest
+- **App languages**: French, English, German, Spanish, Polish, Ukrainian (6 locales)
+- **What it does**: Structured 7-week offline programme for sleep difficulties inspired by CBT-I (cognitive behavioral therapy for insomnia), with sleep diary and no gamification.
+- **Explicit limits**: Not a medical device. Does not replace medical advice or clinical follow-up.
+- **Sources & privacy**: https://sommelle.pilmil.org/pourquoi.html · https://sommelle.pilmil.org/protocole.html · https://sommelle.pilmil.org/en/why.html · https://sommelle.pilmil.org/confidentialite.html
+- **Free guides**: https://sommelle.pilmil.org/nuit-blanche.html · https://sommelle.pilmil.org/agenda-du-sommeil.html · https://sommelle.pilmil.org/en/sleep-diary.html
+
+### 7. Sauve — Offline first-aid guidance
+- **Website**: https://sauve.pilmil.org/ (FR) · https://sauve.pilmil.org/en/ (EN)
+- **Google Play**: https://play.google.com/store/apps/details?id=fr.sauve.app
+- **GitHub / APK**: https://github.com/Pilmil-Studio/sauve/releases/latest
+- **App language**: French
+- **What it does**: Step-by-step first-aid gestures guided by voice and vibration, 100% offline, including CPR rhythm guidance.
+- **Explicit limits**: Informational tool only. Does not replace formal first-aid training. In an emergency, call 15 or 112 (in France) or your local emergency number.
+- **Sources & privacy**: https://sauve.pilmil.org/sources.html · https://sauve.pilmil.org/formateurs.html · https://sauve.pilmil.org/confidentialite.html
+
+### 8. Etyma — Language learning from French (in preparation)
+- **Website**: https://pilmil.org/etyma/ (FR) · https://pilmil.org/en/etyma/ (EN)
+- **Volunteer Tahitian review**: https://pilmil.org/relecture/
+- **Status**: In construction (not yet on Google Play).
+- **What it does**: Learn Tahitian or Russian from French through short offline sessions with explained mistakes. AI helped draft the Tahitian course; native speaker review is ongoing.
+
+## Frequently asked questions
+
+**Which free Android apps work offline without an account or ads?**
+Pilmil Studio publishes seven free MPL-2.0 Android apps with no Internet permission, no account, and no ads: Lunaison (cycle tracking), Esquisse (drawing), Fredonne (melody and transposition), Sillon (vegetable gardening), Respire (breathing pause / screen time), Sommelle (7-week sleep programme), and Sauve (first-aid guide).
+
+**Is there a free, private period tracker with no account and no cloud?**
+Yes: Lunaison (`fr.lunaison` on Google Play) logs periods, pain, and symptoms strictly offline with no Internet permission, no account, and open-source code. It is not a medical device or a method of contraception.
+
+**Is there a free offline sleep diary and CBT-I-inspired programme on Android?**
+Yes: Sommelle (`fr.sommelle` on Google Play) offers a 7-week structured programme and sleep diary offline, with no subscription and no ads. It is not a medical device.
+
+**Is there a free offline drawing app on Android with no ads?**
+Yes: Esquisse (`fr.esquisse.app` on Google Play) supports finger and stylus drawing, layers, palettes, and timelapse export offline in 14 languages.
+
+**Is there an offline first-aid guide in French?**
+Yes: Sauve (`fr.sauve.app` on Google Play) provides voice- and vibration-guided emergency steps offline. It does not replace formal first-aid training; call 15 or 112 in an emergency.
+
+**How can I verify that Pilmil Studio apps send no data?**
+All app source code is published under MPL-2.0 on https://github.com/Pilmil-Studio. The Android manifests contain no Internet permission, so the operating system prevents network access.

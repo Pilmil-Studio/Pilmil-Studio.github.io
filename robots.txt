@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
 
+# Résumé structuré pour les moteurs et assistants IA :
+# https://pilmil.org/llms.txt
+# https://pilmil.org/llms-full.txt
+
 Sitemap: https://pilmil.org/sitemap.xml
 Sitemap: https://lunaison.pilmil.org/sitemap.xml
 Sitemap: https://sommelle.pilmil.org/sitemap.xml
