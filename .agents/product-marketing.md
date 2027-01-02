@@ -24,7 +24,7 @@ Ce fichier sert de référence commune aux agents et aux rédacteurs (site `pilm
 
 ## Funnel & boucles de croissance (sans tracking invasif)
 
-1. **Acquisition (TOFU)** : SEO/GEO (`schema.org` + `hreflang` sur `pilmil.org`), ASO multi-langues (`fastlane/metadata`), vidéos courtes `social_9x16`, presse (`presse.html`).
+1. **Acquisition (TOFU)** : SEO/GEO (`schema.org` + `hreflang` sur `pilmil.org`), ASO multi-langues (`fastlane/metadata`), vidéos verticales `9:16` (TikTok, Instagram Reels, YouTube Shorts — plan éditorial 6 semaines dans `documentation/plan-communication-2027.md`, scripts de tournage `docs/marketing/scripts-videos-social.md` par appli), presse (`presse.html`).
 2. **Considération (MOFU)** : pages produit avec captures et boucles web `web_loop` réelles, transparence sur les sources et limites, licence libre.
 3. **Conversion (BOFU)** : fiche store orientée intention, zéro friction (pas de compte, gratuit, hors ligne).
 4. **Activation & Rétention** : accès rapide à l'instrument, widgets écran d'accueil, raccourcis, rappels locaux respectueux.
