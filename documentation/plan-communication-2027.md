@@ -5,7 +5,7 @@ Plan opérationnel prêt à dérouler pour faire adopter les applications libres
 ## 1. Ligne éditoriale et charte réseaux sociaux
 
 1. **Entrer par le besoin concret, jamais par la technique.** Dans la première seconde, la personne doit reconnaître sa situation (« je rouvre les Reels sans réfléchir », « je n’arrive pas à résumer 3 mois de douleurs », « je dessine au doigt dans le train »).
-2. **La confiance vient en preuve, pas en slogan.** « Gratuit, hors ligne, sans compte, sans pub, code ouvert » se montre à l’écran (mode avion activé, écran Autorisations Android sans accès Internet, lien GitHub).
+2. **La confiance vient en preuve, pas en slogan.** « Gratuit, hors ligne, sans compte, sans pub, code ouvert » se montre à l’écran (mode avion activé pour l’usage hors ligne, manifeste de l’APK pour prouver l’absence de `android.permission.INTERNET`, lien GitHub).
 3. **Montrer ce qu’on a refusé de mettre.** Pas d’abonnement, pas de série à maintenir, pas de notifications culpabilisantes, pas de gamification.
 4. **Honnêteté stricte sur les limites.** Toujours rappeler les limites là où elles comptent :
    - **Sommelle** : *pas un dispositif médical*.
@@ -45,13 +45,13 @@ Objectif : pousser une appli par semaine (avec un fil rouge studio) pour répond
 - **Distributeurs** : AlternativeTo, vérification F-Droid / IzzyOnDroid.
 
 ### Semaine 3 — Respire (fort potentiel organique TikTok / Reels / Shorts)
-- **Vidéos prêtes** : rendu `respire-social.mp4` (depuis `pilmil-studio-video/out/social-2027-01/`) + boucle site `docs/video/respire-presentation.mp4`.
+- **Vidéos prêtes** : rendu `respire-social.mp4` (`pilmil-studio-video/out/social-2027-01/`) ; vidéo site `respire-presentation.mp4` préparée dans la PR `respire#46` (`docs/video/`).
 - **Scripts à tourner** : `respire/docs/marketing/scripts-videos-social.md` (réflexe 23 h 30, masquer Reels/Shorts en gardant ses messages, sortie immédiate sans culpabilité).
 - **Angle fort** : « Couper les Reels et les Shorts sans supprimer Instagram ni YouTube » — problème universel et démonstration immédiate.
 - **Communautés** : `r/nosurf`, `r/androidapps`, `r/fossdroid`, Mastodon (page utile même sans installer : `respire.pilmil.org/fr/sans-appli.html`).
 
 ### Semaine 4 — Sommelle (retrouver un rythme sans culpabilité)
-- **Vidéos prêtes** : rendu `sommelle-social.mp4` + boucle site `docs/video/sommelle-presentation.mp4`.
+- **Vidéos prêtes** : rendu `sommelle-social.mp4` (`pilmil-studio-video/out/social-2027-01/`) ; vidéo site `sommelle-presentation.mp4` préparée dans la PR `sommelle#69` (`docs/video/`).
 - **Scripts à tourner** : `sommelle/docs/marketing/scripts-videos-social.md` (saisie du matin sans clavier, nuit sans horloge, pas de score ni de badge).
 - **Communautés & relais** : Mastodon (avec l’agenda du sommeil à imprimer `sommelle.pilmil.org/agenda-du-sommeil.html`), fiche prescripteurs (`sommelle/documentation/fiche-prescripteurs/`), `r/insomnia` (en restant strictement informatif : pas un dispositif médical).
 
@@ -61,7 +61,7 @@ Objectif : pousser une appli par semaine (avec un fil rouge studio) pour répond
 
 ### Semaine 6 — Sauve, version d’essai Etyma & fil rouge Pilmil Studio
 - **Sauve (lundi–mercredi)** : vidéo `sauve-social.mp4`, scripts (urgence sans réseau, métronome 110 bpm par vibrations, rappel explicite que ça ne remplace pas une formation). Appel ouvert aux formateurs secourisme pour relire les consignes (`sauve.pilmil.org/sources.html`).
-- **Etyma (jeudi–vendredi)** : vidéo `etyma-social.mp4`, appel honnête à relecture pour le tahitien (`pilmil.org/relecture/`) et essai du russe A1 hors ligne avec dialogues audio.
+- **Etyma (jeudi–vendredi)** : vidéo `etyma-social.mp4` (`pilmil-studio-video/out/social-2027-01/`), appel honnête à relecture pour le tahitien (`pilmil.org/relecture/`, seule langue incluse dans l’APK d’essai public) ; les dialogues russes A1 présentés sont une démonstration de la version de développement.
 - **Fil rouge Studio (dimanche)** : carrousel ou vidéo courte récapitulative « 7 applis Android libres, 0 compte, 0 pub, 0 accès Internet » renvoyant vers `pilmil.org`.
 
 ## 4. Rythme hebdomadaire type (réutilisation légère)
@@ -72,7 +72,7 @@ Objectif : pousser une appli par semaine (avec un fil rouge studio) pour répond
 | Mardi | Poster le message communautaire / guide pratique utile sans installer | Mastodon + Reddit / LinuxFr |
 | Mercredi | Tourner et poster le Script 1 (situation réelle en main) | TikTok, Reels, Shorts |
 | Jeudi | Répondre aux commentaires + noter les frictions récurrentes dans GitHub | Tous canaux |
-| Vendredi | Poster le Script 2 (preuve mode avion / autorisations) | TikTok, Reels, Shorts |
+| Vendredi | Poster le Script 2 (preuve mode avion / manifeste APK) | TikTok, Reels, Shorts |
 | Dimanche | Soumettre l’appli à un annuaire ou contacter 2–3 relais ciblés | AlternativeTo / IzzyOnDroid / mail |
 
 ## 5. Mesure sans traceur
