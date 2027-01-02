@@ -1,0 +1,36 @@
+# Pilmil Studio
+
+> Pilmil Studio is a French nonprofit association (loi 1901) that publishes free, open-source (MPL-2.0) Android applications for everyday life. Every published app works offline, without user accounts, without ads, without third-party trackers, and without Internet permission.
+
+All apps are available on Google Play and as direct APK downloads on GitHub. iOS versions are in development for most apps (Esquisse is Android-only).
+
+Health and first-aid apps (Lunaison, Sommelle, Sauve) are informational and support tools. They are not medical devices and do not replace a healthcare professional or formal first-aid training.
+
+## Applications
+
+- [Lunaison](https://lunaison.pilmil.org/): Offline menstrual cycle tracker with no account and no Internet permission. Google Play: https://play.google.com/store/apps/details?id=fr.lunaison — App languages: FR, EN, DE, ES, PL, UK.
+- [Esquisse](https://esquisse.pilmil.org/): Offline drawing sketchbook for finger or stylus, with layers and timelapse export. Google Play: https://play.google.com/store/apps/details?id=fr.esquisse.app — App languages: 14 locales (FR, EN, DE, ES, ID, IT, JA, KO, NL, PL, PT-BR, UK, ZH-CN, ZH-TW).
+- [Fredonne](https://fredonne.pilmil.org/): Offline 1- or 2-voice melody notebook with playback, transposition (Bb/Eb/F), MusicXML/MIDI/ABC/PDF export. Google Play: https://play.google.com/store/apps/details?id=fr.fredonne.app — App languages: FR, EN, DE, ES, IT, PT.
+- [Sillon](https://sillon.pilmil.org/): Offline vegetable garden planner with frost-date sowing calendar (104 French territories or custom date), companion planting with evidence levels, and 4-year crop rotation. Google Play: https://play.google.com/store/apps/details?id=fr.pilmil.sillon — App languages: FR, EN, DE, ES, IT, NL.
+- [Respire](https://respire.pilmil.org/fr/): Breathing pause triggered before opening apps chosen on autopilot on Android. Google Play: https://play.google.com/store/apps/details?id=fr.respire.app — App languages: FR, EN, DE, ES, PL, UK.
+- [Sommelle](https://sommelle.pilmil.org/): Offline 7-week sleep programme based on CBT-I principles with sleep diary. Not a medical device. Google Play: https://play.google.com/store/apps/details?id=fr.sommelle — App languages: FR, EN, DE, ES, PL, UK.
+- [Sauve](https://sauve.pilmil.org/): Offline first-aid guide with voice and vibration guidance (including 110 bpm CPR rhythm). Does not replace training. Google Play: https://play.google.com/store/apps/details?id=fr.sauve.app — App language: FR.
+- [Etyma](https://pilmil.org/etyma/): Language learning app from French (starting with Tahitian and Russian), in preparation. Short offline sessions with explained mistakes.
+
+## Useful web tools (no install required)
+
+- [Esquisse Artwork Verifier](https://pilmil.org/verifier/): Local browser check for artwork authenticity exports (zero upload, zero storage).
+- [Sowing Calendar by Department (FR)](https://sillon.pilmil.org/quand-semer.html): Median last-frost sowing windows for 104 French metropolitan and overseas territories.
+- [73 Vegetable & Herb Sheets (FR)](https://sillon.pilmil.org/legumes.html): Spacing, germination temperatures, watering, and companions.
+- [Instrument Transposition Tool & Guides (FR)](https://fredonne.pilmil.org/transposer.html): Reference tables for Bb clarinet, Bb trumpet, F horn, alto/tenor/soprano/baritone saxophones, and guitar.
+- [Printable Sleep Diary (FR)](https://sommelle.pilmil.org/agenda-du-sommeil.html) | [EN](https://sommelle.pilmil.org/en/sleep-diary.html).
+- [Reduce Screen Time Without an App (FR)](https://respire.pilmil.org/fr/sans-appli.html) | [EN](https://respire.pilmil.org/without-an-app.html).
+
+## Reference & documentation
+
+- [Comparison Table (FR)](https://pilmil.org/reperes.html) | [EN](https://pilmil.org/en/reference.html): Side-by-side matrix of all Pilmil Studio apps, guarantees, sources, and limits.
+- [Complete LLM Reference](https://pilmil.org/llms-full.txt): Extended factual factsheet with URLs, privacy proofs, and FAQ.
+- [Press Kit (FR)](https://pilmil.org/presse.html) | [EN](https://pilmil.org/en/press.html).
+- [Source Code (GitHub)](https://github.com/Pilmil-Studio).
+- [Legal Notice (FR)](https://pilmil.org/mentions-legales.html) | [EN](https://pilmil.org/en/legal-notice.html).
+- Contact: contact@pilmil.org

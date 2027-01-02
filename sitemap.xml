@@ -63,4 +63,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/verifier/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/verifier/"/>
   </url>
+  <url>
+    <loc>https://pilmil.org/reperes.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/reperes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/reference.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/reperes.html"/>
+  </url>
+  <url>
+    <loc>https://pilmil.org/en/reference.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pilmil.org/reperes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pilmil.org/en/reference.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pilmil.org/reperes.html"/>
+  </url>
 </urlset>

@@ -367,6 +367,20 @@ h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em
 .quote .copy-btn:hover { box-shadow: var(--shadow-2); }
 .quote .copy-status { font-size: var(--step--1); font-weight: 600; color: var(--muted); }
 
+/* Tableau comparatif / repères */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: var(--s-4) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ref-table { width: 100%; border-collapse: collapse; font-size: var(--step--1); line-height: 1.45; text-align: left; }
+.ref-table th, .ref-table td { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); vertical-align: top; }
+.ref-table thead th { font-family: var(--font-display); font-weight: 700; color: var(--fg); background: var(--surface); border-bottom: 2px solid var(--line); white-space: nowrap; }
+.ref-table tbody th { font-weight: 600; white-space: nowrap; }
+.ref-table tbody tr:last-child th, .ref-table tbody tr:last-child td { border-bottom: 0; }
+.ref-table a { text-decoration: underline; }
+.ref-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); list-style: none; padding: 0; margin: var(--s-4) 0 0; }
+@media (min-width: 700px) { .ref-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ref-tools li { padding: var(--s-4) 0; border-top: 1px solid var(--line); }
+.ref-tools h3 { font-size: var(--step-1); margin: 0 0 var(--s-1); }
+.ref-tools p { margin: 0; color: var(--muted); }
+
 /* 9. Pied de page */
 .foot { border-top: 1px solid var(--line); padding-block: var(--s-6) var(--s-7); display: grid; gap: var(--s-4); color: var(--muted); font-size: var(--step--1); }
 .foot p { margin: 0; max-width: var(--measure); }
