@@ -61,7 +61,7 @@ Objectif : pousser une appli par semaine (avec un fil rouge studio) pour répond
 
 ### Semaine 6 — Sauve, version d’essai Etyma & fil rouge Pilmil Studio
 - **Sauve (lundi–mercredi)** : vidéo `sauve-social.mp4`, scripts (urgence sans réseau, métronome 110 bpm par vibrations, rappel explicite que ça ne remplace pas une formation). Appel ouvert aux formateurs secourisme pour relire les consignes (`sauve.pilmil.org/sources.html`).
-- **Etyma (jeudi–vendredi)** : vidéo `etyma-social.mp4` (`pilmil-studio-video/out/social-2027-01/`, affichant explicitement « Démo de développement · russe » et « Essai public : tahitien · Brouillons IA à relire par des locuteurs »), appel honnête à relecture pour le tahitien (`pilmil.org/relecture/`, seule langue incluse dans l’APK d’essai public).
+- **Etyma (jeudi–vendredi)** : vidéo `etyma-social.mp4` (`pilmil-studio-video/out/social-2027-01/`, affichant explicitement « Etyma · Démo de développement » et « Démo dév. · Russe A1 » à l’ouverture, puis « Essai public : tahitien · Brouillons IA à relire par des locuteurs »), appel honnête à relecture pour le tahitien (`pilmil.org/relecture/`, seule langue incluse dans l’APK d’essai public).
 - **Fil rouge Studio (dimanche)** : carrousel ou vidéo courte récapitulative « 7 applis Android libres, 0 compte, 0 pub, 0 accès Internet » renvoyant vers `pilmil.org`.
 
 ## 4. Rythme hebdomadaire type (réutilisation légère)
