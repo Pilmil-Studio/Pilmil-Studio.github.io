@@ -61,7 +61,7 @@ Objectif : pousser une appli par semaine (avec un fil rouge studio) pour répond
 
 ### Semaine 6 — Sauve, version d’essai Etyma & fil rouge Pilmil Studio
 - **Sauve (lundi–mercredi)** : vidéo `sauve-social.mp4`, scripts (urgence sans réseau, métronome 110 bpm par vibrations, rappel explicite que ça ne remplace pas une formation). Appel ouvert aux formateurs secourisme pour relire les consignes (`sauve.pilmil.org/sources.html`).
-- **Etyma (jeudi–vendredi)** : vidéo `etyma-social.mp4` (`pilmil-studio-video/out/social-2027-01/`), appel honnête à relecture pour le tahitien (`pilmil.org/relecture/`, seule langue incluse dans l’APK d’essai public) ; les dialogues russes A1 présentés sont une démonstration de la version de développement.
+- **Etyma (jeudi–vendredi)** : vidéo `etyma-social.mp4` (`pilmil-studio-video/out/social-2027-01/`, affichant explicitement « Démo de développement · russe » et « Essai public : tahitien · Brouillons IA à relire par des locuteurs »), appel honnête à relecture pour le tahitien (`pilmil.org/relecture/`, seule langue incluse dans l’APK d’essai public).
 - **Fil rouge Studio (dimanche)** : carrousel ou vidéo courte récapitulative « 7 applis Android libres, 0 compte, 0 pub, 0 accès Internet » renvoyant vers `pilmil.org`.
 
 ## 4. Rythme hebdomadaire type (réutilisation légère)
@@ -91,8 +91,8 @@ Ne pas attribuer mécaniquement une hausse d’installations à une publication 
 | --- | --- | --- |
 | 1 | Relire et fusionner les PR ouvertes (roleplay UI, vidéos site, kits marketing, audio/revue Etyma) | GitHub `Pilmil-Studio/*` |
 | 2 | Créer ou confirmer les comptes officiels TikTok, Instagram et YouTube Shorts Pilmil | Profil + lien bio `pilmil.org` |
-| 3 | Publier les vidéos 9:16 déjà rendues et tourner les scripts sélectionnés au téléphone/tablette | `pilmil-studio-video/out/social-2027-01/` et `scripts-videos-social.md` de chaque dépôt |
-| 4 | Soumettre les demandes F-Droid et IzzyOnDroid | Dossiers `docs/marketing/fdroid/` et releases signées |
+| 3 | Publier les vidéos 9:16 déjà rendues (notamment `etyma-social.mp4` mis à jour pour distinguer démo russe de développement et essai tahitien) et tourner les scripts sélectionnés au téléphone/tablette | `pilmil-studio-video/out/social-2027-01/` et `scripts-videos-social.md` de chaque dépôt |
+| 4 | Soumettre les demandes F-Droid et IzzyOnDroid | `esquisse/docs/marketing/fdroid/` ; `documentation/distribution-ethique-et-fdroid.md` dans Respire, Lunaison et Sommelle ; releases signées |
 | 5 | Publier sur Google Play les versions issues des PR validées + mettre à jour les fiches `fastlane/metadata` | Play Console / workflows release |
 | 6 | Envoyer manuellement les messages aux communautés, annuaires et relais (soignants, formateurs, jardins, fanfares) | `diffusion.md` / `kit-diffusion.md` de chaque dépôt |
 | 7 | Vérifier et faire relire par des locuteurs/formateurs : tahitien (Etyma), russe A1 (audio ElevenLabs), consignes (Sauve) | `pilmil.org/relecture/`, `sauve.pilmil.org/sources.html` |
